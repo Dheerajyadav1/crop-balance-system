@@ -14,11 +14,7 @@ def root():
     return {"message": "🌾 Crop Supply-Demand Balance API running!"}
 
 
-# ✅ Health check route for UptimeRobot
-@app.get("/health")
+# ✅ Health check that supports both GET and HEAD
+@app.api_route("/health", methods=["GET", "HEAD"])
 def health_check():
-    """
-    Lightweight endpoint to check if the API is alive.
-    UptimeRobot will ping this every few minutes to prevent Render from sleeping.
-    """
     return {"status": "ok"}
