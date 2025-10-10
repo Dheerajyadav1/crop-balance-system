@@ -12,3 +12,13 @@ app.include_router(balance_router, prefix="", tags=["Crop Balance"])
 @app.get("/")
 def root():
     return {"message": "🌾 Crop Supply-Demand Balance API running!"}
+
+
+# ✅ Health check route for UptimeRobot
+@app.get("/health")
+def health_check():
+    """
+    Lightweight endpoint to check if the API is alive.
+    UptimeRobot will ping this every few minutes to prevent Render from sleeping.
+    """
+    return {"status": "ok"}
