@@ -83,11 +83,9 @@ class CropYieldPredictionModel:
         return self.model
 
     def load(self):
-        """
-        Load persisted yield model from disk.
-        """
+        print(f"🔍 Looking for yield.pkl at: {MODEL_PATH}")
         if not os.path.exists(MODEL_PATH):
-            raise FileNotFoundError("Yield model not found. Train it first.")
+            raise FileNotFoundError(f"Yield model not found at {MODEL_PATH}")
         obj = joblib.load(MODEL_PATH)
         self.model = obj["model"]
         self.scaler = obj["scaler"]
@@ -95,6 +93,7 @@ class CropYieldPredictionModel:
         self.feature_means = obj.get("feature_means", {})
         print("✅ Yield model loaded successfully.")
         return self.model
+
 
     def _default_feature_row(
         self, crop: str, season: str, year: int, custom_defaults: dict | None = None
