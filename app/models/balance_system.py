@@ -12,13 +12,13 @@ class SupplyDemandBalanceSystem:
 
     def calculate_balance(self, crop, area, demand_forecast, supply_forecast):
         results = []
-        balance_ratio = supply_forecast / demand_forecast if demand_forecast > 0 else 0
-        surplus_deficit = supply_forecast - demand_forecast
+        balance_ratio = (supply_forecast/1000000) / demand_forecast if demand_forecast > 0 else 0
+        surplus_deficit = (supply_forecast/1000000) - demand_forecast
         action_data = self._calculate_incentive(crop, balance_ratio, surplus_deficit, demand_forecast)
         results.append({
             'crop': crop,
             'demand_forecast_MT': round(demand_forecast, 2),
-            'supply_forecast_MT': round(supply_forecast, 2),
+            'supply_forecast_T': round(supply_forecast, 2),
             #'balance_ratio': round(balance_ratio, 3),
             'surplus_deficit_MT': round(surplus_deficit, 2),
             **action_data,

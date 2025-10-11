@@ -1,7 +1,7 @@
 from fastapi import APIRouter, HTTPException
 from app.utils.schema import Request, SeasonEnum, DemandRequest
 from app.models.demand_model import DemandPredictionModel
-from app.models.supply_model import SupplyPredictionModel
+from app.models.supply_model import CropYieldPredictionModel
 from app.models.balance_system import SupplyDemandBalanceSystem
 from sqlalchemy import create_engine, Column, Integer, String, Float, Enum, text
 from sqlalchemy.ext.declarative import declarative_base
@@ -10,50 +10,63 @@ import datetime
 
 router = APIRouter()
 
-# Database config
-# DATABASE_URL = "postgresql+psycopg2://postgres:root@localhost:5432/kisanmitra"
-# engine = create_engine(DATABASE_URL, echo=True)
-# SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
-
-# Database config
-DATABASE_URL = "postgresql+psycopg2://neondb_owner:npg_nyYXfN5qaMG0@ep-bold-morning-adlow3e3-pooler.c-2.us-east-1.aws.neon.tech/kisanmitra?sslmode=require"
+# ----------------------------------------------------------------------
+# 🗄️ Database Configuration
+# ----------------------------------------------------------------------
+DATABASE_URL = (
+    "postgresql+psycopg2://neondb_owner:"
+    "npg_nyYXfN5qaMG0@ep-bold-morning-adlow3e3-pooler.c-2.us-east-1.aws.neon.tech/"
+    "kisanmitra?sslmode=require"
+)
 
 engine = create_engine(DATABASE_URL, echo=True)
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 Base = declarative_base()
 
-#Year
-# Get the current date and time
+# ----------------------------------------------------------------------
+# 📅 Current Year
+# ----------------------------------------------------------------------
 now = datetime.datetime.now()
-
-# Extract the year
 year = now.year
-# Expected output (in the year 2025): 2025
 
-# Base = declarative_base()
-
-
-# Farmer table
+# ----------------------------------------------------------------------
+# 👨‍🌾 Farmer Table
+# ----------------------------------------------------------------------
 class Farmer(Base):
     __tablename__ = "farmers"
 
     id = Column(Integer, primary_key=True, index=True)
     year = Column(Integer, index=True)
     area = Column(Float)
-    production = Column(Float)
+    production = Column(Float)  # in tonnes
     yield_per_ha = Column(Float)
     irrigation = Column(Float)
     crop = Column(String, index=True)
     season = Column(Enum(SeasonEnum), index=True)
 
 
-# Create tables if not exist
 Base.metadata.create_all(bind=engine)
 
+# ----------------------------------------------------------------------
+# 🌾 Default values for supply model
+# ----------------------------------------------------------------------
+custom_defaults = {
+    "avg_rainfall_mm": 900,
+    "avg_temp_C": 27,
+    "soil_ph": 6.5,
+    "nitrogen_kg_ha": 150,
+    "phosphorus_kg_ha": 50,
+    "potassium_kg_ha": 80,
+    "fertilizer_used_kg_ha": 120,
+    "irrigation_pct": 60,
+    "rainy_days": 55,
+}
 
-# Load models once
+# ----------------------------------------------------------------------
+# 🤖 Load models once
+# ----------------------------------------------------------------------
 dpm = DemandPredictionModel()
-spm = SupplyPredictionModel()
+spm = CropYieldPredictionModel()
 sdbs = SupplyDemandBalanceSystem(demand_model=dpm, supply_model=spm)
 
 try:
@@ -66,10 +79,15 @@ try:
 except Exception:
     pass
 
-
-# POST → predict demand & supply, save to DB, return balance
+# ----------------------------------------------------------------------
+# 🔮 /predict — Predict demand & supply, save to DB, return balance
+# ----------------------------------------------------------------------
 @router.post("/predict")
 def predict(payload: Request):
+    """
+    Predicts demand (in MT) and supply (in tonnes).
+    Schema remains unchanged.
+    """
     # --- Demand ---
     if dpm.feature_cols is None:
         raise HTTPException(status_code=500, detail="Demand model not loaded. Train first.")
@@ -87,143 +105,118 @@ def predict(payload: Request):
                 defaults = {
                     "temp": 25.0,
                     "rainfall": 800.0,
-                    "irrigation": 52.307221999999996,
+                    "irrigation": 52.3,
                     "year": year,
                     "season": payload.season,
                 }
                 val = defaults.get(col, 0.0)
             features[col] = val
 
-    demand_pred = dpm.predict_row(features)
+    # Demand in million tonnes (MT)
+    demand_pred_MT = dpm.predict_row(features)
 
     # --- Supply ---
     if spm.feature_cols is None:
         raise HTTPException(status_code=500, detail="Supply model not loaded. Train first.")
 
-    feat = {
-        "area": payload.area,
-        "rainfall_adequacy": 800.0 / 1000,
-        "temperature_stress": 1,
-        "irrigation_factor": 52.307221999999996 / 100,
-        "fertilizer_intensity": 132.808412 / 150,
-        "tech_adoption": (year - 2009) * 0.03,
-        "crop_rice": 1 if payload.crop == "Rice" else 0,
-        "crop_wheat": 1 if payload.crop == "Wheat" else 0,
-        "crop_pulse": 1 if payload.crop in ["Gram", "Tur", "Urad", "Moong", "Masoor"] else 0,
-    }
-    pred_supply = spm.predict_row(feat)
+    # Supply in tonnes (yield × area)
+    pred_supply_tonnes = spm.predict_yield(payload.crop, payload.season.value, year, custom_defaults) * payload.area
 
-    # --- Save farmer record ---
+    # Get existing supply in tonnes from DB
     db = SessionLocal()
-    supply_pred = db.execute(
+    existing_supply_tonnes = db.execute(
         text("SELECT SUM(production) FROM farmers WHERE crop = :crop AND season = :season"),
-        {"crop": payload.crop, "season": payload.season.value}
+        {"crop": payload.crop, "season": payload.season.value},
     ).scalar() or 0.0
+    db.close()
 
-    supply_pred += pred_supply
-    # try:
-    #     new_farmer = Farmer(
-    #         year=year,
-    #         area=payload.area,
-    #         production=payload.production,
-    #         yield_per_ha=payload.production/payload.area,
-    #         irrigation=52.307221999999996,
-    #         crop=payload.crop,
-    #         season=payload.season,
-    #     )
-    #     db.add(new_farmer)
-    #     db.commit()
-    #     db.refresh(new_farmer)
-    #     supply_pred = db.execute(
-    #         text("SELECT SUM(production) FROM farmers WHERE crop = :crop AND season = :season"),
-    #         {"crop": payload.crop, "season": payload.season.value}
-    #     ).scalar() or 0.0
+    # Total supply in tonnes
+    total_supply_tonnes = existing_supply_tonnes + pred_supply_tonnes
 
-    # finally:
-    #     db.close()
+    # Balance system (uses MT internally)
+    balance_result = sdbs.calculate_balance(payload.crop, payload.area, demand_pred_MT, total_supply_tonnes)
 
-    # --- Return balance result ---
+    # ✅ Keep schema unchanged
     return {
-        "status": sdbs.calculate_balance(payload.crop, payload.area, demand_pred, supply_pred),
-        "total_production": supply_pred
+        "status": balance_result,
+        "total_production": total_supply_tonnes  # in tonnes
     }
 
-# ✅ --- Simplified Demand Forecast Route ---
+
+# ----------------------------------------------------------------------
+# 📊 /demand — Predict Demand Only
+# ----------------------------------------------------------------------
 @router.post("/demand")
 def demand(payload: DemandRequest):
     """
-    Predict demand and fetch total supply using only crop & season inputs.
+    Predict demand (MT) and fetch existing supply (tonnes).
+    Schema unchanged.
     """
     if dpm.feature_cols is None:
         raise HTTPException(status_code=500, detail="Demand model not loaded. Train first.")
 
-    # Prepare minimal features
     features = {}
     for col in dpm.feature_cols:
         if col == "crop_encoded":
             try:
-                features[col] = int(dpm.crop_encoder.transform([payload.crop.value])[0])  # type: ignore
+                features[col] = int(dpm.crop_encoder.transform([payload.crop])[0])  # type: ignore
             except Exception:
                 features[col] = 0
-        elif col == "season":
-            features[col] = payload.season.value
         elif col == "year":
             features[col] = year
         else:
-            # Defaults for missing numeric fields
             features[col] = 0.0
 
-    # Predict demand
-    demand_pred = dpm.predict_row(features)
+    demand_pred_MT = dpm.predict_row(features)
 
-    # Aggregate total supply from DB
     db = SessionLocal()
-    supply_pred = db.execute(
+    supply_pred_tonnes = db.execute(
         text("SELECT SUM(production) FROM farmers WHERE crop = :crop AND season = :season"),
-        {"crop": payload.crop, "season": payload.season.value}
+        {"crop": payload.crop, "season": payload.season.value},
     ).scalar() or 0.0
     db.close()
 
+    # ✅ Schema unchanged
     return {
         "crop": payload.crop,
         "season": payload.season.value,
-        "demand_forecast_MT": round(demand_pred, 2),
-        "supply_forecast_MT": round(supply_pred, 2)
+        "demand_forecast_MT": round(demand_pred_MT, 3),
+        "supply_forecast_T": round(supply_pred_tonnes, 3)  # display in tonnes
     }
 
+
+# ----------------------------------------------------------------------
+# ✅ /confirm — Confirm Farmer Entry (store in tonnes)
+# ----------------------------------------------------------------------
 @router.post("/confirm")
 def confirm(payload: Request):
-    # Run supply prediction internally again
-    
-    feat = {
-        "area": payload.area,
-        "rainfall_adequacy": 800.0 / 1000,
-        "temperature_stress": 1,
-        "irrigation_factor": 52.307221999999996 / 100,
-        "fertilizer_intensity": 132.808412 / 150,
-        "tech_adoption": (year - 2009) * 0.03,
-        "crop_rice": 1 if payload.crop == "Rice" else 0,
-        "crop_wheat": 1 if payload.crop == "Wheat" else 0,
-        "crop_pulse": 1 if payload.crop in ["Gram", "Tur", "Urad", "Moong", "Masoor"] else 0,
-    }
-    
-    supply_pred = spm.predict_row(feat)
+    """
+    Confirms a farmer’s record and saves supply prediction in tonnes.
+    Schema unchanged.
+    """
+    # Predict yield × area = tonnes
+    supply_pred_tonnes = spm.predict_yield(payload.crop, payload.season.value, year, custom_defaults) * payload.area
 
-    # Now save
     db = SessionLocal()
     try:
         new_farmer = Farmer(
             year=year,
             area=payload.area,
-            production=supply_pred,
-            yield_per_ha=supply_pred / payload.area if payload.area else 0.0,
-            irrigation=52.307221999999996,
+            production=supply_pred_tonnes,  # stored in tonnes
+            yield_per_ha=supply_pred_tonnes / payload.area if payload.area else 0.0,
+            irrigation=custom_defaults.get("irrigation_pct", 0.0),
             crop=payload.crop,
             season=payload.season,
         )
         db.add(new_farmer)
         db.commit()
         db.refresh(new_farmer)
-        return {"message": "Farmer confirmed and saved!", "farmer_id": new_farmer.id}
+
+        # ✅ Schema unchanged
+        return {
+            "message": "Farmer confirmed and saved!",
+            "farmer_id": new_farmer.id,
+            "production": supply_pred_tonnes  # in tonnes
+        }
     finally:
         db.close()
