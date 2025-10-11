@@ -18,3 +18,9 @@ class Request(BaseModel):
     #irrigation: float = 50.0
     crop: str
     season: SeasonEnum
+
+
+# New simplified schema for /demand route
+class DemandRequest(BaseModel):
+    crop: str
+    season: SeasonEnum

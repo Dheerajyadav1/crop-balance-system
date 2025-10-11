@@ -1,5 +1,5 @@
 from fastapi import APIRouter, HTTPException
-from app.utils.schema import Request, SeasonEnum
+from app.utils.schema import Request, SeasonEnum, DemandRequest
 from app.models.demand_model import DemandPredictionModel
 from app.models.supply_model import SupplyPredictionModel
 from app.models.balance_system import SupplyDemandBalanceSystem
@@ -146,6 +146,49 @@ def predict(payload: Request):
     return {
         "status": sdbs.calculate_balance(payload.crop, payload.area, demand_pred, supply_pred),
         "total_production": supply_pred
+    }
+
+# ✅ --- Simplified Demand Forecast Route ---
+@router.post("/demand")
+def demand(payload: DemandRequest):
+    """
+    Predict demand and fetch total supply using only crop & season inputs.
+    """
+    if dpm.feature_cols is None:
+        raise HTTPException(status_code=500, detail="Demand model not loaded. Train first.")
+
+    # Prepare minimal features
+    features = {}
+    for col in dpm.feature_cols:
+        if col == "crop_encoded":
+            try:
+                features[col] = int(dpm.crop_encoder.transform([payload.crop.value])[0])  # type: ignore
+            except Exception:
+                features[col] = 0
+        elif col == "season":
+            features[col] = payload.season.value
+        elif col == "year":
+            features[col] = year
+        else:
+            # Defaults for missing numeric fields
+            features[col] = 0.0
+
+    # Predict demand
+    demand_pred = dpm.predict_row(features)
+
+    # Aggregate total supply from DB
+    db = SessionLocal()
+    supply_pred = db.execute(
+        text("SELECT SUM(production) FROM farmers WHERE crop = :crop AND season = :season"),
+        {"crop": payload.crop, "season": payload.season.value}
+    ).scalar() or 0.0
+    db.close()
+
+    return {
+        "crop": payload.crop,
+        "season": payload.season.value,
+        "demand_forecast_MT": round(demand_pred, 2),
+        "supply_forecast_MT": round(supply_pred, 2)
     }
 
 @router.post("/confirm")
