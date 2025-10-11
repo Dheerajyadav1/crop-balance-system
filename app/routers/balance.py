@@ -6,6 +6,7 @@ from app.models.balance_system import SupplyDemandBalanceSystem
 from sqlalchemy import create_engine, Column, Integer, String, Float, Enum, text
 from sqlalchemy.ext.declarative import declarative_base
 from sqlalchemy.orm import sessionmaker
+import datetime
 
 router = APIRouter()
 
@@ -20,6 +21,14 @@ DATABASE_URL = "postgresql+psycopg2://neondb_owner:npg_nyYXfN5qaMG0@ep-bold-morn
 engine = create_engine(DATABASE_URL, echo=True)
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 Base = declarative_base()
+
+#Year
+# Get the current date and time
+now = datetime.datetime.now()
+
+# Extract the year
+year = now.year
+# Expected output (in the year 2025): 2025
 
 # Base = declarative_base()
 
@@ -78,8 +87,8 @@ def predict(payload: Request):
                 defaults = {
                     "temp": 25.0,
                     "rainfall": 800.0,
-                    "irrigation": payload.irrigation,
-                    "year": payload.year,
+                    "irrigation": 52.307221999999996,
+                    "year": year,
                     "season": payload.season,
                 }
                 val = defaults.get(col, 0.0)
@@ -95,14 +104,14 @@ def predict(payload: Request):
         "area": payload.area,
         "rainfall_adequacy": 800.0 / 1000,
         "temperature_stress": 1,
-        "irrigation_factor": payload.irrigation / 100,
-        "fertilizer_intensity": payload.fertilizer / 150,
-        "tech_adoption": (payload.year - 2009) * 0.03,
+        "irrigation_factor": 52.307221999999996 / 100,
+        "fertilizer_intensity": 132.808412 / 150,
+        "tech_adoption": (year - 2009) * 0.03,
         "crop_rice": 1 if payload.crop == "Rice" else 0,
         "crop_wheat": 1 if payload.crop == "Wheat" else 0,
         "crop_pulse": 1 if payload.crop in ["Gram", "Tur", "Urad", "Moong", "Masoor"] else 0,
     }
-    # supply_pred = spm.predict_row(feat)
+    pred_supply = spm.predict_row(feat)
 
     # --- Save farmer record ---
     db = SessionLocal()
@@ -110,29 +119,68 @@ def predict(payload: Request):
         text("SELECT SUM(production) FROM farmers WHERE crop = :crop AND season = :season"),
         {"crop": payload.crop, "season": payload.season.value}
     ).scalar() or 0.0
-    try:
-        new_farmer = Farmer(
-            year=payload.year,
-            area=payload.area,
-            production=payload.production,
-            yield_per_ha=payload.yield_per_ha,
-            irrigation=payload.irrigation,
-            crop=payload.crop,
-            season=payload.season,
-        )
-        db.add(new_farmer)
-        db.commit()
-        db.refresh(new_farmer)
-        supply_pred = db.execute(
-            text("SELECT SUM(production) FROM farmers WHERE crop = :crop AND season = :season"),
-            {"crop": payload.crop, "season": payload.season.value}
-        ).scalar() or 0.0
 
-    finally:
-        db.close()
+    supply_pred += pred_supply
+    # try:
+    #     new_farmer = Farmer(
+    #         year=year,
+    #         area=payload.area,
+    #         production=payload.production,
+    #         yield_per_ha=payload.production/payload.area,
+    #         irrigation=52.307221999999996,
+    #         crop=payload.crop,
+    #         season=payload.season,
+    #     )
+    #     db.add(new_farmer)
+    #     db.commit()
+    #     db.refresh(new_farmer)
+    #     supply_pred = db.execute(
+    #         text("SELECT SUM(production) FROM farmers WHERE crop = :crop AND season = :season"),
+    #         {"crop": payload.crop, "season": payload.season.value}
+    #     ).scalar() or 0.0
+
+    # finally:
+    #     db.close()
 
     # --- Return balance result ---
     return {
         "status": sdbs.calculate_balance(payload.crop, payload.area, demand_pred, supply_pred),
         "total_production": supply_pred
     }
+
+@router.post("/confirm")
+def confirm(payload: Request):
+    # Run supply prediction internally again
+    
+    feat = {
+        "area": payload.area,
+        "rainfall_adequacy": 800.0 / 1000,
+        "temperature_stress": 1,
+        "irrigation_factor": 52.307221999999996 / 100,
+        "fertilizer_intensity": 132.808412 / 150,
+        "tech_adoption": (year - 2009) * 0.03,
+        "crop_rice": 1 if payload.crop == "Rice" else 0,
+        "crop_wheat": 1 if payload.crop == "Wheat" else 0,
+        "crop_pulse": 1 if payload.crop in ["Gram", "Tur", "Urad", "Moong", "Masoor"] else 0,
+    }
+    
+    supply_pred = spm.predict_row(feat)
+
+    # Now save
+    db = SessionLocal()
+    try:
+        new_farmer = Farmer(
+            year=year,
+            area=payload.area,
+            production=supply_pred,
+            yield_per_ha=supply_pred / payload.area if payload.area else 0.0,
+            irrigation=52.307221999999996,
+            crop=payload.crop,
+            season=payload.season,
+        )
+        db.add(new_farmer)
+        db.commit()
+        db.refresh(new_farmer)
+        return {"message": "Farmer confirmed and saved!", "farmer_id": new_farmer.id}
+    finally:
+        db.close()

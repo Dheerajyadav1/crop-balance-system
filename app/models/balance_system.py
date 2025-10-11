@@ -19,7 +19,7 @@ class SupplyDemandBalanceSystem:
             'crop': crop,
             'demand_forecast_MT': round(demand_forecast, 2),
             'supply_forecast_MT': round(supply_forecast, 2),
-            'balance_ratio': round(balance_ratio, 3),
+            #'balance_ratio': round(balance_ratio, 3),
             'surplus_deficit_MT': round(surplus_deficit, 2),
             **action_data,
             'area_hectares': area
@@ -39,30 +39,30 @@ class SupplyDemandBalanceSystem:
             severity = (0.85 - balance_ratio) / 0.85
             incentive_multiplier = 1 + (severity * 1.5)
             incentive_amount = base_incentive * incentive_multiplier
-            action = "increase_cultivation"
-            urgency = "high" if balance_ratio < 0.7 else "medium"
+            action = "Increase Cultivation"
+            urgency = "High" if balance_ratio < 0.7 else "Medium"
             message = f"🚨 UNDERSUPPLY: Increase {crop} cultivation. {abs(surplus_deficit_val):.1f} MT shortage expected!"
         elif balance_ratio > 1.20:
             severity = (balance_ratio - 1.20) / 0.50
             penalty_multiplier = min(severity * 0.8, 0.6)
             incentive_amount = base_incentive * (1 - penalty_multiplier)
-            action = "diversify_or_reduce"
-            urgency = "medium" if balance_ratio < 1.5 else "high"
+            action = "Change/Reduce Cultivation"
+            urgency = "Medium" if balance_ratio < 1.5 else "High"
             message = f"⚠️  OVERSUPPLY: Consider alternative crops. {surplus_deficit_val:.1f} MT surplus expected!"
         elif 0.95 <= balance_ratio <= 1.05:
             incentive_amount = base_incentive * 1.1
-            action = "maintain_current"
-            urgency = "low"
+            action = "Maintain Current"
+            urgency = "Low"
             message = f"✅ BALANCED: Perfect supply-demand match. Continue current cultivation."
         else:
             incentive_amount = base_incentive
-            action = "maintain_current"
-            urgency = "low"
+            action = "Maintain Current"
+            urgency = "Low"
             message = f"✅ GOOD: Supply-demand within acceptable range."
         return {
             'action': action,
             'urgency': urgency,
-            'incentive_per_hectare_inr': round(incentive_amount, 0),
+            #'incentive_per_hectare_inr': round(incentive_amount, 0),
             'message': message
         }
 

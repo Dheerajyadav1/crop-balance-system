@@ -10,13 +10,11 @@ class SeasonEnum(enum.Enum):
     zaid = "zaid"
 
 class Request(BaseModel):
-    year: int
     area: float
     production: float = 0.0
-    yield_per_ha: float = 0.0
     # temp: float = 25.0
-    fertilizer: float = 100.0
+    #fertilizer: float = 100.0
     # rainfall: float = 800.0
-    irrigation: float = 50.0
+    #irrigation: float = 50.0
     crop: str
     season: SeasonEnum
