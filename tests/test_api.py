@@ -9,7 +9,6 @@ from fastapi.testclient import TestClient
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 from sqlalchemy.pool import StaticPool
-from sklearn.preprocessing import LabelEncoder
 
 from app.routers import balance
 
@@ -23,12 +22,11 @@ class ApiTests(unittest.TestCase):
         patches = [
             patch.object(balance, "SessionLocal", self.sessions),
             patch.object(balance, "current_year", return_value=2026),
-            patch.object(balance.dpm, "demand_model", object()),
-            patch.object(balance.dpm, "scaler", object()),
-            patch.object(balance.spm, "model", object()),
-            patch.object(balance.spm, "scaler", object()),
-            patch.object(balance.dpm, "feature_cols", ["year", "crop_encoded", "temp", "population_growth"]),
-            patch.object(balance.dpm, "crop_encoder", LabelEncoder().fit(["Rice", "Wheat"])),
+            patch.object(balance.dpm, "pipeline", object()),
+            patch.object(balance.dpm, "metadata", {"categories": {"crop": ["Rice", "Wheat"]}}),
+            patch.object(balance.spm, "pipeline", object()),
+            patch.object(balance.spm, "metadata", {}),
+            patch.object(balance.dpm, "feature_cols", ["crop", "year"]),
             patch.object(balance.dpm, "predict_row", return_value=1.0),
             patch.object(balance.spm, "feature_cols", ["year"]),
             patch.object(balance.spm, "predict_yield", return_value=4.0),
@@ -65,8 +63,7 @@ class ApiTests(unittest.TestCase):
         demand_features = balance.dpm.predict_row.call_args.args[0]
         self.client.post("/predict", json=self.payload)
         self.assertEqual(demand_features, balance.dpm.predict_row.call_args.args[0])
-        self.assertEqual(demand_features["temp"], 25)
-        self.assertAlmostEqual(demand_features["population_growth"], 0.204)
+        self.assertEqual(demand_features, {"crop": "Rice", "year": 2026})
 
     def test_invalid_inputs_and_unknown_crop(self):
         for changes in ({"area": 0}, {"area": -1}, {"crop": " "}, {"crop": "Unknown"}, {"season": "winter"}):

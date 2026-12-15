@@ -1,0 +1,190 @@
+{
+  "format_version": 2,
+  "task": "demand",
+  "algorithm": "RandomForestRegressor",
+  "target": "optimal_requirements",
+  "target_units": "million tonnes (unverified requirement target)",
+  "input_features": [
+    "crop",
+    "year"
+  ],
+  "categorical_features": [
+    "crop"
+  ],
+  "categories": {
+    "crop": [
+      "Bajra",
+      "Barley",
+      "Cotton",
+      "Groundnut",
+      "Maize",
+      "Mustard",
+      "Potato",
+      "Pulses",
+      "Rice",
+      "Soybean",
+      "Sugarcane",
+      "Wheat"
+    ]
+  },
+  "transformed_features": [
+    "crop_Bajra",
+    "crop_Barley",
+    "crop_Cotton",
+    "crop_Groundnut",
+    "crop_Maize",
+    "crop_Mustard",
+    "crop_Potato",
+    "crop_Pulses",
+    "crop_Rice",
+    "crop_Soybean",
+    "crop_Sugarcane",
+    "crop_Wheat",
+    "year"
+  ],
+  "hyperparameters": {
+    "bootstrap": true,
+    "ccp_alpha": 0.0,
+    "criterion": "squared_error",
+    "max_depth": 10,
+    "max_features": 1.0,
+    "max_leaf_nodes": null,
+    "max_samples": null,
+    "min_impurity_decrease": 0.0,
+    "min_samples_leaf": 1,
+    "min_samples_split": 5,
+    "min_weight_fraction_leaf": 0.0,
+    "monotonic_cst": null,
+    "n_estimators": 100,
+    "n_jobs": 1,
+    "oob_score": false,
+    "random_state": 42,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "trained_at_utc": "2026-12-15T13:10:37.704913+00:00",
+  "python_version": "3.11.9",
+  "library_versions": {
+    "scikit-learn": "1.9.1",
+    "numpy": "2.4.6",
+    "pandas": "3.1.2",
+    "joblib": "1.6.0"
+  },
+  "data": {
+    "file": "final_data.csv",
+    "sha256": "204e1ca2c9ec7a3dab20a5f09c3817db650d2b511cc653fcf35255d749f321e6",
+    "input_frame_sha256": "204e1ca2c9ec7a3dab20a5f09c3817db650d2b511cc653fcf35255d749f321e6"
+  },
+  "partitions": {
+    "train": {
+      "raw_rows": 41892,
+      "exact_duplicates_removed": 0,
+      "invalid_targets_removed": 0,
+      "usable_rows": 41892,
+      "years": [
+        2000,
+        2001,
+        2002,
+        2003,
+        2004,
+        2005,
+        2006,
+        2007,
+        2008,
+        2009,
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020
+      ],
+      "crop_counts": {
+        "Bajra": 3282,
+        "Barley": 3291,
+        "Cotton": 3290,
+        "Groundnut": 3295,
+        "Maize": 3927,
+        "Mustard": 3341,
+        "Potato": 3125,
+        "Pulses": 3353,
+        "Rice": 3943,
+        "Soybean": 3309,
+        "Sugarcane": 3838,
+        "Wheat": 3898
+      }
+    },
+    "validation": {
+      "raw_rows": 4157,
+      "exact_duplicates_removed": 0,
+      "invalid_targets_removed": 0,
+      "usable_rows": 4157,
+      "years": [
+        2021,
+        2022
+      ],
+      "crop_counts": {
+        "Bajra": 313,
+        "Barley": 305,
+        "Cotton": 310,
+        "Groundnut": 339,
+        "Maize": 394,
+        "Mustard": 355,
+        "Potato": 329,
+        "Pulses": 305,
+        "Rice": 389,
+        "Soybean": 354,
+        "Sugarcane": 374,
+        "Wheat": 390
+      }
+    },
+    "test": {
+      "raw_rows": 3951,
+      "exact_duplicates_removed": 0,
+      "invalid_targets_removed": 0,
+      "usable_rows": 3951,
+      "years": [
+        2023,
+        2024
+      ],
+      "crop_counts": {
+        "Bajra": 301,
+        "Barley": 317,
+        "Cotton": 318,
+        "Groundnut": 313,
+        "Maize": 358,
+        "Mustard": 298,
+        "Potato": 323,
+        "Pulses": 332,
+        "Rice": 362,
+        "Soybean": 296,
+        "Sugarcane": 372,
+        "Wheat": 361
+      }
+    }
+  },
+  "training_seconds": 4.00445999999647,
+  "validation_prediction_seconds": 0.0491178999945987,
+  "validation_metrics": {
+    "MAE": 2.6336157181591324,
+    "RMSE": 6.588136326263155,
+    "R2": 0.7000422083504594,
+    "WAPE_percent": 50.63983506379002
+  },
+  "test_metrics": null,
+  "test_status": "Reserved for Phase 3; not used for fitting, tuning, or prediction",
+  "selection": "Fixed legacy Random Forest tree count/depth/split; no hyperparameter search or test-set selection",
+  "limitations": [
+    "Dataset provenance unverified",
+    "Coarse crop/year estimates, not personalized agronomic forecasts",
+    "No economic, geographic or market-scope evidence",
+    "Trees cannot extrapolate a year trend beyond training years"
+  ],
+  "artifact_sha256": "b7224ef60078e89bc7c938bca03fd132050eb7958d77de40443a3a8ed233dc78",
+  "artifact_bytes": 604838
+}

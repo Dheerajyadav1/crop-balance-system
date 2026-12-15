@@ -25,16 +25,13 @@ def api(monkeypatch):
     monkeypatch.setattr(balance, "SessionLocal", sessionmaker(bind=engine))
     monkeypatch.setattr(balance, "database_initialized", True)
     monkeypatch.setattr(balance, "current_year", lambda: 2026)
-    for name in ("demand_model", "scaler"):
-        monkeypatch.setattr(balance.dpm, name, object())
-    monkeypatch.setattr(balance.dpm, "feature_cols", ["year", "crop_encoded"])
-    encoder = Mock()
-    encoder.transform.return_value = [0]
-    monkeypatch.setattr(balance.dpm, "crop_encoder", encoder)
+    monkeypatch.setattr(balance.dpm, "pipeline", object())
+    monkeypatch.setattr(balance.dpm, "metadata", {"categories":{"crop":["Rice","Sugarcane"]}})
+    monkeypatch.setattr(balance.dpm, "feature_cols", ["crop", "year"])
     monkeypatch.setattr(balance.dpm, "predict_row", Mock(return_value=1.0))
-    for name in ("model", "scaler"):
-        monkeypatch.setattr(balance.spm, name, object())
-    monkeypatch.setattr(balance.spm, "feature_cols", ["year"])
+    monkeypatch.setattr(balance.spm, "pipeline", object())
+    monkeypatch.setattr(balance.spm, "metadata", {})
+    monkeypatch.setattr(balance.spm, "feature_cols", ["crop", "season", "year"])
     monkeypatch.setattr(balance.spm, "predict_yield", Mock(return_value=4.0))
     with TestClient(app, raise_server_exceptions=True) as client:
         yield client
@@ -128,8 +125,8 @@ def test_idempotent_retry_conflict_and_distinct_registration(api):
 def test_retry_does_not_need_loaded_models(api, monkeypatch):
     headers={"Idempotency-Key":"retry-offline"}
     first=api.post("/confirm", json=PAYLOAD, headers=headers)
-    monkeypatch.setattr(balance.spm,"model",None)
-    monkeypatch.setattr(balance.dpm,"demand_model",None)
+    monkeypatch.setattr(balance.spm,"pipeline",None)
+    monkeypatch.setattr(balance.dpm,"pipeline",None)
     assert api.post("/confirm", json=PAYLOAD, headers=headers).json() == first.json()
 
 
@@ -150,7 +147,7 @@ def test_invalid_predictions_are_service_errors(api, value):
 
 def test_readiness_and_liveness(api,monkeypatch):
     assert api.get("/ready").status_code == 200
-    monkeypatch.setattr(balance.dpm,"scaler",None)
+    monkeypatch.setattr(balance.dpm,"metadata",None)
     assert api.get("/ready").status_code == 503
     assert api.head("/ready").status_code == 503
     assert api.get("/health").status_code == 200
@@ -231,25 +228,24 @@ def test_year_filter(api):
 def test_supply_model_rejects_unknown_reference_categories():
     from app.models.supply_model import CropYieldPredictionModel
     model=CropYieldPredictionModel()
-    model.feature_cols=["crop_Rice","season_Kharif","year"]
+    model.feature_cols=["crop","season","year"]
     with pytest.raises(ValueError):
         model._default_feature_row("Potato","kharif",2026)
     with pytest.raises(ValueError):
         model._default_feature_row("Rice","zaid",2026)
     row=model._default_feature_row("Rice","kharif",2026)
-    assert row.iloc[0]["crop_Rice"] == 1
-    assert row.iloc[0]["season_Kharif"] == 1
+    assert row.iloc[0]["crop"] == "Rice"
+    assert row.iloc[0]["season"] == "kharif"
 
 
 def test_startup_success_loads_once_without_training(api,monkeypatch):
     def load_demand():
-        balance.dpm.demand_model=object()
-        balance.dpm.scaler=object()
+        balance.dpm.pipeline=object()
+        balance.dpm.metadata={"categories":{"crop":["Rice"]}}
         balance.dpm.feature_cols=["year"]
-        balance.dpm.crop_encoder=object()
     def load_supply():
-        balance.spm.model=object()
-        balance.spm.scaler=object()
+        balance.spm.pipeline=object()
+        balance.spm.metadata={}
         balance.spm.feature_cols=["year"]
     demand_load=Mock(side_effect=load_demand)
     supply_load=Mock(side_effect=load_supply)

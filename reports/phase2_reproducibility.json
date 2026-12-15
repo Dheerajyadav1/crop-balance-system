@@ -1,0 +1,28 @@
+{
+  "fixed_seed": 42,
+  "independent_retrain": true,
+  "tasks": {
+    "demand": {
+      "validation_metrics_identical": true,
+      "sample_prediction_identical": true,
+      "validation_metrics": {
+        "MAE": 2.6336157181591324,
+        "RMSE": 6.588136326263155,
+        "R2": 0.7000422083504594,
+        "WAPE_percent": 50.63983506379002
+      },
+      "retrain_seconds": 3.4863171000033617
+    },
+    "yield": {
+      "validation_metrics_identical": true,
+      "sample_prediction_identical": true,
+      "validation_metrics": {
+        "MAE": 0.8511896878310257,
+        "RMSE": 2.4724996104902957,
+        "R2": 0.984181148105225,
+        "WAPE_percent": 10.0727035156632
+      },
+      "retrain_seconds": 5.059114200004842
+    }
+  }
+}

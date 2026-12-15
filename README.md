@@ -10,8 +10,8 @@ Requires Python 3.10 or later.
 ```powershell
 python -m venv .venv
 .venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-python train_models.py
+pip install -r requirements.txt -c constraints-models.txt
+python train_models.py --force
 uvicorn app.main:app --reload
 ```
 
@@ -66,7 +66,7 @@ Area must be finite and positive; overflow in estimated production is rejected. 
 is accepted as finite/nonnegative for compatibility, but estimated yield determines stored production.
 Invalid requests return 422, conflicting retry keys 409, and unavailable models/storage or invalid
 model output 503. Existing response fields remain; balance results add ratio and classification.
-The original demand feature formulas remain pending the Phase 2 ML review.
+Both models now use complete fitted preprocessing pipelines: requirement uses crop/year; yield uses crop/season/year. No synthetic economic or fixed environmental inputs are used. New records store unknown irrigation as NULL.
 
 ## Safe confirmation retries
 
@@ -124,11 +124,30 @@ production registration service. See [the audit](docs/PROJECT_AUDIT.md) and
 ## Tests
 
 ```powershell
-pip install -r requirements-dev.txt
-python -m pytest -q --junitxml=reports/phase1_tests.xml
+pip install -r requirements-dev.txt -c constraints-models.txt
+python -m pytest -q --junitxml=reports/phase2_tests.xml
 ```
 
-Tests use isolated SQLite databases and stubbed model predictions; they never load existing model artifacts or connect to the remote database. The concurrency test uses a temporary SQLite file.
+Tests use isolated SQLite databases, mocked API predictions, and small explicitly synthetic pipeline fixtures. They never load the repository artifacts or connect to the remote database. The concurrency test uses a temporary SQLite file. An opt-in real-artifact check is available with `python scripts/smoke_pipelines.py` after local training.
+
+## Machine learning methodology
+
+Training fits complete scikit-learn pipelines on data through 2020, evaluates 2021-2022,
+and reserves 2023-2024 for Phase 3. The saved models are not refitted on validation/test data.
+Versioned artifacts include feature contracts, data checksums, partition counts, metrics and
+library versions. Load only trusted artifacts; a checksum is not a security signature.
+Legacy artifacts require `python train_models.py --force`; no legacy pickle is loaded for migration.
+
+| Validation task | MAE | RMSE | R? |
+|---|---:|---:|---:|
+| Unverified requirement (million tonnes) | 2.633616 | 6.588136 | 0.700042 |
+| Yield (tonnes/hectare) | 0.851190 | 2.472500 | 0.984181 |
+
+These are chronological **validation** results, not final test or verified market accuracy.
+Requirement WAPE is 50.64%; yield's pooled R? does not establish within-crop accuracy.
+Baselines and algorithm comparison are Phase 3 work. See [ML methodology](docs/ML_PIPELINE.md),
+[training evidence](reports/phase2_training.json), and [Phase 2 report](docs/PHASE_2_REPORT.md).
+The three-field yield model cannot personalize predictions using soil/weather observations.
 
 ## Deployment
 

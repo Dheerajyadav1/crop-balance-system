@@ -1,4 +1,4 @@
-﻿"""Crop endpoints and local/PostgreSQL persistence."""
+"""Crop endpoints and local/PostgreSQL persistence."""
 import datetime
 import hashlib
 import json
@@ -46,9 +46,6 @@ class Confirmation(Base):
     farmer_id = Column(Integer, ForeignKey("farmers.id"), nullable=False, unique=True)
 
 
-custom_defaults = {"avg_rainfall_mm": 900, "avg_temp_C": 27, "soil_ph": 6.5,
-    "nitrogen_kg_ha": 150, "phosphorus_kg_ha": 50, "potassium_kg_ha": 80,
-    "fertilizer_used_kg_ha": 120, "irrigation_pct": 60, "rainy_days": 55}
 dpm = DemandPredictionModel()
 spm = CropYieldPredictionModel()
 sdbs = SupplyDemandBalanceSystem(dpm, spm)
@@ -60,11 +57,11 @@ def current_year():
 
 def demand_ready():
     return all(getattr(dpm, key, None) is not None for key in
-               ("demand_model", "scaler", "feature_cols", "crop_encoder"))
+               ("pipeline", "metadata", "feature_cols"))
 
 
 def supply_ready():
-    return all(getattr(spm, key, None) is not None for key in ("model", "scaler", "feature_cols"))
+    return all(getattr(spm, key, None) is not None for key in ("pipeline", "metadata", "feature_cols"))
 
 
 def initialize_resources():
@@ -76,8 +73,8 @@ def initialize_resources():
         database_initialized = True
     except SQLAlchemyError:
         logger.error("Database initialization failed; check configuration and schema migrations.")
-    for model, fields in ((dpm, ("demand_model", "scaler", "feature_cols", "crop_encoder")),
-                          (spm, ("model", "scaler", "feature_cols", "feature_means"))):
+    for model, fields in ((dpm, ("pipeline", "metadata", "feature_cols")),
+                          (spm, ("pipeline", "metadata", "feature_cols"))):
         for field in fields:
             setattr(model, field, None)
         try:
@@ -86,7 +83,7 @@ def initialize_resources():
             for field in fields:
                 setattr(model, field, None)
             # Do not include exception text, connection URLs, or serialized values in logs.
-            logger.error("%s unavailable; run python train_models.py with trusted data/artifacts.", type(model).__name__)
+            logger.error("%s unavailable; run python train_models.py --force with trusted source data.", type(model).__name__)
 
 
 def readiness():
@@ -103,25 +100,15 @@ def readiness():
 
 def demand_features(crop, year):
     if not demand_ready():
-        raise HTTPException(503, "Demand model unavailable. Run python train_models.py and restart.")
-    try:
-        encoded = int(dpm.crop_encoder.transform([crop])[0])
-    except ValueError:
-        raise HTTPException(422, "Crop unsupported by the loaded demand model.") from None
-    defaults = {"year": year, "temp": 25.0, "rainfall": 800.0, "irrigation": 52.3,
-        "population_growth": (year - 2009) * .012, "urbanization_rate": 35 + (year - 2009) * .5,
-        "gdp_per_capita": 1500 + (year - 2009) * 120, "inflation_rate": 5.0, "export_demand": 1.1,
-        "season_kharif": int(crop in ["Rice", "Maize", "Cotton", "Sugarcane"]),
-        "season_rabi": int(crop in ["Wheat", "Gram", "Rapeseed & Mustard"]), "crop_encoded": encoded}
-    try:
-        return {col: defaults[col] for col in dpm.feature_cols}
-    except KeyError:
-        raise HTTPException(503, "Demand model feature contract is incompatible. Retrain the model.") from None
+        raise HTTPException(503, "Demand model unavailable. Run python train_models.py --force and restart.")
+    if crop not in dpm.metadata["categories"]["crop"]:
+        raise HTTPException(422, "Crop unsupported by the loaded demand model.")
+    return {"crop": crop, "year": year}
 
 
 def require_supply_model():
     if not supply_ready():
-        raise HTTPException(503, "Supply model unavailable. Run python train_models.py and restart.")
+        raise HTTPException(503, "Supply model unavailable. Run python train_models.py --force and restart.")
 
 
 def checked_estimate(value):
@@ -143,7 +130,7 @@ def demand_estimate(crop, year):
 def production_estimate(payload, year):
     require_supply_model()
     try:
-        predicted_yield = checked_estimate(spm.predict_yield(payload.crop, payload.season.value, year, custom_defaults))
+        predicted_yield = checked_estimate(spm.predict_yield(payload.crop, payload.season.value, year))
         return checked_estimate(predicted_yield * payload.area)
     except HTTPException:
         raise
@@ -221,7 +208,7 @@ def confirm(payload: Request, idempotency_key: str | None = Header(default=None,
             demand_features(payload.crop, year)
             production = production_estimate(payload, year)
             farmer = Farmer(year=year, area=payload.area, production=production,
-                yield_per_ha=production / payload.area, irrigation=custom_defaults["irrigation_pct"],
+                yield_per_ha=production / payload.area, irrigation=None,
                 crop=payload.crop, season=payload.season)
             try:
                 db.add(farmer)
