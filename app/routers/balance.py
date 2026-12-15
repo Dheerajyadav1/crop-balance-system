@@ -3,7 +3,7 @@ from app.utils.schema import Request, SeasonEnum, DemandRequest
 from app.models.demand_model import DemandPredictionModel
 from app.models.supply_model import CropYieldPredictionModel
 from app.models.balance_system import SupplyDemandBalanceSystem
-from sqlalchemy import create_engine, Column, Integer, String, Float, Enum, text
+from sqlalchemy import create_engine, Column, Integer, String, Float, Enum, func
 from sqlalchemy.ext.declarative import declarative_base
 from sqlalchemy.orm import sessionmaker
 import datetime
@@ -13,21 +13,23 @@ router = APIRouter()
 # ----------------------------------------------------------------------
 # 🗄️ Database Configuration
 # ----------------------------------------------------------------------
-DATABASE_URL = (
-    "postgresql+psycopg2://neondb_owner:"
-    "npg_nyYXfN5qaMG0@ep-bold-morning-adlow3e3-pooler.c-2.us-east-1.aws.neon.tech/"
-    "kisanmitra?sslmode=require"
-)
+import os
+import logging
 
-engine = create_engine(DATABASE_URL, echo=True)
+DATABASE_URL = os.environ.get("DATABASE_URL", "sqlite:///./crop_balance.db")
+engine = create_engine(
+    DATABASE_URL,
+    pool_pre_ping=True,
+    connect_args={"check_same_thread": False} if DATABASE_URL.startswith("sqlite:") else {},
+)
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 Base = declarative_base()
 
 # ----------------------------------------------------------------------
 # 📅 Current Year
 # ----------------------------------------------------------------------
-now = datetime.datetime.now()
-year = now.year
+def current_year():
+    return datetime.date.today().year
 
 # ----------------------------------------------------------------------
 # 👨‍🌾 Farmer Table
@@ -45,7 +47,7 @@ class Farmer(Base):
     season = Column(Enum(SeasonEnum), index=True)
 
 
-Base.metadata.create_all(bind=engine)
+
 
 # ----------------------------------------------------------------------
 # 🌾 Default values for supply model
@@ -69,15 +71,46 @@ dpm = DemandPredictionModel()
 spm = CropYieldPredictionModel()
 sdbs = SupplyDemandBalanceSystem(demand_model=dpm, supply_model=spm)
 
-try:
-    dpm.load()
-except Exception:
-    pass
+def initialize_resources():
+    """Initialize storage and load models after optional startup training."""
+    Base.metadata.create_all(bind=engine)
+    for model in (dpm, spm):
+        try:
+            model.load()
+        except Exception:
+            logging.getLogger(__name__).exception("Could not load %s", type(model).__name__)
 
-try:
-    spm.load()
-except Exception:
-    pass
+
+def demand_features(crop, year):
+    if dpm.feature_cols is None or dpm.crop_encoder is None:
+        raise HTTPException(status_code=503, detail="Demand model unavailable. Train models first.")
+    try:
+        encoded = int(dpm.crop_encoder.transform([crop])[0])
+    except ValueError:
+        raise HTTPException(status_code=422, detail="Unsupported crop for demand prediction.")
+    defaults = {
+        "year": year, "temp": 25.0, "rainfall": 800.0, "irrigation": 52.3,
+        "population_growth": (year - 2009) * 0.012,
+        "urbanization_rate": 35 + (year - 2009) * 0.5,
+        "gdp_per_capita": 1500 + (year - 2009) * 120,
+        "inflation_rate": 5.0, "export_demand": 1.1,
+        "season_kharif": int(crop in ["Rice", "Maize", "Cotton", "Sugarcane"]),
+        "season_rabi": int(crop in ["Wheat", "Gram", "Rapeseed & Mustard"]),
+        "crop_encoded": encoded,
+    }
+    return {col: defaults[col] for col in dpm.feature_cols}
+
+
+def require_supply_model():
+    if spm.feature_cols is None:
+        raise HTTPException(status_code=503, detail="Supply model unavailable. Train models first.")
+
+
+def existing_supply(crop, season, year):
+    with SessionLocal() as db:
+        return db.query(func.coalesce(func.sum(Farmer.production), 0.0)).filter(
+            Farmer.crop == crop, Farmer.season == season, Farmer.year == year
+        ).scalar()
 
 # ----------------------------------------------------------------------
 # 🔮 /predict — Predict demand & supply, save to DB, return balance
@@ -85,50 +118,14 @@ except Exception:
 @router.post("/predict")
 def predict(payload: Request):
     """
-    Predicts demand (in MT) and supply (in tonnes).
+    Predicts demand (in million tonnes) and supply (in tonnes).
     Schema remains unchanged.
     """
-    # --- Demand ---
-    if dpm.feature_cols is None:
-        raise HTTPException(status_code=500, detail="Demand model not loaded. Train first.")
-
-    features = {}
-    for col in dpm.feature_cols:
-        if col == "crop_encoded":
-            try:
-                features[col] = int(dpm.crop_encoder.transform([payload.crop])[0])  # type: ignore
-            except Exception:
-                features[col] = 0
-        else:
-            val = getattr(payload, col, None)
-            if val is None:
-                defaults = {
-                    "temp": 25.0,
-                    "rainfall": 800.0,
-                    "irrigation": 52.3,
-                    "year": year,
-                    "season": payload.season,
-                }
-                val = defaults.get(col, 0.0)
-            features[col] = val
-
-    # Demand in million tonnes (MT)
-    demand_pred_MT = dpm.predict_row(features)
-
-    # --- Supply ---
-    if spm.feature_cols is None:
-        raise HTTPException(status_code=500, detail="Supply model not loaded. Train first.")
-
-    # Supply in tonnes (yield × area)
+    year = current_year()
+    demand_pred_MT = dpm.predict_row(demand_features(payload.crop, year))
+    require_supply_model()
     pred_supply_tonnes = spm.predict_yield(payload.crop, payload.season.value, year, custom_defaults) * payload.area
-
-    # Get existing supply in tonnes from DB
-    db = SessionLocal()
-    existing_supply_tonnes = db.execute(
-        text("SELECT SUM(production) FROM farmers WHERE crop = :crop AND season = :season"),
-        {"crop": payload.crop, "season": payload.season.value},
-    ).scalar() or 0.0
-    db.close()
+    existing_supply_tonnes = existing_supply(payload.crop, payload.season, year)
 
     # Total supply in tonnes
     total_supply_tonnes = existing_supply_tonnes + pred_supply_tonnes
@@ -152,29 +149,9 @@ def demand(payload: DemandRequest):
     Predict demand (MT) and fetch existing supply (tonnes).
     Schema unchanged.
     """
-    if dpm.feature_cols is None:
-        raise HTTPException(status_code=500, detail="Demand model not loaded. Train first.")
-
-    features = {}
-    for col in dpm.feature_cols:
-        if col == "crop_encoded":
-            try:
-                features[col] = int(dpm.crop_encoder.transform([payload.crop])[0])  # type: ignore
-            except Exception:
-                features[col] = 0
-        elif col == "year":
-            features[col] = year
-        else:
-            features[col] = 0.0
-
-    demand_pred_MT = dpm.predict_row(features)
-
-    db = SessionLocal()
-    supply_pred_tonnes = db.execute(
-        text("SELECT SUM(production) FROM farmers WHERE crop = :crop AND season = :season"),
-        {"crop": payload.crop, "season": payload.season.value},
-    ).scalar() or 0.0
-    db.close()
+    year = current_year()
+    demand_pred_MT = dpm.predict_row(demand_features(payload.crop, year))
+    supply_pred_tonnes = existing_supply(payload.crop, payload.season, year)
 
     # ✅ Schema unchanged
     return {
@@ -195,6 +172,9 @@ def confirm(payload: Request):
     Schema unchanged.
     """
     # Predict yield × area = tonnes
+    year = current_year()
+    require_supply_model()
+    demand_features(payload.crop, year)
     supply_pred_tonnes = spm.predict_yield(payload.crop, payload.season.value, year, custom_defaults) * payload.area
 
     db = SessionLocal()
@@ -218,5 +198,8 @@ def confirm(payload: Request):
             "farmer_id": new_farmer.id,
             "production": supply_pred_tonnes  # in tonnes
         }
+    except Exception:
+        db.rollback()
+        raise
     finally:
         db.close()

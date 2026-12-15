@@ -116,9 +116,9 @@ class CropYieldPredictionModel:
         # Handle one-hot encoding for crop and season
         for col in self.feature_cols:  # type: ignore
             if col.startswith("crop_"):
-                row[col] = 1 if crop.lower() in col.lower() else 0
+                row[col] = 1 if crop.casefold() == col[len("crop_"):].casefold() else 0
             elif col.startswith("season_"):
-                row[col] = 1 if season.lower() in col.lower() else 0
+                row[col] = 1 if season.casefold() == col[len("season_"):].casefold() else 0
 
         # Ensure all columns exist
         missing_cols = [c for c in self.feature_cols if c not in row]  # type: ignore

@@ -1,26 +1,21 @@
-from pydantic import BaseModel
-from typing import Optional, List
-# from sqlalchemy import create_engine, Column, Integer, String, Float, Enum
+from enum import Enum
 
-import enum
+from pydantic import BaseModel, Field, ConfigDict
 
-class SeasonEnum(enum.Enum):
+
+class SeasonEnum(str, Enum):
     kharif = "kharif"
     rabi = "rabi"
     zaid = "zaid"
 
-class Request(BaseModel):
-    area: float
-    production: float = 0.0
-    # temp: float = 25.0
-    #fertilizer: float = 100.0
-    # rainfall: float = 800.0
-    #irrigation: float = 50.0
-    crop: str
-    season: SeasonEnum
 
-
-# New simplified schema for /demand route
 class DemandRequest(BaseModel):
-    crop: str
+    model_config = ConfigDict(str_strip_whitespace=True, allow_inf_nan=False)
+
+    crop: str = Field(min_length=1, max_length=100)
     season: SeasonEnum
+
+
+class Request(DemandRequest):
+    area: float = Field(gt=0)
+    production: float = Field(default=0.0, ge=0)
