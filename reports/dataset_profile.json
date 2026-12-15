@@ -1,0 +1,844 @@
+{
+  "method": "All rows; CSV lexical missing markers; inferred numeric types; population SD; linear quantiles; pairwise finite Pearson correlation; pooled 1.5 IQR outliers are review flags, not errors. Range rules are screening checks, not full agronomic validation.",
+  "datasets": [
+    {
+      "path": "app/data/final_data.csv",
+      "bytes": 3142701,
+      "sha256": "204e1ca2c9ec7a3dab20a5f09c3817db650d2b511cc653fcf35255d749f321e6",
+      "rows": 50000,
+      "column_count": 10,
+      "columns": {
+        "year": {
+          "missing_count": 0,
+          "missing_percent": 0.0,
+          "inferred_dtype": "integer",
+          "nonfinite_nonmissing_count": 0,
+          "distribution": {
+            "min": 2000.0,
+            "q25": 2006.0,
+            "median": 2012.0,
+            "q75": 2018.0,
+            "max": 2024.0,
+            "mean": 2012.07708,
+            "std_population": 7.189357319927839
+          },
+          "iqr_outlier_count": 0
+        },
+        "area_million_hectares": {
+          "missing_count": 0,
+          "missing_percent": 0.0,
+          "inferred_dtype": "float",
+          "nonfinite_nonmissing_count": 0,
+          "distribution": {
+            "min": 0.005,
+            "q25": 0.1961,
+            "median": 0.3868,
+            "q75": 0.6398,
+            "max": 2.4994,
+            "mean": 0.48713443,
+            "std_population": 0.4261626082175384
+          },
+          "iqr_outlier_count": 2291
+        },
+        "production_million_tonnes": {
+          "missing_count": 0,
+          "missing_percent": 0.0,
+          "inferred_dtype": "float",
+          "nonfinite_nonmissing_count": 0,
+          "distribution": {
+            "min": 0.0038,
+            "q25": 0.3696,
+            "median": 0.8555,
+            "q75": 3.43945,
+            "max": 79.3552,
+            "mean": 4.707258789999999,
+            "std_population": 10.890082204986404
+          },
+          "iqr_outlier_count": 6146
+        },
+        "yield_tonnes_per_hectare": {
+          "missing_count": 0,
+          "missing_percent": 0.0,
+          "inferred_dtype": "float",
+          "nonfinite_nonmissing_count": 0,
+          "distribution": {
+            "min": 0.5,
+            "q25": 1.321,
+            "median": 2.557,
+            "q75": 4.205,
+            "max": 100.0,
+            "mean": 11.1493968,
+            "std_population": 22.99593436025485
+          },
+          "iqr_outlier_count": 8361
+        },
+        "temperature_celsius": {
+          "missing_count": 0,
+          "missing_percent": 0.0,
+          "inferred_dtype": "float",
+          "nonfinite_nonmissing_count": 0,
+          "distribution": {
+            "min": 7.72,
+            "q25": 20.79,
+            "median": 25.12,
+            "q75": 29.4,
+            "max": 40.65,
+            "mean": 24.7655688,
+            "std_population": 6.151081235723241
+          },
+          "iqr_outlier_count": 3
+        },
+        "fertilizer_kg_per_hectare": {
+          "missing_count": 0,
+          "missing_percent": 0.0,
+          "inferred_dtype": "float",
+          "nonfinite_nonmissing_count": 0,
+          "distribution": {
+            "min": 5.2,
+            "q25": 69.4,
+            "median": 111.6,
+            "q75": 175.1,
+            "max": 511.8,
+            "mean": 132.808412,
+            "std_population": 88.01185560388018
+          },
+          "iqr_outlier_count": 2015
+        },
+        "rainfal_mm": {
+          "missing_count": 0,
+          "missing_percent": 0.0,
+          "inferred_dtype": "float",
+          "nonfinite_nonmissing_count": 0,
+          "distribution": {
+            "min": 146.0,
+            "q25": 541.7,
+            "median": 740.2,
+            "q75": 998.4,
+            "max": 3041.0,
+            "mean": 851.3778159999999,
+            "std_population": 481.52528594900406
+          },
+          "iqr_outlier_count": 3336
+        },
+        "irrigation_pct": {
+          "missing_count": 0,
+          "missing_percent": 0.0,
+          "inferred_dtype": "float",
+          "nonfinite_nonmissing_count": 0,
+          "distribution": {
+            "min": 0.0,
+            "q25": 35.5,
+            "median": 52.2,
+            "q75": 69.0,
+            "max": 100.0,
+            "mean": 52.307222,
+            "std_population": 22.04458159373219
+          },
+          "iqr_outlier_count": 0
+        },
+        "crop": {
+          "missing_count": 0,
+          "missing_percent": 0.0,
+          "inferred_dtype": "string",
+          "unique_count": 12
+        },
+        "optimal_requirements": {
+          "missing_count": 0,
+          "missing_percent": 0.0,
+          "inferred_dtype": "float",
+          "nonfinite_nonmissing_count": 0,
+          "distribution": {
+            "min": 0.0042,
+            "q25": 0.4068,
+            "median": 0.94115,
+            "q75": 3.77515,
+            "max": 88.308,
+            "mean": 5.178955542,
+            "std_population": 11.986325963338846
+          },
+          "iqr_outlier_count": 6147
+        }
+      },
+      "exact_duplicate_count": 0,
+      "categories": {
+        "crop": {
+          "Bajra": 3896,
+          "Barley": 3913,
+          "Cotton": 3918,
+          "Groundnut": 3947,
+          "Maize": 4679,
+          "Mustard": 3994,
+          "Potato": 3777,
+          "Pulses": 3990,
+          "Rice": 4694,
+          "Soybean": 3959,
+          "Sugarcane": 4584,
+          "Wheat": 4649
+        },
+        "season": null,
+        "state": null,
+        "year": {
+          "2000": 1919,
+          "2001": 1934,
+          "2002": 1962,
+          "2003": 2015,
+          "2004": 1999,
+          "2005": 1992,
+          "2006": 1986,
+          "2007": 1974,
+          "2008": 1989,
+          "2009": 2012,
+          "2010": 1891,
+          "2011": 1989,
+          "2012": 2074,
+          "2013": 1948,
+          "2014": 2095,
+          "2015": 2087,
+          "2016": 2056,
+          "2017": 1979,
+          "2018": 1993,
+          "2019": 2004,
+          "2020": 1994,
+          "2021": 2070,
+          "2022": 2087,
+          "2023": 1972,
+          "2024": 1979
+        }
+      },
+      "invalid_records": {
+        "year": {
+          "count": 0,
+          "csv_rows_first_20": []
+        },
+        "area_million_hectares": {
+          "count": 0,
+          "csv_rows_first_20": []
+        },
+        "production_million_tonnes": {
+          "count": 0,
+          "csv_rows_first_20": []
+        },
+        "yield_tonnes_per_hectare": {
+          "count": 0,
+          "csv_rows_first_20": []
+        },
+        "temperature_celsius": {
+          "count": 0,
+          "csv_rows_first_20": []
+        },
+        "fertilizer_kg_per_hectare": {
+          "count": 0,
+          "csv_rows_first_20": []
+        },
+        "rainfal_mm": {
+          "count": 0,
+          "csv_rows_first_20": []
+        },
+        "irrigation_pct": {
+          "count": 0,
+          "csv_rows_first_20": []
+        },
+        "optimal_requirements": {
+          "count": 0,
+          "csv_rows_first_20": []
+        }
+      },
+      "year_range": [
+        2000,
+        2024
+      ],
+      "target": {
+        "column": "optimal_requirements",
+        "distribution": {
+          "min": 0.0042,
+          "q25": 0.4068,
+          "median": 0.94115,
+          "q75": 3.77515,
+          "max": 88.308,
+          "mean": 5.178955542,
+          "std_population": 11.986325963338846
+        }
+      },
+      "pearson_correlations": {
+        "year": {
+          "year": 1.0,
+          "area_million_hectares": -0.004665938152416492,
+          "production_million_tonnes": 0.002807531383172804,
+          "yield_tonnes_per_hectare": 0.0058470786134563095,
+          "temperature_celsius": -0.00028692847511410327,
+          "fertilizer_kg_per_hectare": -0.0007728287923944118,
+          "rainfal_mm": 0.0019575029467139202,
+          "irrigation_pct": -0.0008771522006046738,
+          "optimal_requirements": 0.0027244909657829683
+        },
+        "area_million_hectares": {
+          "year": -0.004665938152416492,
+          "area_million_hectares": 0.9999999999999999,
+          "production_million_tonnes": 0.1580189192719448,
+          "yield_tonnes_per_hectare": -0.07387712517079525,
+          "temperature_celsius": 0.11419273715606647,
+          "fertilizer_kg_per_hectare": 0.16148576455876176,
+          "rainfal_mm": 0.42938414867759217,
+          "irrigation_pct": 0.2504546126304542,
+          "optimal_requirements": 0.1579507467945065
+        },
+        "production_million_tonnes": {
+          "year": 0.002807531383172804,
+          "area_million_hectares": 0.15801891927194484,
+          "production_million_tonnes": 1.0,
+          "yield_tonnes_per_hectare": 0.8375111264021248,
+          "temperature_celsius": 0.053738109885642364,
+          "fertilizer_kg_per_hectare": 0.597143180257459,
+          "rainfal_mm": 0.2848474599558378,
+          "irrigation_pct": 0.3880304146333053,
+          "optimal_requirements": 0.9995945444336848
+        },
+        "yield_tonnes_per_hectare": {
+          "year": 0.005847078613456309,
+          "area_million_hectares": -0.07387712517079524,
+          "production_million_tonnes": 0.8375111264021248,
+          "yield_tonnes_per_hectare": 1.0,
+          "temperature_celsius": 0.03212923681320626,
+          "fertilizer_kg_per_hectare": 0.6882039533037542,
+          "rainfal_mm": 0.27031699126109415,
+          "irrigation_pct": 0.4283330949832673,
+          "optimal_requirements": 0.8371317078407753
+        },
+        "temperature_celsius": {
+          "year": -0.00028692847511410327,
+          "area_million_hectares": 0.11419273715606647,
+          "production_million_tonnes": 0.053738109885642364,
+          "yield_tonnes_per_hectare": 0.032129236813206265,
+          "temperature_celsius": 0.9999999999999999,
+          "fertilizer_kg_per_hectare": -0.010986045124542503,
+          "rainfal_mm": 0.15264806843966608,
+          "irrigation_pct": -0.09002830174764191,
+          "optimal_requirements": 0.0537808625756652
+        },
+        "fertilizer_kg_per_hectare": {
+          "year": -0.000772828792394412,
+          "area_million_hectares": 0.16148576455876176,
+          "production_million_tonnes": 0.597143180257459,
+          "yield_tonnes_per_hectare": 0.6882039533037543,
+          "temperature_celsius": -0.010986045124542503,
+          "fertilizer_kg_per_hectare": 1.0,
+          "rainfal_mm": 0.39075570756672307,
+          "irrigation_pct": 0.5357237796018478,
+          "optimal_requirements": 0.5973797593753131
+        },
+        "rainfal_mm": {
+          "year": 0.0019575029467139202,
+          "area_million_hectares": 0.4293841486775922,
+          "production_million_tonnes": 0.2848474599558378,
+          "yield_tonnes_per_hectare": 0.27031699126109415,
+          "temperature_celsius": 0.15264806843966605,
+          "fertilizer_kg_per_hectare": 0.390755707566723,
+          "rainfal_mm": 0.9999999999999999,
+          "irrigation_pct": 0.40448178706272814,
+          "optimal_requirements": 0.28474234592066555
+        },
+        "irrigation_pct": {
+          "year": -0.0008771522006046738,
+          "area_million_hectares": 0.2504546126304542,
+          "production_million_tonnes": 0.3880304146333053,
+          "yield_tonnes_per_hectare": 0.4283330949832674,
+          "temperature_celsius": -0.0900283017476419,
+          "fertilizer_kg_per_hectare": 0.5357237796018478,
+          "rainfal_mm": 0.40448178706272814,
+          "irrigation_pct": 1.0,
+          "optimal_requirements": 0.38793035958819677
+        },
+        "optimal_requirements": {
+          "year": 0.0027244909657829683,
+          "area_million_hectares": 0.15795074679450646,
+          "production_million_tonnes": 0.9995945444336848,
+          "yield_tonnes_per_hectare": 0.8371317078407753,
+          "temperature_celsius": 0.0537808625756652,
+          "fertilizer_kg_per_hectare": 0.5973797593753132,
+          "rainfal_mm": 0.2847423459206656,
+          "irrigation_pct": 0.38793035958819677,
+          "optimal_requirements": 1.0
+        }
+      },
+      "target_to_production_ratio": {
+        "min": 1.0483870967741935,
+        "median": 1.1000437255105133,
+        "max": 1.1549295774647887
+      },
+      "production_area_yield_consistency": {
+        "median_absolute_difference": 2.490000000000131e-05
+      },
+      "target_provenance": "Unverified: repository contains no source citation, data dictionary, or target-generation code. Correlation does not establish provenance."
+    },
+    {
+      "path": "app/data/production_data.csv",
+      "bytes": 19766076,
+      "sha256": "fa1f544c144d6b3b64c9f954854e2678da1e0f074cf53b75157431ffcf1445f1",
+      "rows": 100000,
+      "column_count": 14,
+      "columns": {
+        "state": {
+          "missing_count": 0,
+          "missing_percent": 0.0,
+          "inferred_dtype": "string",
+          "unique_count": 20
+        },
+        "year": {
+          "missing_count": 0,
+          "missing_percent": 0.0,
+          "inferred_dtype": "integer",
+          "nonfinite_nonmissing_count": 0,
+          "distribution": {
+            "min": 2010.0,
+            "q25": 2013.0,
+            "median": 2017.0,
+            "q75": 2021.0,
+            "max": 2024.0,
+            "mean": 2016.99092,
+            "std_population": 4.317276636214085
+          },
+          "iqr_outlier_count": 0
+        },
+        "crop": {
+          "missing_count": 0,
+          "missing_percent": 0.0,
+          "inferred_dtype": "string",
+          "unique_count": 11
+        },
+        "season": {
+          "missing_count": 0,
+          "missing_percent": 0.0,
+          "inferred_dtype": "string",
+          "unique_count": 3
+        },
+        "avg_rainfall_mm": {
+          "missing_count": 0,
+          "missing_percent": 0.0,
+          "inferred_dtype": "float",
+          "nonfinite_nonmissing_count": 0,
+          "distribution": {
+            "min": 200.0,
+            "q25": 731.3187970042147,
+            "median": 900.0760406339934,
+            "q75": 1068.8340080832857,
+            "max": 2000.0,
+            "mean": 900.4571662662663,
+            "std_population": 249.8849971441014
+          },
+          "iqr_outlier_count": 738
+        },
+        "avg_temp_C": {
+          "missing_count": 0,
+          "missing_percent": 0.0,
+          "inferred_dtype": "float",
+          "nonfinite_nonmissing_count": 0,
+          "distribution": {
+            "min": 15.0,
+            "q25": 25.307470176728103,
+            "median": 28.010030617093058,
+            "q75": 30.70456385682547,
+            "max": 38.0,
+            "mean": 28.000007434622535,
+            "std_population": 3.969732969794055
+          },
+          "iqr_outlier_count": 317
+        },
+        "soil_ph": {
+          "missing_count": 0,
+          "missing_percent": 0.0,
+          "inferred_dtype": "float",
+          "nonfinite_nonmissing_count": 0,
+          "distribution": {
+            "min": 4.5,
+            "q25": 6.024805399666699,
+            "median": 6.499235946152375,
+            "q75": 6.973162081068725,
+            "max": 8.5,
+            "mean": 6.498861979827307,
+            "std_population": 0.6960414715259426
+          },
+          "iqr_outlier_count": 701
+        },
+        "nitrogen_kg_ha": {
+          "missing_count": 0,
+          "missing_percent": 0.0,
+          "inferred_dtype": "float",
+          "nonfinite_nonmissing_count": 0,
+          "distribution": {
+            "min": 50.0,
+            "q25": 196.4063847897629,
+            "median": 250.29894039011765,
+            "q75": 304.05103169794654,
+            "max": 573.8450106872551,
+            "mean": 250.3772848230397,
+            "std_population": 79.18184334650708
+          },
+          "iqr_outlier_count": 349
+        },
+        "phosphorus_kg_ha": {
+          "missing_count": 0,
+          "missing_percent": 0.0,
+          "inferred_dtype": "float",
+          "nonfinite_nonmissing_count": 0,
+          "distribution": {
+            "min": 10.0,
+            "q25": 36.67366163944129,
+            "median": 50.142336658100575,
+            "q75": 63.577910478592194,
+            "max": 143.88945353861033,
+            "mean": 50.2828138868262,
+            "std_population": 19.575700105164245
+          },
+          "iqr_outlier_count": 333
+        },
+        "potassium_kg_ha": {
+          "missing_count": 0,
+          "missing_percent": 0.0,
+          "inferred_dtype": "float",
+          "nonfinite_nonmissing_count": 0,
+          "distribution": {
+            "min": 20.0,
+            "q25": 59.66592753263837,
+            "median": 79.89577709195927,
+            "q75": 100.18576911528861,
+            "max": 200.0,
+            "mean": 80.2227782348782,
+            "std_population": 29.466840016583358
+          },
+          "iqr_outlier_count": 371
+        },
+        "fertilizer_used_kg_ha": {
+          "missing_count": 0,
+          "missing_percent": 0.0,
+          "inferred_dtype": "float",
+          "nonfinite_nonmissing_count": 0,
+          "distribution": {
+            "min": 50.0,
+            "q25": 139.23579792855833,
+            "median": 179.8851443183225,
+            "q75": 220.3112038866568,
+            "max": 400.0,
+            "mean": 180.0498621403969,
+            "std_population": 59.18884641510817
+          },
+          "iqr_outlier_count": 321
+        },
+        "irrigation_pct": {
+          "missing_count": 0,
+          "missing_percent": 0.0,
+          "inferred_dtype": "float",
+          "nonfinite_nonmissing_count": 0,
+          "distribution": {
+            "min": 10.0,
+            "q25": 37.969692626460684,
+            "median": 54.990876333927766,
+            "q75": 71.68837371068844,
+            "max": 100.0,
+            "mean": 54.912674427464175,
+            "std_population": 23.406001170676237
+          },
+          "iqr_outlier_count": 0
+        },
+        "rainy_days": {
+          "missing_count": 0,
+          "missing_percent": 0.0,
+          "inferred_dtype": "float",
+          "nonfinite_nonmissing_count": 0,
+          "distribution": {
+            "min": 10.0,
+            "q25": 51.392958993272806,
+            "median": 64.88232417836107,
+            "q75": 78.4919881396605,
+            "max": 120.0,
+            "mean": 64.936251038262,
+            "std_population": 19.946527628650994
+          },
+          "iqr_outlier_count": 654
+        },
+        "yield_t_per_ha": {
+          "missing_count": 0,
+          "missing_percent": 0.0,
+          "inferred_dtype": "float",
+          "nonfinite_nonmissing_count": 0,
+          "distribution": {
+            "min": 0.87,
+            "q25": 1.69,
+            "median": 2.29,
+            "q75": 3.19,
+            "max": 84.31,
+            "mean": 8.46243,
+            "std_population": 19.691196301471887
+          },
+          "iqr_outlier_count": 9114
+        }
+      },
+      "exact_duplicate_count": 0,
+      "categories": {
+        "crop": {
+          "Barley": 8960,
+          "Cotton": 9002,
+          "Groundnut": 9115,
+          "Maize": 9171,
+          "Millets": 9105,
+          "Mustard": 9072,
+          "Pulses": 9242,
+          "Rice": 9016,
+          "Soybean": 8996,
+          "Sugarcane": 9114,
+          "Wheat": 9207
+        },
+        "season": {
+          "Annual": 9114,
+          "Kharif": 54405,
+          "Rabi": 36481
+        },
+        "state": {
+          "Andhra Pradesh": 5003,
+          "Assam": 5008,
+          "Bihar": 4933,
+          "Chhattisgarh": 4947,
+          "Gujarat": 4976,
+          "Haryana": 5095,
+          "Himachal Pradesh": 5040,
+          "Jharkhand": 5111,
+          "Karnataka": 4936,
+          "Kerala": 5070,
+          "Madhya Pradesh": 4980,
+          "Maharashtra": 5034,
+          "Odisha": 4955,
+          "Punjab": 5098,
+          "Rajasthan": 4914,
+          "Tamil Nadu": 4896,
+          "Telangana": 5039,
+          "Uttar Pradesh": 5033,
+          "Uttarakhand": 5014,
+          "West Bengal": 4918
+        },
+        "year": {
+          "2010": 6697,
+          "2011": 6572,
+          "2012": 6783,
+          "2013": 6657,
+          "2014": 6735,
+          "2015": 6687,
+          "2016": 6613,
+          "2017": 6659,
+          "2018": 6658,
+          "2019": 6611,
+          "2020": 6729,
+          "2021": 6684,
+          "2022": 6778,
+          "2023": 6514,
+          "2024": 6623
+        }
+      },
+      "invalid_records": {
+        "year": {
+          "count": 0,
+          "csv_rows_first_20": []
+        },
+        "avg_rainfall_mm": {
+          "count": 0,
+          "csv_rows_first_20": []
+        },
+        "avg_temp_C": {
+          "count": 0,
+          "csv_rows_first_20": []
+        },
+        "soil_ph": {
+          "count": 0,
+          "csv_rows_first_20": []
+        },
+        "nitrogen_kg_ha": {
+          "count": 0,
+          "csv_rows_first_20": []
+        },
+        "phosphorus_kg_ha": {
+          "count": 0,
+          "csv_rows_first_20": []
+        },
+        "potassium_kg_ha": {
+          "count": 0,
+          "csv_rows_first_20": []
+        },
+        "fertilizer_used_kg_ha": {
+          "count": 0,
+          "csv_rows_first_20": []
+        },
+        "irrigation_pct": {
+          "count": 0,
+          "csv_rows_first_20": []
+        },
+        "rainy_days": {
+          "count": 0,
+          "csv_rows_first_20": []
+        },
+        "yield_t_per_ha": {
+          "count": 0,
+          "csv_rows_first_20": []
+        }
+      },
+      "year_range": [
+        2010,
+        2024
+      ],
+      "target": {
+        "column": "yield_t_per_ha",
+        "distribution": {
+          "min": 0.87,
+          "q25": 1.69,
+          "median": 2.29,
+          "q75": 3.19,
+          "max": 84.31,
+          "mean": 8.46243,
+          "std_population": 19.691196301471887
+        }
+      },
+      "pearson_correlations": {
+        "year": {
+          "year": 1.0,
+          "avg_rainfall_mm": -0.0013623199335238505,
+          "avg_temp_C": 0.0010506366924187944,
+          "soil_ph": -0.0018318689050952476,
+          "nitrogen_kg_ha": -0.0023899616442273806,
+          "phosphorus_kg_ha": -0.0056250683943539735,
+          "potassium_kg_ha": 0.0022321488154962194,
+          "fertilizer_used_kg_ha": 0.0021903260906744495,
+          "irrigation_pct": -0.0012085958258242313,
+          "rainy_days": -0.001013041152993794,
+          "yield_t_per_ha": -0.0014579616685720176
+        },
+        "avg_rainfall_mm": {
+          "year": -0.0013623199335238505,
+          "avg_rainfall_mm": 1.0,
+          "avg_temp_C": -0.0019325545924560707,
+          "soil_ph": 0.0030467766904341115,
+          "nitrogen_kg_ha": 0.0028379641658187117,
+          "phosphorus_kg_ha": 0.00497486184085362,
+          "potassium_kg_ha": -0.006153037698814903,
+          "fertilizer_used_kg_ha": 0.0007748292828354211,
+          "irrigation_pct": -0.0017897575747353811,
+          "rainy_days": 0.00429297992852494,
+          "yield_t_per_ha": -0.0030998271614397876
+        },
+        "avg_temp_C": {
+          "year": 0.0010506366924187942,
+          "avg_rainfall_mm": -0.0019325545924560705,
+          "avg_temp_C": 1.0,
+          "soil_ph": -0.0022335719017779667,
+          "nitrogen_kg_ha": -0.004132465387160186,
+          "phosphorus_kg_ha": 0.0005270909649047283,
+          "potassium_kg_ha": 0.00014886095185462036,
+          "fertilizer_used_kg_ha": -0.0011600750463628049,
+          "irrigation_pct": -0.003448999543658543,
+          "rainy_days": -0.0007808147458552238,
+          "yield_t_per_ha": -0.004758048537178615
+        },
+        "soil_ph": {
+          "year": -0.0018318689050952478,
+          "avg_rainfall_mm": 0.0030467766904341115,
+          "avg_temp_C": -0.0022335719017779663,
+          "soil_ph": 1.0,
+          "nitrogen_kg_ha": -0.0037760286279780297,
+          "phosphorus_kg_ha": 0.000608908496340637,
+          "potassium_kg_ha": -0.003424507569637601,
+          "fertilizer_used_kg_ha": 0.0024504432757920854,
+          "irrigation_pct": -5.237803495287182e-05,
+          "rainy_days": 0.0018078165746142501,
+          "yield_t_per_ha": -0.006794397920694802
+        },
+        "nitrogen_kg_ha": {
+          "year": -0.0023899616442273806,
+          "avg_rainfall_mm": 0.002837964165818712,
+          "avg_temp_C": -0.004132465387160186,
+          "soil_ph": -0.0037760286279780292,
+          "nitrogen_kg_ha": 0.9999999999999998,
+          "phosphorus_kg_ha": 0.0036178955650989627,
+          "potassium_kg_ha": 0.00010139480232561996,
+          "fertilizer_used_kg_ha": 0.0025952532047618187,
+          "irrigation_pct": 0.003380133403678587,
+          "rainy_days": -0.003975242663672067,
+          "yield_t_per_ha": 0.003508055328141008
+        },
+        "phosphorus_kg_ha": {
+          "year": -0.005625068394353973,
+          "avg_rainfall_mm": 0.00497486184085362,
+          "avg_temp_C": 0.0005270909649047283,
+          "soil_ph": 0.000608908496340637,
+          "nitrogen_kg_ha": 0.0036178955650989627,
+          "phosphorus_kg_ha": 1.0,
+          "potassium_kg_ha": 0.00232314637239376,
+          "fertilizer_used_kg_ha": -0.003229275269920037,
+          "irrigation_pct": 0.0003316392217417878,
+          "rainy_days": 0.0003905297070322473,
+          "yield_t_per_ha": 0.003694224810657084
+        },
+        "potassium_kg_ha": {
+          "year": 0.0022321488154962194,
+          "avg_rainfall_mm": -0.006153037698814903,
+          "avg_temp_C": 0.00014886095185462036,
+          "soil_ph": -0.0034245075696376004,
+          "nitrogen_kg_ha": 0.00010139480232561995,
+          "phosphorus_kg_ha": 0.00232314637239376,
+          "potassium_kg_ha": 1.0,
+          "fertilizer_used_kg_ha": 0.004019948015457655,
+          "irrigation_pct": 0.001305065780528242,
+          "rainy_days": -0.0008322861207340639,
+          "yield_t_per_ha": 0.002828119336302795
+        },
+        "fertilizer_used_kg_ha": {
+          "year": 0.002190326090674449,
+          "avg_rainfall_mm": 0.0007748292828354211,
+          "avg_temp_C": -0.001160075046362805,
+          "soil_ph": 0.0024504432757920854,
+          "nitrogen_kg_ha": 0.0025952532047618187,
+          "phosphorus_kg_ha": -0.0032292752699200375,
+          "potassium_kg_ha": 0.004019948015457655,
+          "fertilizer_used_kg_ha": 1.0,
+          "irrigation_pct": -0.0011079240438376479,
+          "rainy_days": -0.0022337804381226717,
+          "yield_t_per_ha": -0.005352897321120464
+        },
+        "irrigation_pct": {
+          "year": -0.001208595825824231,
+          "avg_rainfall_mm": -0.001789757574735381,
+          "avg_temp_C": -0.003448999543658543,
+          "soil_ph": -5.237803495287181e-05,
+          "nitrogen_kg_ha": 0.0033801334036785875,
+          "phosphorus_kg_ha": 0.0003316392217417878,
+          "potassium_kg_ha": 0.001305065780528242,
+          "fertilizer_used_kg_ha": -0.0011079240438376476,
+          "irrigation_pct": 0.9999999999999999,
+          "rainy_days": 0.0008662511928694993,
+          "yield_t_per_ha": -0.000319110632064381
+        },
+        "rainy_days": {
+          "year": -0.0010130411529937942,
+          "avg_rainfall_mm": 0.004292979928524939,
+          "avg_temp_C": -0.0007808147458552238,
+          "soil_ph": 0.0018078165746142501,
+          "nitrogen_kg_ha": -0.003975242663672067,
+          "phosphorus_kg_ha": 0.0003905297070322473,
+          "potassium_kg_ha": -0.0008322861207340639,
+          "fertilizer_used_kg_ha": -0.0022337804381226717,
+          "irrigation_pct": 0.0008662511928694993,
+          "rainy_days": 0.9999999999999998,
+          "yield_t_per_ha": -0.001459415080969542
+        },
+        "yield_t_per_ha": {
+          "year": -0.0014579616685720179,
+          "avg_rainfall_mm": -0.003099827161439788,
+          "avg_temp_C": -0.004758048537178615,
+          "soil_ph": -0.006794397920694802,
+          "nitrogen_kg_ha": 0.0035080553281410082,
+          "phosphorus_kg_ha": 0.0036942248106570834,
+          "potassium_kg_ha": 0.0028281193363027947,
+          "fertilizer_used_kg_ha": -0.005352897321120464,
+          "irrigation_pct": -0.000319110632064381,
+          "rainy_days": -0.001459415080969542,
+          "yield_t_per_ha": 1.0
+        }
+      }
+    }
+  ]
+}

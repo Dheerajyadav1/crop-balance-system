@@ -1,0 +1,68 @@
+{
+  "audit_date": "2026-12-15",
+  "baseline_commit": "cd094d48d363797e5b44c8d591bb022d4971bdd7",
+  "python": "3.11.9",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "dependencies": {
+    "fastapi": null,
+    "pandas": null,
+    "numpy": "2.4.6",
+    "scikit-learn": null,
+    "sqlalchemy": null,
+    "pydantic": "2.14.4",
+    "httpx": "0.28.1",
+    "joblib": "1.5.3"
+  },
+  "isolation": "Separate Python -I subprocesses, SQLite-only environment; no dependency installation, remote database, artifact deserialization, or training.",
+  "syntax": {
+    "files_parsed": 9,
+    "status": "passed"
+  },
+  "training_preflight": {
+    "exit_code": 1,
+    "duration_seconds": 0.06087709998246282,
+    "output": "",
+    "error": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nModuleNotFoundError: No module named 'pandas'"
+  },
+  "prediction_preflight": {
+    "exit_code": 1,
+    "duration_seconds": 0.058716799976537004,
+    "output": "",
+    "error": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nModuleNotFoundError: No module named 'fastapi'"
+  },
+  "tests": {
+    "exit_code": 1,
+    "duration_seconds": 0.3981613999931142,
+    "output": "",
+    "error": "test_api (unittest.loader._FailedTest.test_api) ... ERROR\n\n======================================================================\nERROR: test_api (unittest.loader._FailedTest.test_api)\n----------------------------------------------------------------------\nImportError: Failed to import test module: test_api\nTraceback (most recent call last):\n  File \"C:\\Users\\dheer\\.pyenv\\pyenv-win\\versions\\3.11.9\\Lib\\unittest\\loader.py\", line 419, in _find_test_path\n    module = self._get_module_from_name(name)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\dheer\\.pyenv\\pyenv-win\\versions\\3.11.9\\Lib\\unittest\\loader.py\", line 362, in _get_module_from_name\n    __import__(name)\n  File \"<repo>\\tests\\test_api.py\", line 7, in <module>\n    from fastapi import FastAPI\nModuleNotFoundError: No module named 'fastapi'\n\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nFAILED (errors=1)"
+  },
+  "artifacts": [
+    {
+      "path": "app/persisted_models/demand.pkl",
+      "bytes": 6803770,
+      "sha256": "505f9475f57a5a069842d63a5850dd9db8c12245f801e8c76fd864d149b288ed",
+      "loaded": false
+    },
+    {
+      "path": "app/persisted_models/yield.pkl",
+      "bytes": 5034913,
+      "sha256": "53252669d57cd2da7d91099f9eb8a3688394c9f90ac9ed90379702002137f295",
+      "loaded": false
+    }
+  ],
+  "legacy_metrics": {
+    "MAE": null,
+    "RMSE": null,
+    "R2": null,
+    "training_seconds": null,
+    "inference_seconds": null
+  },
+  "chronological_metrics": null,
+  "metric_status": "Not measured: required dependencies unavailable; serialized artifacts deliberately not loaded. Preflight durations are not training or inference timings.",
+  "balance_checks": {
+    "exit_code": 0,
+    "duration_seconds": 0.4217730000091251,
+    "output": "{\"0\": \"Increase Cultivation\", \"0.7\": \"Increase Cultivation\", \"0.85\": \"Maintain Current\", \"0.95\": \"Maintain Current\", \"1.05\": \"Maintain Current\", \"1.2\": \"Maintain Current\", \"1.5\": \"Change/Reduce Cultivation\", \"zero_demand_positive_supply\": \"Increase Cultivation\"}\nKeyError: 'incentive_per_hectare_inr'",
+    "error": ""
+  }
+}
