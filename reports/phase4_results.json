@@ -1,0 +1,47 @@
+{
+  "phase": 4,
+  "date": "2026-12-15",
+  "pytest_summary": {
+    "passed": 117,
+    "subtests_passed": 5,
+    "failed": 0,
+    "warnings": 1,
+    "seconds": 12.82
+  },
+  "junit_suites": [
+    {
+      "name": "pytest",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "tests": "122",
+      "time": "12.791",
+      "timestamp": "2026-12-15T21:17:10.747766+05:30",
+      "hostname": "Dheeraj-Yadav"
+    }
+  ],
+  "original_datasets_unchanged": true,
+  "model_artifacts_unchanged": true,
+  "remote_database_accessed": false,
+  "simulation_limit": 10,
+  "registered_supply_queries_per_simulation": 1,
+  "read_only_verification": [
+    "SQL guard allows SELECT only",
+    "before_commit guard forbids commit",
+    "Farmer and confirmation table snapshots unchanged",
+    "Later-scenario failure leaves storage unchanged"
+  ],
+  "real_artifact_simulation_candidates": 10,
+  "api_paths": 7,
+  "evidence": [
+    "reports/phase4_tests.xml",
+    "reports/phase4_api_smoke.json"
+  ],
+  "limitations": [
+    "SQLite tests only; PostgreSQL untested",
+    "Historical crop medians are not personalized forecasts",
+    "Requirement and supply population scopes unverified",
+    "No profitability ranking or API performance benchmark"
+  ],
+  "warning": "Upstream Starlette/httpx TestClient deprecation remains"
+}

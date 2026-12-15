@@ -1,4 +1,4 @@
-﻿from contextlib import asynccontextmanager
+from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 from fastapi.responses import JSONResponse
@@ -21,12 +21,14 @@ def root():
     return {"message": "Crop Supply-Demand Balance API running!"}
 
 
-@app.api_route("/health", methods=["GET", "HEAD"])
+@app.get("/health")
+@app.head("/health", include_in_schema=False)
 def health_check():
     return {"status": "ok"}
 
 
-@app.api_route("/ready", methods=["GET", "HEAD"])
+@app.get("/ready")
+@app.head("/ready", include_in_schema=False)
 def readiness_check():
     checks = balance.readiness()
     ready = all(checks.values())

@@ -7,14 +7,15 @@ import math
 import os
 
 from fastapi import APIRouter, Header, HTTPException
-from sqlalchemy import Column, Enum, Float, ForeignKey, Integer, String, create_engine, func, text
+from sqlalchemy import Column, Enum, Float, ForeignKey, Integer, String, create_engine, func, text, and_, or_
 from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 from sqlalchemy.orm import declarative_base, sessionmaker
 
 from app.models.balance_system import SupplyDemandBalanceSystem
 from app.models.demand_model import DemandPredictionModel
 from app.models.supply_model import CropYieldPredictionModel
-from app.utils.schema import DemandRequest, Request, SeasonEnum
+from app.utils.schema import DemandRequest, Request, SeasonEnum, SimulationRequest, SimulationResponse
+from app.services.scenarios import evaluate_scenario
 
 router = APIRouter()
 logger = logging.getLogger(__name__)
@@ -127,38 +128,85 @@ def demand_estimate(crop, year):
         raise HTTPException(503, "Demand inference failed. Check model compatibility.") from None
 
 
-def production_estimate(payload, year):
+def yield_estimate(crop, season, year):
     require_supply_model()
     try:
-        predicted_yield = checked_estimate(spm.predict_yield(payload.crop, payload.season.value, year))
-        return checked_estimate(predicted_yield * payload.area)
+        return checked_estimate(spm.predict_yield(crop, season.value, year))
     except HTTPException:
         raise
     except Exception:
         raise HTTPException(503, "Yield inference failed. Check model compatibility.") from None
 
 
-def existing_supply(crop, season, year):
+def production_estimate(payload, year):
+    return checked_estimate(yield_estimate(payload.crop, payload.season, year) * payload.area)
+
+
+def existing_supplies(pairs, year):
+    """One parameterized SELECT gives all alternatives the same statement-level view."""
+    if not pairs:
+        return {}
     try:
         with SessionLocal() as db:
-            return checked_estimate(db.query(func.coalesce(func.sum(Farmer.production), 0.0)).filter(
-                Farmer.crop == crop, Farmer.season == season, Farmer.year == year).scalar())
+            rows = db.query(Farmer.crop, Farmer.season, func.sum(Farmer.production)).filter(
+                Farmer.year == year,
+                or_(*(and_(Farmer.crop == crop, Farmer.season == season) for crop, season in pairs)),
+            ).group_by(Farmer.crop, Farmer.season).all()
+            return {(crop, season): checked_estimate(production or 0.0) for crop, season, production in rows}
     except SQLAlchemyError:
         raise HTTPException(503, "Database unavailable. Please retry later.") from None
+
+
+def existing_supply(crop, season, year):
+    return existing_supplies([(crop, season)], year).get((crop, season), 0.0)
+
+
+def scenario_preview(crop, season, year, area, registered_supply):
+    requirement = demand_estimate(crop, year)
+    predicted_yield = yield_estimate(crop, season, year)
+    try:
+        return evaluate_scenario(crop, season.value, year, area, requirement,
+                                 predicted_yield, registered_supply, sdbs)
+    except ValueError:
+        raise HTTPException(503, "Balance inputs are outside the supported numerical range.") from None
 
 
 @router.post("/predict")
 def predict(payload: Request):
     """Read-only preview; requirement MT versus registered production tonnes."""
     year = payload.year if payload.year is not None else current_year()
-    requirement = demand_estimate(payload.crop, year)
-    production = production_estimate(payload, year)
-    total = checked_estimate(existing_supply(payload.crop, payload.season, year) + production)
-    try:
-        status = sdbs.calculate_balance(payload.crop, payload.area, requirement, total)
-    except ValueError:
-        raise HTTPException(503, "Balance inputs are outside the supported numerical range.") from None
-    return {"status": status, "total_production": total}
+    details, status = scenario_preview(payload.crop, payload.season, year, payload.area,
+                                      existing_supply(payload.crop, payload.season, year))
+    return {"status": status, "total_production": details["projected_total_supply_T"]}
+
+
+@router.post("/simulate", response_model=SimulationResponse)
+def simulate(payload: SimulationRequest):
+    """Compare independent crop/season alternatives without saving or ranking them.
+
+    Every scenario uses the full area. Different seasons are different growing-period
+    alternatives, not a simultaneous planting plan. Requirement provenance and the
+    population/geographic scope of registered supply are unverified.
+    """
+    year = payload.year if payload.year is not None else current_year()
+    pairs = [(candidate.crop, candidate.season) for candidate in payload.scenarios]
+    supplies = existing_supplies(pairs, year)
+    scenarios = [scenario_preview(candidate.crop, candidate.season, year, payload.area,
+                                  supplies.get((candidate.crop, candidate.season), 0.0))[0]
+                 for candidate in payload.scenarios]
+    return {
+        "year": year, "area_hectares": payload.area,
+        "comparison_mode": "independent_alternatives", "ranked": False,
+        "supply_scope": "Registered records for each crop, season and year only; geographic and population coverage are unknown.",
+        "limitations": [
+            "Each alternative uses the full area; results are not a combined planting plan.",
+            "Different seasons represent different growing-period alternatives.",
+            "Requirement targets have unverified provenance; comparisons are not market forecasts.",
+            "Current selected crop-median models do not personalize estimates by year, weather or geography.",
+            "No prices or cultivation costs are available; results do not rank profitability.",
+        ],
+        "scenarios": scenarios,
+    }
 
 
 @router.post("/demand")

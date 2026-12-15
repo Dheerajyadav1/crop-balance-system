@@ -1,0 +1,218 @@
+{
+  "database": "isolated in-memory SQLite",
+  "remote_database_accessed": false,
+  "models": "Locally generated version-2 pipelines; hashes and versions verified by loader",
+  "prediction_year": 2026,
+  "scenarios": [
+    {
+      "input": {
+        "crop": "Barley",
+        "season": "rabi",
+        "year": 2026,
+        "area": 2
+      },
+      "production_tonnes": 5.6,
+      "requirement_MT": 0.589,
+      "status": 200
+    },
+    {
+      "input": {
+        "crop": "Cotton",
+        "season": "kharif",
+        "year": 2026,
+        "area": 2
+      },
+      "production_tonnes": 3.6,
+      "requirement_MT": 0.515,
+      "status": 200
+    },
+    {
+      "input": {
+        "crop": "Groundnut",
+        "season": "kharif",
+        "year": 2026,
+        "area": 2
+      },
+      "production_tonnes": 4.0,
+      "requirement_MT": 0.555,
+      "status": 200
+    },
+    {
+      "input": {
+        "crop": "Maize",
+        "season": "kharif",
+        "year": 2026,
+        "area": 2
+      },
+      "production_tonnes": 6.0,
+      "requirement_MT": 2.806,
+      "status": 200
+    },
+    {
+      "input": {
+        "crop": "Mustard",
+        "season": "rabi",
+        "year": 2026,
+        "area": 2
+      },
+      "production_tonnes": 3.42,
+      "requirement_MT": 0.347,
+      "status": 200
+    },
+    {
+      "input": {
+        "crop": "Pulses",
+        "season": "rabi",
+        "year": 2026,
+        "area": 2
+      },
+      "production_tonnes": 2.2,
+      "requirement_MT": 0.319,
+      "status": 200
+    },
+    {
+      "input": {
+        "crop": "Rice",
+        "season": "kharif",
+        "year": 2026,
+        "area": 2
+      },
+      "production_tonnes": 6.98,
+      "requirement_MT": 4.81,
+      "status": 200
+    },
+    {
+      "input": {
+        "crop": "Soybean",
+        "season": "kharif",
+        "year": 2026,
+        "area": 2
+      },
+      "production_tonnes": 3.0,
+      "requirement_MT": 0.924,
+      "status": 200
+    },
+    {
+      "input": {
+        "crop": "Sugarcane",
+        "season": "annual",
+        "year": 2026,
+        "area": 2
+      },
+      "production_tonnes": 140.25,
+      "requirement_MT": 35.861,
+      "status": 200
+    },
+    {
+      "input": {
+        "crop": "Wheat",
+        "season": "rabi",
+        "year": 2026,
+        "area": 2
+      },
+      "production_tonnes": 6.4,
+      "requirement_MT": 2.267,
+      "status": 200
+    }
+  ],
+  "performance_benchmark": false,
+  "readiness": {
+    "status": "ready",
+    "checks": {
+      "database": true,
+      "demand_model": true,
+      "supply_model": true
+    }
+  },
+  "simulation_scenarios_verified": 10,
+  "simulation_did_not_create_records": true,
+  "simulation_example": {
+    "request": {
+      "area": 10,
+      "year": 2026,
+      "scenarios": [
+        {
+          "crop": "Wheat",
+          "season": "rabi"
+        },
+        {
+          "crop": "Maize",
+          "season": "kharif"
+        },
+        {
+          "crop": "Rice",
+          "season": "kharif"
+        }
+      ]
+    },
+    "response": {
+      "year": 2026,
+      "area_hectares": 10.0,
+      "comparison_mode": "independent_alternatives",
+      "ranked": false,
+      "supply_scope": "Registered records for each crop, season and year only; geographic and population coverage are unknown.",
+      "limitations": [
+        "Each alternative uses the full area; results are not a combined planting plan.",
+        "Different seasons represent different growing-period alternatives.",
+        "Requirement targets have unverified provenance; comparisons are not market forecasts.",
+        "Current selected crop-median models do not personalize estimates by year, weather or geography.",
+        "No prices or cultivation costs are available; results do not rank profitability."
+      ],
+      "scenarios": [
+        {
+          "crop": "Wheat",
+          "season": "rabi",
+          "year": 2026,
+          "area_hectares": 10.0,
+          "predicted_yield_T_per_ha": 3.2,
+          "estimated_production_T": 32.0,
+          "requirement_forecast_MT": 2.26715,
+          "existing_registered_supply_T": 0.0,
+          "projected_total_supply_T": 32.0,
+          "supply_demand_ratio": 1.4114637319983238e-05,
+          "surplus_deficit_MT": -2.267118,
+          "classification": "severe_shortage",
+          "recommendation": "Increase Cultivation",
+          "urgency": "High",
+          "explanation": "Illustrative severe shortage: registered supply minus estimated requirement is -2.267 million tonnes. Population and geographic scopes are unverified; this is not a market forecast."
+        },
+        {
+          "crop": "Maize",
+          "season": "kharif",
+          "year": 2026,
+          "area_hectares": 10.0,
+          "predicted_yield_T_per_ha": 3.0,
+          "estimated_production_T": 30.0,
+          "requirement_forecast_MT": 2.8063,
+          "existing_registered_supply_T": 0.0,
+          "projected_total_supply_T": 30.0,
+          "supply_demand_ratio": 1.069023269073157e-05,
+          "surplus_deficit_MT": -2.8062699999999996,
+          "classification": "severe_shortage",
+          "recommendation": "Increase Cultivation",
+          "urgency": "High",
+          "explanation": "Illustrative severe shortage: registered supply minus estimated requirement is -2.806 million tonnes. Population and geographic scopes are unverified; this is not a market forecast."
+        },
+        {
+          "crop": "Rice",
+          "season": "kharif",
+          "year": 2026,
+          "area_hectares": 10.0,
+          "predicted_yield_T_per_ha": 3.49,
+          "estimated_production_T": 34.900000000000006,
+          "requirement_forecast_MT": 4.8097,
+          "existing_registered_supply_T": 0.0,
+          "projected_total_supply_T": 34.900000000000006,
+          "supply_demand_ratio": 7.256169823481715e-06,
+          "surplus_deficit_MT": -4.8096651,
+          "classification": "severe_shortage",
+          "recommendation": "Increase Cultivation",
+          "urgency": "High",
+          "explanation": "Illustrative severe shortage: registered supply minus estimated requirement is -4.810 million tonnes. Population and geographic scopes are unverified; this is not a market forecast."
+        }
+      ]
+    }
+  },
+  "read_only_previews_verified": true,
+  "confirmation_retry_verified": true
+}

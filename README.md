@@ -36,6 +36,7 @@ A `.env` file is not automatically loaded.
 ## Endpoints
 
 - `POST /predict`: preview balance including the proposed area; does not save a record.
+- `POST /simulate`: compare 1-10 independent crop/season alternatives using the same available area; read-only and unranked.
 - `POST /demand`: forecast demand and total confirmed supply for the current year, crop, and season.
 - `POST /confirm`: predict production and save a farmer record. Send an `Idempotency-Key` header for safe retries (see below).
 - `GET /health` or `HEAD /health`: process liveness.
@@ -48,7 +49,7 @@ Example payload for `/predict` and `/confirm`:
 {"crop": "Rice", "season": "kharif", "area": 2.5}
 ```
 
-`/demand` requires `crop` and `season`. All three POST endpoints accept an optional integer
+`/demand` requires `crop` and `season`. All POST endpoints accept an optional integer
 `year` (2010-2027); omission uses the current server year, rejected if outside this range.
 2010-2024 is historical coverage shared by the datasets; 2025-2027 is a deliberately limited
 **unvalidated demonstration horizon**, not an accuracy guarantee. Forecast validation is future work.
@@ -67,6 +68,33 @@ is accepted as finite/nonnegative for compatibility, but estimated yield determi
 Invalid requests return 422, conflicting retry keys 409, and unavailable models/storage or invalid
 model output 503. Existing response fields remain; balance results add ratio and classification.
 Both models now use complete fitted preprocessing pipelines: requirement uses crop/year; yield uses crop/season/year. No synthetic economic or fixed environmental inputs are used. New records store unknown irrigation as NULL.
+
+## Multi-crop what-if simulation
+
+`POST /simulate` compares independent alternatives. Every candidate uses the full `area` in hectares;
+this is not a land-allocation plan. Each candidate supplies its season, making cross-season comparisons
+explicit. For example:
+
+```json
+{
+  "area": 10,
+  "year": 2026,
+  "scenarios": [
+    {"crop": "Wheat", "season": "rabi"},
+    {"crop": "Maize", "season": "kharif"},
+    {"crop": "Rice", "season": "kharif"}
+  ]
+}
+```
+
+Results preserve input order and include yield, proposed production, estimated requirement, registered
+supply, projected total, ratio, classification, recommendation, urgency and explanation. The response
+states the supply scope and model limitations. No profitability ranking is made. Duplicate scenarios,
+invalid crop/season pairs and unsupported environment/region fields return 422. No records are saved,
+including when a later scenario fails. All registered totals are fetched in one grouped query.
+
+See [the simulation contract and worked example](docs/SCENARIO_SIMULATION.md) and
+[Phase 4 report](docs/PHASE_4_REPORT.md). `/docs` includes request and response schemas.
 
 ## Safe confirmation retries
 
@@ -125,10 +153,10 @@ production registration service. See [the audit](docs/PROJECT_AUDIT.md) and
 
 ```powershell
 pip install -r requirements-dev.txt -c constraints-models.txt
-python -m pytest -q --junitxml=reports/phase3_tests.xml
+python -m pytest -q --junitxml=reports/phase4_tests.xml
 ```
 
-Tests use isolated SQLite databases, mocked API predictions, and small explicitly synthetic pipeline fixtures. They never load the repository artifacts or connect to the remote database. The concurrency test uses a temporary SQLite file. An opt-in real-artifact check is available with `python scripts/smoke_pipelines.py` after local training.
+Tests use isolated SQLite databases, mocked API predictions, and small explicitly synthetic pipeline fixtures. They never load the repository artifacts or connect to the remote database. The concurrency test uses a temporary SQLite file. An opt-in real-artifact check, including simulation, is available with `python scripts/smoke_pipelines.py --report reports/phase4_api_smoke.json` after local training.
 
 ## Machine learning methodology
 
