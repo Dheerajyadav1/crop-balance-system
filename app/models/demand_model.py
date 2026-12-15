@@ -1,4 +1,5 @@
 import os
+import math
 import joblib
 import pandas as pd
 import numpy as np
@@ -105,4 +106,6 @@ class DemandPredictionModel:
         X = pd.DataFrame(imp.fit_transform(X), columns=self.feature_cols)
         X_scaled = self.scaler.transform(X) # type: ignore
         pred = self.demand_model.predict(X_scaled)[0]
-        return float(max(0, pred))
+        if not math.isfinite(float(pred)) or pred < 0:
+            raise ValueError("Model returned an invalid prediction")
+        return float(pred)

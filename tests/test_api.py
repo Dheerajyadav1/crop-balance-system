@@ -23,6 +23,10 @@ class ApiTests(unittest.TestCase):
         patches = [
             patch.object(balance, "SessionLocal", self.sessions),
             patch.object(balance, "current_year", return_value=2026),
+            patch.object(balance.dpm, "demand_model", object()),
+            patch.object(balance.dpm, "scaler", object()),
+            patch.object(balance.spm, "model", object()),
+            patch.object(balance.spm, "scaler", object()),
             patch.object(balance.dpm, "feature_cols", ["year", "crop_encoded", "temp", "population_growth"]),
             patch.object(balance.dpm, "crop_encoder", LabelEncoder().fit(["Rice", "Wheat"])),
             patch.object(balance.dpm, "predict_row", return_value=1.0),

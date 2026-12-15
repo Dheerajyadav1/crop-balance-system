@@ -3,3 +3,6 @@ __pycache__/
 .env
 .venv
 *.db
+
+.env.*
+!.env.example

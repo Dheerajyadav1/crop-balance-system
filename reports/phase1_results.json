@@ -1,0 +1,47 @@
+{
+  "phase": 1,
+  "audit_date": "2026-12-15",
+  "command": ".\\.venv\\Scripts\\python.exe -m pytest -q --junitxml=reports/phase1_tests.xml",
+  "pytest_summary": {
+    "passed": 59,
+    "failed": 0,
+    "subtests_passed": 5,
+    "warnings": 1,
+    "elapsed_seconds": 6.93
+  },
+  "junit_suites": [
+    {
+      "name": "pytest",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "tests": "64",
+      "time": "6.948",
+      "timestamp": "2026-12-15T16:00:54.630647+05:30",
+      "hostname": "Dheeraj-Yadav"
+    }
+  ],
+  "python": "3.11.9",
+  "versions": {
+    "fastapi": "0.168.1",
+    "starlette": "1.10.0",
+    "httpx": "0.29.0",
+    "sqlalchemy": "2.1.10",
+    "pydantic": "2.14.4",
+    "pandas": "3.1.2",
+    "numpy": "2.4.6",
+    "scikit-learn": "1.9.1",
+    "joblib": "1.6.0",
+    "pytest": "9.2.0",
+    "psycopg2-binary": "2.9.13"
+  },
+  "datasets_unchanged": true,
+  "artifacts_unchanged": true,
+  "remote_database_accessed": false,
+  "models_loaded_or_trained": false,
+  "limits": [
+    "SQLite and mock model tests only; PostgreSQL integration and real model compatibility unverified.",
+    "One upstream Starlette httpx deprecation warning.",
+    "Dependency installation reported unrelated pre-existing pyspark-client/pyspark-connect missing dependencies; no Spark dependency added to the project."
+  ]
+}

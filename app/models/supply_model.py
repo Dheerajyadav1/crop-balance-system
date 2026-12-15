@@ -1,4 +1,5 @@
 import os
+import math
 import joblib
 import pandas as pd
 import numpy as np
@@ -102,6 +103,9 @@ class CropYieldPredictionModel:
         Creates a feature vector with user inputs and default averages for other parameters.
         Allows overriding defaults manually via custom_defaults.
         """
+        from app.utils.schema import SUPPORTED_SEASONS
+        if crop not in SUPPORTED_SEASONS or season.lower() != SUPPORTED_SEASONS[crop]:
+            raise ValueError("Unsupported crop/season combination")
         # Start with average feature values (computed during training)
         row = self.feature_means.copy() if self.feature_means else {}
 
@@ -139,4 +143,6 @@ class CropYieldPredictionModel:
         row_df = self._default_feature_row(crop, season, year, custom_defaults)
         X_scaled = self.scaler.transform(row_df) # type: ignore
         pred = self.model.predict(X_scaled)[0]
-        return float(max(0, pred))
+        if not math.isfinite(float(pred)) or pred < 0:
+            raise ValueError("Model returned an invalid prediction")
+        return float(pred)
