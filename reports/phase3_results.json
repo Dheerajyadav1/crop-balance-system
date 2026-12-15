@@ -1,0 +1,57 @@
+{
+  "phase": 3,
+  "date": "2026-12-15",
+  "pytest_summary": {
+    "passed": 88,
+    "subtests_passed": 5,
+    "failed": 0,
+    "warnings": 1,
+    "seconds": 12.73
+  },
+  "junit_suites": [
+    {
+      "name": "pytest",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "tests": "93",
+      "time": "12.726",
+      "timestamp": "2026-12-15T20:59:15.688853+05:30",
+      "hostname": "Dheeraj-Yadav"
+    }
+  ],
+  "original_datasets_unchanged": true,
+  "remote_database_accessed": false,
+  "selection_hash_verified": true,
+  "artifact_hashes_verified": true,
+  "algorithm_families_per_task": 3,
+  "configurations_per_task": 5,
+  "forward_folds": 2,
+  "benchmark_fit_count_per_run": 26,
+  "test_comparisons": 6,
+  "selected_algorithms": {
+    "demand": "crop_median",
+    "yield": "crop_median"
+  },
+  "figures": [
+    "reports/figures/demand_actual_vs_predicted.png",
+    "reports/figures/demand_error_comparison.png",
+    "reports/figures/demand_feature_importance.png",
+    "reports/figures/demand_residuals_and_years.png",
+    "reports/figures/yield_actual_vs_predicted.png",
+    "reports/figures/yield_error_comparison.png",
+    "reports/figures/yield_feature_importance.png",
+    "reports/figures/yield_residuals_and_years.png"
+  ],
+  "real_artifact_api_scenarios": 10,
+  "test_errors_zero": true,
+  "warning": "Upstream Starlette/httpx TestClient deprecation; no test failures",
+  "evidence": [
+    "reports/model_selection.json",
+    "reports/model_metrics.json",
+    "reports/model_comparison.csv",
+    "reports/phase3_tests.xml",
+    "reports/phase3_api_smoke.json",
+    "reports/phase3_retrain_check.json"
+  ]
+}

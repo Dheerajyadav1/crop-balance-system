@@ -1,5 +1,7 @@
 # Phase 2 ML pipeline and feature contract
 
+> Historical Phase 2 record. Phase 3 has now evaluated the reserved holdout and selected crop-median pipelines. See [current model comparison](MODEL_COMPARISON.md). Shared input/preprocessing rules below still apply; Phase 2 scores and RF artifacts are historical.
+
 ## Scope and provenance
 
 Two Random Forest regressors remain. The demand-named API estimates `optimal_requirements`,

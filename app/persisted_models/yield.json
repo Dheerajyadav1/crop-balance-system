@@ -1,7 +1,7 @@
 {
   "format_version": 2,
   "task": "yield",
-  "algorithm": "RandomForestRegressor",
+  "algorithm": "CropMedianRegressor",
   "target": "yield_t_per_ha",
   "target_units": "tonnes per hectare",
   "input_features": [
@@ -51,26 +51,9 @@
     "year"
   ],
   "hyperparameters": {
-    "bootstrap": true,
-    "ccp_alpha": 0.0,
-    "criterion": "squared_error",
-    "max_depth": 10,
-    "max_features": 1.0,
-    "max_leaf_nodes": null,
-    "max_samples": null,
-    "min_impurity_decrease": 0.0,
-    "min_samples_leaf": 1,
-    "min_samples_split": 5,
-    "min_weight_fraction_leaf": 0.0,
-    "monotonic_cst": null,
-    "n_estimators": 80,
-    "n_jobs": 1,
-    "oob_score": false,
-    "random_state": 42,
-    "verbose": 0,
-    "warm_start": false
+    "crop_count": 11
   },
-  "trained_at_utc": "2026-12-15T13:10:45.082840+00:00",
+  "trained_at_utc": "2026-12-15T15:30:21.192257+00:00",
   "python_version": "3.11.9",
   "library_versions": {
     "scikit-learn": "1.9.1",
@@ -163,23 +146,63 @@
       }
     }
   },
-  "training_seconds": 5.962719600007404,
-  "validation_prediction_seconds": 0.09524150000652298,
+  "training_seconds": 0.06446210001013242,
+  "validation_prediction_seconds": 0.013813500001560897,
   "validation_metrics": {
-    "MAE": 0.8511896878310257,
-    "RMSE": 2.4724996104902957,
-    "R2": 0.984181148105225,
-    "WAPE_percent": 10.0727035156632
+    "MAE": 0.851019165057198,
+    "RMSE": 2.472577269247484,
+    "R2": 0.9841801543807643,
+    "WAPE_percent": 10.070685604299856
   },
-  "test_metrics": null,
-  "test_status": "Reserved for Phase 3; not used for fitting, tuning, or prediction",
-  "selection": "Fixed legacy Random Forest tree count/depth/split; no hyperparameter search or test-set selection",
+  "test_metrics": {
+    "MAE": 0.8431049706934611,
+    "RMSE": 2.4686435756813414,
+    "R2": 0.9841381051451924,
+    "WAPE_percent": 10.041748633840147
+  },
+  "test_status": "Evaluated after model selection was frozen",
+  "selection": {
+    "policy": {
+      "metric": "row-weighted forward-validation MAE",
+      "relative_tie_tolerance": 0.01,
+      "simplicity_order": [
+        "crop_median",
+        "random_forest",
+        "xgboost"
+      ],
+      "folds": [
+        {
+          "train_end": 2018,
+          "validation_years": [
+            2019,
+            2020
+          ]
+        },
+        {
+          "train_end": 2020,
+          "validation_years": [
+            2021,
+            2022
+          ]
+        }
+      ],
+      "test_years": [
+        2023,
+        2024
+      ],
+      "refit": "All compared and serving models train through 2020 only"
+    },
+    "selection_file_sha256": "c05adcde5e82dd9b8ae17550e1b8b455e28637f00a25f3b88467352385ec2be3",
+    "candidate_id": "crop_median",
+    "cv_MAE": 0.8537851652861728,
+    "selected": true
+  },
   "limitations": [
     "Dataset provenance unverified",
     "Coarse crop/year estimates, not personalized agronomic forecasts",
     "No economic, geographic or market-scope evidence",
-    "Trees cannot extrapolate a year trend beyond training years"
+    "Historical crop median ignores year and season after grouping by crop"
   ],
-  "artifact_sha256": "349b66c826cb85502d6b08538174a2b16c728ab573dba3f5c41ff55f64aa2d1a",
-  "artifact_bytes": 303670
+  "artifact_sha256": "d6c54ea099551ff8d4ae122cac832f10bef0b76232bec2a9748fe722bf997e79",
+  "artifact_bytes": 2749
 }

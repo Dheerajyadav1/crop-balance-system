@@ -1,0 +1,1565 @@
+{
+  "selection_sha256": "c05adcde5e82dd9b8ae17550e1b8b455e28637f00a25f3b88467352385ec2be3",
+  "selection_policy": {
+    "metric": "row-weighted forward-validation MAE",
+    "relative_tie_tolerance": 0.01,
+    "simplicity_order": [
+      "crop_median",
+      "random_forest",
+      "xgboost"
+    ],
+    "folds": [
+      {
+        "train_end": 2018,
+        "validation_years": [
+          2019,
+          2020
+        ]
+      },
+      {
+        "train_end": 2020,
+        "validation_years": [
+          2021,
+          2022
+        ]
+      }
+    ],
+    "test_years": [
+      2023,
+      2024
+    ],
+    "refit": "All compared and serving models train through 2020 only"
+  },
+  "tasks": {
+    "demand": {
+      "selected_algorithm": "crop_median",
+      "results": {
+        "crop_median": {
+          "candidate_id": "crop_median",
+          "selected": true,
+          "cv_MAE": 2.6919202513795217,
+          "validation_metrics": {
+            "MAE": 2.629465082992543,
+            "RMSE": 6.591083188689878,
+            "R2": 0.6997738070930439,
+            "WAPE_percent": 50.56002559166513
+          },
+          "test_metrics": {
+            "MAE": 2.61949827891673,
+            "RMSE": 6.587068641612067,
+            "R2": 0.6778185354176762,
+            "WAPE_percent": 51.50571504528132
+          },
+          "test_by_crop": {
+            "Bajra": {
+              "rows": 301,
+              "MAE": 0.26650016611295685,
+              "RMSE": 0.320756005490372,
+              "R2": -0.001276859551786691,
+              "WAPE_percent": 54.487387617476934
+            },
+            "Barley": {
+              "rows": 317,
+              "MAE": 0.3135895899053628,
+              "RMSE": 0.37921000320398784,
+              "R2": -0.03378561256152057,
+              "WAPE_percent": 47.6830928422525
+            },
+            "Cotton": {
+              "rows": 318,
+              "MAE": 0.3612408805031446,
+              "RMSE": 0.43313142301952445,
+              "R2": -0.04903381271810359,
+              "WAPE_percent": 59.36653426397643
+            },
+            "Groundnut": {
+              "rows": 313,
+              "MAE": 0.290282428115016,
+              "RMSE": 0.3560905532426074,
+              "R2": -0.0016176825921441207,
+              "WAPE_percent": 50.99737375177436
+            },
+            "Maize": {
+              "rows": 358,
+              "MAE": 1.618250558659218,
+              "RMSE": 1.9424694137853549,
+              "R2": -0.031266504031230324,
+              "WAPE_percent": 51.462446014432984
+            },
+            "Mustard": {
+              "rows": 298,
+              "MAE": 0.19111644295302013,
+              "RMSE": 0.22670583954667725,
+              "R2": -0.01197512929116673,
+              "WAPE_percent": 51.46373266513473
+            },
+            "Potato": {
+              "rows": 323,
+              "MAE": 4.334365634674922,
+              "RMSE": 5.163749528854902,
+              "R2": -5.115323055382426e-05,
+              "WAPE_percent": 54.725933910699716
+            },
+            "Pulses": {
+              "rows": 332,
+              "MAE": 0.1812024096385542,
+              "RMSE": 0.22153571892368992,
+              "R2": -0.012136036779485604,
+              "WAPE_percent": 52.758177363143496
+            },
+            "Rice": {
+              "rows": 362,
+              "MAE": 2.3510660220994475,
+              "RMSE": 2.8137767132283398,
+              "R2": -0.0021207128265350317,
+              "WAPE_percent": 50.2336692274989
+            },
+            "Soybean": {
+              "rows": 296,
+              "MAE": 0.5351719594594595,
+              "RMSE": 0.6518917046782988,
+              "R2": -0.01447232966727352,
+              "WAPE_percent": 53.4390774027292
+            },
+            "Sugarcane": {
+              "rows": 372,
+              "MAE": 17.318662634408604,
+              "RMSE": 20.583431429567952,
+              "R2": -0.008322846097176262,
+              "WAPE_percent": 50.95073443269201
+            },
+            "Wheat": {
+              "rows": 361,
+              "MAE": 1.1517873961218836,
+              "RMSE": 1.353128769633231,
+              "R2": -8.034580083426945e-05,
+              "WAPE_percent": 50.532984451632466
+            }
+          },
+          "test_by_year": {
+            "2023": {
+              "rows": 1972,
+              "MAE": 2.580978220081136,
+              "RMSE": 6.496518991534771,
+              "R2": 0.6717786646315005,
+              "WAPE_percent": 51.34025881428913
+            },
+            "2024": {
+              "rows": 1979,
+              "MAE": 2.6578820869125823,
+              "RMSE": 6.67607647282495,
+              "R2": 0.6833019070658823,
+              "WAPE_percent": 51.66683401252636
+            }
+          },
+          "training_seconds": 0.025394199998117983,
+          "inference": {
+            "single_row_median_ms": 3.783549997024238,
+            "single_row_repeats": 30,
+            "batch_median_seconds": 0.004668699984904379,
+            "batch_rows": 3951,
+            "batch_repeats": 5,
+            "scope": "Warm in-process complete pipeline prediction, not HTTP or database latency"
+          },
+          "artifact_bytes": 2758,
+          "hyperparameters": {
+            "crop_count": 12
+          },
+          "partitions": {
+            "train": {
+              "raw_rows": 41892,
+              "exact_duplicates_removed": 0,
+              "invalid_targets_removed": 0,
+              "usable_rows": 41892,
+              "years": [
+                2000,
+                2001,
+                2002,
+                2003,
+                2004,
+                2005,
+                2006,
+                2007,
+                2008,
+                2009,
+                2010,
+                2011,
+                2012,
+                2013,
+                2014,
+                2015,
+                2016,
+                2017,
+                2018,
+                2019,
+                2020
+              ],
+              "crop_counts": {
+                "Bajra": 3282,
+                "Barley": 3291,
+                "Cotton": 3290,
+                "Groundnut": 3295,
+                "Maize": 3927,
+                "Mustard": 3341,
+                "Potato": 3125,
+                "Pulses": 3353,
+                "Rice": 3943,
+                "Soybean": 3309,
+                "Sugarcane": 3838,
+                "Wheat": 3898
+              }
+            },
+            "validation": {
+              "raw_rows": 4157,
+              "exact_duplicates_removed": 0,
+              "invalid_targets_removed": 0,
+              "usable_rows": 4157,
+              "years": [
+                2021,
+                2022
+              ],
+              "crop_counts": {
+                "Bajra": 313,
+                "Barley": 305,
+                "Cotton": 310,
+                "Groundnut": 339,
+                "Maize": 394,
+                "Mustard": 355,
+                "Potato": 329,
+                "Pulses": 305,
+                "Rice": 389,
+                "Soybean": 354,
+                "Sugarcane": 374,
+                "Wheat": 390
+              }
+            },
+            "test": {
+              "raw_rows": 3951,
+              "exact_duplicates_removed": 0,
+              "invalid_targets_removed": 0,
+              "usable_rows": 3951,
+              "years": [
+                2023,
+                2024
+              ],
+              "crop_counts": {
+                "Bajra": 301,
+                "Barley": 317,
+                "Cotton": 318,
+                "Groundnut": 313,
+                "Maize": 358,
+                "Mustard": 298,
+                "Potato": 323,
+                "Pulses": 332,
+                "Rice": 362,
+                "Soybean": 296,
+                "Sugarcane": 372,
+                "Wheat": 361
+              }
+            }
+          },
+          "reload_predictions_match": true,
+          "feature_importance": {},
+          "test_error_reduction_vs_baseline_percent": {
+            "MAE": 0.0,
+            "RMSE": 0.0
+          }
+        },
+        "random_forest": {
+          "candidate_id": "rf_depth10",
+          "selected": false,
+          "cv_MAE": 2.704746528775513,
+          "validation_metrics": {
+            "MAE": 2.6336157181591324,
+            "RMSE": 6.588136326263155,
+            "R2": 0.7000422083504594,
+            "WAPE_percent": 50.63983506379002
+          },
+          "test_metrics": {
+            "MAE": 2.6297291436101657,
+            "RMSE": 6.6084141876777975,
+            "R2": 0.6757270794357044,
+            "WAPE_percent": 51.706878758885615
+          },
+          "test_by_crop": {
+            "Bajra": {
+              "rows": 301,
+              "MAE": 0.27068728393856956,
+              "RMSE": 0.3215865017300833,
+              "R2": -0.006468551548340473,
+              "WAPE_percent": 55.343466303249706
+            },
+            "Barley": {
+              "rows": 317,
+              "MAE": 0.31268363495821744,
+              "RMSE": 0.374615392161753,
+              "R2": -0.008886123832706483,
+              "WAPE_percent": 47.5453372048008
+            },
+            "Cotton": {
+              "rows": 318,
+              "MAE": 0.36376441502678,
+              "RMSE": 0.4234930030445002,
+              "R2": -0.0028652449768249433,
+              "WAPE_percent": 59.78125338035956
+            },
+            "Groundnut": {
+              "rows": 313,
+              "MAE": 0.29434914623521424,
+              "RMSE": 0.35668749392624416,
+              "R2": -0.004978667576696294,
+              "WAPE_percent": 51.711822591359955
+            },
+            "Maize": {
+              "rows": 358,
+              "MAE": 1.6130245384759307,
+              "RMSE": 1.9311010694565838,
+              "R2": -0.01923080786616249,
+              "WAPE_percent": 51.296251861053186
+            },
+            "Mustard": {
+              "rows": 298,
+              "MAE": 0.19141753233144249,
+              "RMSE": 0.2256689681466291,
+              "R2": -0.002739473631774292,
+              "WAPE_percent": 51.54480985054074
+            },
+            "Potato": {
+              "rows": 323,
+              "MAE": 4.350259439610581,
+              "RMSE": 5.171950927680155,
+              "R2": -0.00323036695302803,
+              "WAPE_percent": 54.926609947704996
+            },
+            "Pulses": {
+              "rows": 332,
+              "MAE": 0.18227627071874497,
+              "RMSE": 0.22025078413974464,
+              "R2": -0.00042905614928612223,
+              "WAPE_percent": 53.07083851066959
+            },
+            "Rice": {
+              "rows": 362,
+              "MAE": 2.3855467799993377,
+              "RMSE": 2.8344286244919403,
+              "R2": -0.01688496667680517,
+              "WAPE_percent": 50.970396725057576
+            },
+            "Soybean": {
+              "rows": 296,
+              "MAE": 0.5365259017391544,
+              "RMSE": 0.6472294166994944,
+              "R2": -1.3337062515050846e-05,
+              "WAPE_percent": 53.57427399702857
+            },
+            "Sugarcane": {
+              "rows": 372,
+              "MAE": 17.372602491480247,
+              "RMSE": 20.65281793067211,
+              "R2": -0.015132392737416955,
+              "WAPE_percent": 51.10942309076047
+            },
+            "Wheat": {
+              "rows": 361,
+              "MAE": 1.15377129229686,
+              "RMSE": 1.3533198124548187,
+              "R2": -0.000362760398369133,
+              "WAPE_percent": 50.62002498958355
+            }
+          },
+          "test_by_year": {
+            "2023": {
+              "rows": 1972,
+              "MAE": 2.5941097583201698,
+              "RMSE": 6.52788818854461,
+              "R2": 0.668601302244749,
+              "WAPE_percent": 51.6014685240714
+            },
+            "2024": {
+              "rows": 1979,
+              "MAE": 2.6652225381487566,
+              "RMSE": 6.687690955324477,
+              "R2": 0.6821990185475546,
+              "WAPE_percent": 51.80952577355818
+            }
+          },
+          "training_seconds": 3.0149047000159044,
+          "inference": {
+            "single_row_median_ms": 12.346400006208569,
+            "single_row_repeats": 30,
+            "batch_median_seconds": 0.04086139998980798,
+            "batch_rows": 3951,
+            "batch_repeats": 5,
+            "scope": "Warm in-process complete pipeline prediction, not HTTP or database latency"
+          },
+          "artifact_bytes": 605154,
+          "hyperparameters": {
+            "bootstrap": true,
+            "ccp_alpha": 0.0,
+            "criterion": "squared_error",
+            "max_depth": 10,
+            "max_features": 1.0,
+            "max_leaf_nodes": null,
+            "max_samples": null,
+            "min_impurity_decrease": 0.0,
+            "min_samples_leaf": 1,
+            "min_samples_split": 5,
+            "min_weight_fraction_leaf": 0.0,
+            "monotonic_cst": null,
+            "n_estimators": 100,
+            "n_jobs": 1,
+            "oob_score": false,
+            "random_state": 42,
+            "verbose": 0,
+            "warm_start": false
+          },
+          "partitions": {
+            "train": {
+              "raw_rows": 41892,
+              "exact_duplicates_removed": 0,
+              "invalid_targets_removed": 0,
+              "usable_rows": 41892,
+              "years": [
+                2000,
+                2001,
+                2002,
+                2003,
+                2004,
+                2005,
+                2006,
+                2007,
+                2008,
+                2009,
+                2010,
+                2011,
+                2012,
+                2013,
+                2014,
+                2015,
+                2016,
+                2017,
+                2018,
+                2019,
+                2020
+              ],
+              "crop_counts": {
+                "Bajra": 3282,
+                "Barley": 3291,
+                "Cotton": 3290,
+                "Groundnut": 3295,
+                "Maize": 3927,
+                "Mustard": 3341,
+                "Potato": 3125,
+                "Pulses": 3353,
+                "Rice": 3943,
+                "Soybean": 3309,
+                "Sugarcane": 3838,
+                "Wheat": 3898
+              }
+            },
+            "validation": {
+              "raw_rows": 4157,
+              "exact_duplicates_removed": 0,
+              "invalid_targets_removed": 0,
+              "usable_rows": 4157,
+              "years": [
+                2021,
+                2022
+              ],
+              "crop_counts": {
+                "Bajra": 313,
+                "Barley": 305,
+                "Cotton": 310,
+                "Groundnut": 339,
+                "Maize": 394,
+                "Mustard": 355,
+                "Potato": 329,
+                "Pulses": 305,
+                "Rice": 389,
+                "Soybean": 354,
+                "Sugarcane": 374,
+                "Wheat": 390
+              }
+            },
+            "test": {
+              "raw_rows": 3951,
+              "exact_duplicates_removed": 0,
+              "invalid_targets_removed": 0,
+              "usable_rows": 3951,
+              "years": [
+                2023,
+                2024
+              ],
+              "crop_counts": {
+                "Bajra": 301,
+                "Barley": 317,
+                "Cotton": 318,
+                "Groundnut": 313,
+                "Maize": 358,
+                "Mustard": 298,
+                "Potato": 323,
+                "Pulses": 332,
+                "Rice": 362,
+                "Soybean": 296,
+                "Sugarcane": 372,
+                "Wheat": 361
+              }
+            }
+          },
+          "reload_predictions_match": true,
+          "feature_importance": {
+            "crop_Bajra": 5.388006468671195e-06,
+            "crop_Barley": 5.918360597668473e-07,
+            "crop_Cotton": 1.7450637233362702e-07,
+            "crop_Groundnut": 0.0,
+            "crop_Maize": 0.003693712739123545,
+            "crop_Mustard": 2.957894698690201e-05,
+            "crop_Potato": 0.031230124488808853,
+            "crop_Pulses": 2.306262600865375e-05,
+            "crop_Rice": 0.012183675981191725,
+            "crop_Soybean": 0.00016456461202014823,
+            "crop_Sugarcane": 0.9460425969801539,
+            "crop_Wheat": 0.002595666179043158,
+            "year": 0.00403086309776238
+          },
+          "test_error_reduction_vs_baseline_percent": {
+            "MAE": -0.3905658108569863,
+            "RMSE": -0.3240522792017944
+          }
+        },
+        "xgboost": {
+          "candidate_id": "xgb_depth5",
+          "selected": false,
+          "cv_MAE": 2.7043381425145183,
+          "validation_metrics": {
+            "MAE": 2.6338839295440146,
+            "RMSE": 6.588229655873411,
+            "R2": 0.7000337096975191,
+            "WAPE_percent": 50.64499230073959
+          },
+          "test_metrics": {
+            "MAE": 2.6301866250024384,
+            "RMSE": 6.612452009053435,
+            "R2": 0.6753306889827904,
+            "WAPE_percent": 51.71587395709535
+          },
+          "test_by_crop": {
+            "Bajra": {
+              "rows": 301,
+              "MAE": 0.2707098342946202,
+              "RMSE": 0.3215991950085609,
+              "R2": -0.006548005366597165,
+              "WAPE_percent": 55.34807684443234
+            },
+            "Barley": {
+              "rows": 317,
+              "MAE": 0.31278313256814283,
+              "RMSE": 0.3739507534171805,
+              "R2": -0.005309388952311034,
+              "WAPE_percent": 47.56046638613965
+            },
+            "Cotton": {
+              "rows": 318,
+              "MAE": 0.3623728613415604,
+              "RMSE": 0.4249174500590372,
+              "R2": -0.0096229995053565,
+              "WAPE_percent": 59.55256464662961
+            },
+            "Groundnut": {
+              "rows": 313,
+              "MAE": 0.29463847918434266,
+              "RMSE": 0.356841500316753,
+              "R2": -0.005846691002486359,
+              "WAPE_percent": 51.762653158822204
+            },
+            "Maize": {
+              "rows": 358,
+              "MAE": 1.6130134185961507,
+              "RMSE": 1.9310669088367682,
+              "R2": -0.0191947483882553,
+              "WAPE_percent": 51.2958982345954
+            },
+            "Mustard": {
+              "rows": 298,
+              "MAE": 0.19182477327545217,
+              "RMSE": 0.22541282431366325,
+              "R2": -0.00046446197134208944,
+              "WAPE_percent": 51.65447147226715
+            },
+            "Potato": {
+              "rows": 323,
+              "MAE": 4.351460805414631,
+              "RMSE": 5.1728549115863,
+              "R2": -0.003581098572709829,
+              "WAPE_percent": 54.94177845704094
+            },
+            "Pulses": {
+              "rows": 332,
+              "MAE": 0.18253596238285663,
+              "RMSE": 0.22020990325582881,
+              "R2": -5.771010682553701e-05,
+              "WAPE_percent": 53.146449309125636
+            },
+            "Rice": {
+              "rows": 362,
+              "MAE": 2.377075268993061,
+              "RMSE": 2.828316414643861,
+              "R2": -0.012504039429779956,
+              "WAPE_percent": 50.78939156495306
+            },
+            "Soybean": {
+              "rows": 296,
+              "MAE": 0.5364099626457369,
+              "RMSE": 0.6472391873868052,
+              "R2": -4.353003929247201e-05,
+              "WAPE_percent": 53.5626970112063
+            },
+            "Sugarcane": {
+              "rows": 372,
+              "MAE": 17.383050461438906,
+              "RMSE": 20.667086244344944,
+              "R2": -0.01653551658929686,
+              "WAPE_percent": 51.14016055322866
+            },
+            "Wheat": {
+              "rows": 361,
+              "MAE": 1.155831840496116,
+              "RMSE": 1.354270552258809,
+              "R2": -0.0017688120440353394,
+              "WAPE_percent": 50.71042852279241
+            }
+          },
+          "test_by_year": {
+            "2023": {
+              "rows": 1972,
+              "MAE": 2.595611379724439,
+              "RMSE": 6.5339446039265034,
+              "R2": 0.6679860897360961,
+              "WAPE_percent": 51.63133845127049
+            },
+            "2024": {
+              "rows": 1979,
+              "MAE": 2.6646395727984045,
+              "RMSE": 6.689765348046236,
+              "R2": 0.6820018365038,
+              "WAPE_percent": 51.79819345218094
+            }
+          },
+          "training_seconds": 0.6269357000128366,
+          "inference": {
+            "single_row_median_ms": 3.2770499819889665,
+            "single_row_repeats": 30,
+            "batch_median_seconds": 0.019411699991906062,
+            "batch_rows": 3951,
+            "batch_repeats": 5,
+            "scope": "Warm in-process complete pipeline prediction, not HTTP or database latency"
+          },
+          "artifact_bytes": 98124,
+          "hyperparameters": {
+            "objective": "reg:squarederror",
+            "base_score": null,
+            "booster": null,
+            "callbacks": null,
+            "colsample_bylevel": null,
+            "colsample_bynode": null,
+            "colsample_bytree": null,
+            "device": null,
+            "early_stopping_rounds": null,
+            "enable_categorical": false,
+            "eval_metric": null,
+            "feature_types": null,
+            "feature_weights": null,
+            "gamma": null,
+            "grow_policy": null,
+            "importance_type": null,
+            "interaction_constraints": null,
+            "learning_rate": 0.05,
+            "max_bin": null,
+            "max_cat_threshold": null,
+            "max_cat_to_onehot": null,
+            "max_delta_step": null,
+            "max_depth": 5,
+            "max_leaves": null,
+            "min_child_weight": null,
+            "missing": "NaN",
+            "monotone_constraints": null,
+            "multi_strategy": null,
+            "n_estimators": 200,
+            "n_jobs": 1,
+            "num_parallel_tree": null,
+            "random_state": 42,
+            "reg_alpha": null,
+            "reg_lambda": null,
+            "sampling_method": null,
+            "scale_pos_weight": null,
+            "subsample": null,
+            "tree_method": "hist",
+            "validate_parameters": null,
+            "verbosity": null
+          },
+          "partitions": {
+            "train": {
+              "raw_rows": 41892,
+              "exact_duplicates_removed": 0,
+              "invalid_targets_removed": 0,
+              "usable_rows": 41892,
+              "years": [
+                2000,
+                2001,
+                2002,
+                2003,
+                2004,
+                2005,
+                2006,
+                2007,
+                2008,
+                2009,
+                2010,
+                2011,
+                2012,
+                2013,
+                2014,
+                2015,
+                2016,
+                2017,
+                2018,
+                2019,
+                2020
+              ],
+              "crop_counts": {
+                "Bajra": 3282,
+                "Barley": 3291,
+                "Cotton": 3290,
+                "Groundnut": 3295,
+                "Maize": 3927,
+                "Mustard": 3341,
+                "Potato": 3125,
+                "Pulses": 3353,
+                "Rice": 3943,
+                "Soybean": 3309,
+                "Sugarcane": 3838,
+                "Wheat": 3898
+              }
+            },
+            "validation": {
+              "raw_rows": 4157,
+              "exact_duplicates_removed": 0,
+              "invalid_targets_removed": 0,
+              "usable_rows": 4157,
+              "years": [
+                2021,
+                2022
+              ],
+              "crop_counts": {
+                "Bajra": 313,
+                "Barley": 305,
+                "Cotton": 310,
+                "Groundnut": 339,
+                "Maize": 394,
+                "Mustard": 355,
+                "Potato": 329,
+                "Pulses": 305,
+                "Rice": 389,
+                "Soybean": 354,
+                "Sugarcane": 374,
+                "Wheat": 390
+              }
+            },
+            "test": {
+              "raw_rows": 3951,
+              "exact_duplicates_removed": 0,
+              "invalid_targets_removed": 0,
+              "usable_rows": 3951,
+              "years": [
+                2023,
+                2024
+              ],
+              "crop_counts": {
+                "Bajra": 301,
+                "Barley": 317,
+                "Cotton": 318,
+                "Groundnut": 313,
+                "Maize": 358,
+                "Mustard": 298,
+                "Potato": 323,
+                "Pulses": 332,
+                "Rice": 362,
+                "Soybean": 296,
+                "Sugarcane": 372,
+                "Wheat": 361
+              }
+            }
+          },
+          "reload_predictions_match": true,
+          "feature_importance": {
+            "crop_Bajra": 9.780802793102339e-05,
+            "crop_Barley": 1.6080151681308053e-06,
+            "crop_Cotton": 2.12207087315619e-05,
+            "crop_Groundnut": 1.1074416761402972e-05,
+            "crop_Maize": 0.0047312104143202305,
+            "crop_Mustard": 0.00027408296591602266,
+            "crop_Potato": 0.03895929083228111,
+            "crop_Pulses": 0.00021909982024226338,
+            "crop_Rice": 0.015490319579839706,
+            "crop_Soybean": 0.0002304244553670287,
+            "crop_Sugarcane": 0.9368385672569275,
+            "crop_Wheat": 0.0030683765653520823,
+            "year": 5.691776459570974e-05
+          },
+          "test_error_reduction_vs_baseline_percent": {
+            "MAE": -0.4080302770852988,
+            "RMSE": -0.3853514943052967
+          }
+        }
+      },
+      "data_sha256": "204e1ca2c9ec7a3dab20a5f09c3817db650d2b511cc653fcf35255d749f321e6"
+    },
+    "yield": {
+      "selected_algorithm": "crop_median",
+      "results": {
+        "crop_median": {
+          "candidate_id": "crop_median",
+          "selected": true,
+          "cv_MAE": 0.8537851652861728,
+          "validation_metrics": {
+            "MAE": 0.851019165057198,
+            "RMSE": 2.472577269247484,
+            "R2": 0.9841801543807643,
+            "WAPE_percent": 10.070685604299856
+          },
+          "test_metrics": {
+            "MAE": 0.8431049706934611,
+            "RMSE": 2.4686435756813414,
+            "R2": 0.9841381051451924,
+            "WAPE_percent": 10.041748633840147
+          },
+          "test_by_crop": {
+            "Barley": {
+              "rows": 1143,
+              "MAE": 0.2885651793525809,
+              "RMSE": 0.3288276851850859,
+              "R2": -6.160863351190038e-05,
+              "WAPE_percent": 10.296408447406622
+            },
+            "Cotton": {
+              "rows": 1190,
+              "MAE": 0.1765378151260504,
+              "RMSE": 0.2056712723471792,
+              "R2": -0.0009399166510322132,
+              "WAPE_percent": 9.773435682716912
+            },
+            "Groundnut": {
+              "rows": 1192,
+              "MAE": 0.20309563758389262,
+              "RMSE": 0.23382022148042364,
+              "R2": -2.896449751155217e-07,
+              "WAPE_percent": 10.154142985969843
+            },
+            "Maize": {
+              "rows": 1216,
+              "MAE": 0.30417763157894734,
+              "RMSE": 0.3513177730083961,
+              "R2": -0.0010234774299135996,
+              "WAPE_percent": 10.10142940633483
+            },
+            "Millets": {
+              "rows": 1211,
+              "MAE": 0.21852188274153592,
+              "RMSE": 0.25324532711587805,
+              "R2": -0.0006656881225788336,
+              "WAPE_percent": 9.948496240601504
+            },
+            "Mustard": {
+              "rows": 1206,
+              "MAE": 0.16701492537313434,
+              "RMSE": 0.19459572414126425,
+              "R2": -0.0011402079505291596,
+              "WAPE_percent": 9.804608779462017
+            },
+            "Pulses": {
+              "rows": 1171,
+              "MAE": 0.10702818104184456,
+              "RMSE": 0.12427724440001808,
+              "R2": -0.00017957678194102655,
+              "WAPE_percent": 9.744586556777977
+            },
+            "Rice": {
+              "rows": 1211,
+              "MAE": 0.35066061106523533,
+              "RMSE": 0.40564218489144,
+              "R2": -0.004464601823273018,
+              "WAPE_percent": 9.970322647294992
+            },
+            "Soybean": {
+              "rows": 1190,
+              "MAE": 0.14727731092436977,
+              "RMSE": 0.1718823126786602,
+              "R2": -0.0008102917782413233,
+              "WAPE_percent": 9.786578215566056
+            },
+            "Sugarcane": {
+              "rows": 1180,
+              "MAE": 7.0749745762711855,
+              "RMSE": 8.18906753140419,
+              "R2": -0.00023565075940723546,
+              "WAPE_percent": 10.071038563826257
+            },
+            "Wheat": {
+              "rows": 1227,
+              "MAE": 0.3131458842705786,
+              "RMSE": 0.36416800711802366,
+              "R2": -0.0036346663794020184,
+              "WAPE_percent": 9.719246501015608
+            }
+          },
+          "test_by_year": {
+            "2023": {
+              "rows": 6514,
+              "MAE": 0.8410661651826834,
+              "RMSE": 2.458175336776675,
+              "R2": 0.9839505413479933,
+              "WAPE_percent": 10.095571271679285
+            },
+            "2024": {
+              "rows": 6623,
+              "MAE": 0.8451102219537975,
+              "RMSE": 2.47889640934715,
+              "R2": 0.9843150574913667,
+              "WAPE_percent": 9.989618028399878
+            }
+          },
+          "training_seconds": 0.06446210001013242,
+          "inference": {
+            "single_row_median_ms": 3.915549983503297,
+            "single_row_repeats": 30,
+            "batch_median_seconds": 0.015132500004256144,
+            "batch_rows": 13137,
+            "batch_repeats": 5,
+            "scope": "Warm in-process complete pipeline prediction, not HTTP or database latency"
+          },
+          "artifact_bytes": 2749,
+          "hyperparameters": {
+            "crop_count": 11
+          },
+          "partitions": {
+            "train": {
+              "raw_rows": 73401,
+              "exact_duplicates_removed": 0,
+              "invalid_targets_removed": 0,
+              "usable_rows": 73401,
+              "years": [
+                2010,
+                2011,
+                2012,
+                2013,
+                2014,
+                2015,
+                2016,
+                2017,
+                2018,
+                2019,
+                2020
+              ],
+              "crop_counts": {
+                "Barley": 6633,
+                "Cotton": 6615,
+                "Groundnut": 6710,
+                "Maize": 6673,
+                "Millets": 6669,
+                "Mustard": 6674,
+                "Pulses": 6807,
+                "Rice": 6583,
+                "Soybean": 6573,
+                "Sugarcane": 6706,
+                "Wheat": 6758
+              }
+            },
+            "validation": {
+              "raw_rows": 13462,
+              "exact_duplicates_removed": 0,
+              "invalid_targets_removed": 0,
+              "usable_rows": 13462,
+              "years": [
+                2021,
+                2022
+              ],
+              "crop_counts": {
+                "Barley": 1184,
+                "Cotton": 1197,
+                "Groundnut": 1213,
+                "Maize": 1282,
+                "Millets": 1225,
+                "Mustard": 1192,
+                "Pulses": 1264,
+                "Rice": 1222,
+                "Soybean": 1233,
+                "Sugarcane": 1228,
+                "Wheat": 1222
+              }
+            },
+            "test": {
+              "raw_rows": 13137,
+              "exact_duplicates_removed": 0,
+              "invalid_targets_removed": 0,
+              "usable_rows": 13137,
+              "years": [
+                2023,
+                2024
+              ],
+              "crop_counts": {
+                "Barley": 1143,
+                "Cotton": 1190,
+                "Groundnut": 1192,
+                "Maize": 1216,
+                "Millets": 1211,
+                "Mustard": 1206,
+                "Pulses": 1171,
+                "Rice": 1211,
+                "Soybean": 1190,
+                "Sugarcane": 1180,
+                "Wheat": 1227
+              }
+            }
+          },
+          "reload_predictions_match": true,
+          "feature_importance": {},
+          "test_error_reduction_vs_baseline_percent": {
+            "MAE": 0.0,
+            "RMSE": 0.0
+          }
+        },
+        "random_forest": {
+          "candidate_id": "rf_depth10",
+          "selected": false,
+          "cv_MAE": 0.8537944095477759,
+          "validation_metrics": {
+            "MAE": 0.8511896878310257,
+            "RMSE": 2.4724996104902957,
+            "R2": 0.984181148105225,
+            "WAPE_percent": 10.0727035156632
+          },
+          "test_metrics": {
+            "MAE": 0.8432002793403157,
+            "RMSE": 2.468729729376209,
+            "R2": 0.984136997990876,
+            "WAPE_percent": 10.04288380147361
+          },
+          "test_by_crop": {
+            "Barley": {
+              "rows": 1143,
+              "MAE": 0.28877165838002145,
+              "RMSE": 0.3294550949821037,
+              "R2": -0.003881524481645915,
+              "WAPE_percent": 10.303775907358375
+            },
+            "Cotton": {
+              "rows": 1190,
+              "MAE": 0.17653604357684274,
+              "RMSE": 0.20565579672405881,
+              "R2": -0.0007892919579011171,
+              "WAPE_percent": 9.773337606719837
+            },
+            "Groundnut": {
+              "rows": 1192,
+              "MAE": 0.2032712874813466,
+              "RMSE": 0.23409314893536157,
+              "R2": -0.0023361596570783405,
+              "WAPE_percent": 10.162924928287445
+            },
+            "Maize": {
+              "rows": 1216,
+              "MAE": 0.30386306039823463,
+              "RMSE": 0.35116184540158296,
+              "R2": -0.00013509335941419565,
+              "WAPE_percent": 10.090982817745319
+            },
+            "Millets": {
+              "rows": 1211,
+              "MAE": 0.2185970382098384,
+              "RMSE": 0.2533380524474268,
+              "R2": -0.0013986062432536084,
+              "WAPE_percent": 9.951917792184748
+            },
+            "Mustard": {
+              "rows": 1206,
+              "MAE": 0.1670937711979586,
+              "RMSE": 0.19448912086111048,
+              "R2": -4.362067889207566e-05,
+              "WAPE_percent": 9.809237422468435
+            },
+            "Pulses": {
+              "rows": 1171,
+              "MAE": 0.10740793813674836,
+              "RMSE": 0.12505996229495192,
+              "R2": -0.012817831521940048,
+              "WAPE_percent": 9.779162271751531
+            },
+            "Rice": {
+              "rows": 1211,
+              "MAE": 0.35038419229852225,
+              "RMSE": 0.4047742785953699,
+              "R2": -0.00017092350671421563,
+              "WAPE_percent": 9.962463240783595
+            },
+            "Soybean": {
+              "rows": 1190,
+              "MAE": 0.14749218209150003,
+              "RMSE": 0.17188382820378212,
+              "R2": -0.0008279405962334785,
+              "WAPE_percent": 9.800856405941694
+            },
+            "Sugarcane": {
+              "rows": 1180,
+              "MAE": 7.075515003651256,
+              "RMSE": 8.1893634484247,
+              "R2": -0.00030794033334924364,
+              "WAPE_percent": 10.071807847860702
+            },
+            "Wheat": {
+              "rows": 1227,
+              "MAE": 0.3131474013211405,
+              "RMSE": 0.3641694627009085,
+              "R2": -0.0036426894694814305,
+              "WAPE_percent": 9.71929358638095
+            }
+          },
+          "test_by_year": {
+            "2023": {
+              "rows": 6514,
+              "MAE": 0.841023273827634,
+              "RMSE": 2.4578860936824385,
+              "R2": 0.9839543180696113,
+              "WAPE_percent": 10.095056433786898
+            },
+            "2024": {
+              "rows": 6623,
+              "MAE": 0.8453414561347605,
+              "RMSE": 2.4793486419517494,
+              "R2": 0.9843093340658958,
+              "WAPE_percent": 9.99235133002483
+            }
+          },
+          "training_seconds": 4.572056699980749,
+          "inference": {
+            "single_row_median_ms": 9.778400009963661,
+            "single_row_repeats": 30,
+            "batch_median_seconds": 0.08388920000288635,
+            "batch_rows": 13137,
+            "batch_repeats": 5,
+            "scope": "Warm in-process complete pipeline prediction, not HTTP or database latency"
+          },
+          "artifact_bytes": 303982,
+          "hyperparameters": {
+            "bootstrap": true,
+            "ccp_alpha": 0.0,
+            "criterion": "squared_error",
+            "max_depth": 10,
+            "max_features": 1.0,
+            "max_leaf_nodes": null,
+            "max_samples": null,
+            "min_impurity_decrease": 0.0,
+            "min_samples_leaf": 1,
+            "min_samples_split": 5,
+            "min_weight_fraction_leaf": 0.0,
+            "monotonic_cst": null,
+            "n_estimators": 80,
+            "n_jobs": 1,
+            "oob_score": false,
+            "random_state": 42,
+            "verbose": 0,
+            "warm_start": false
+          },
+          "partitions": {
+            "train": {
+              "raw_rows": 73401,
+              "exact_duplicates_removed": 0,
+              "invalid_targets_removed": 0,
+              "usable_rows": 73401,
+              "years": [
+                2010,
+                2011,
+                2012,
+                2013,
+                2014,
+                2015,
+                2016,
+                2017,
+                2018,
+                2019,
+                2020
+              ],
+              "crop_counts": {
+                "Barley": 6633,
+                "Cotton": 6615,
+                "Groundnut": 6710,
+                "Maize": 6673,
+                "Millets": 6669,
+                "Mustard": 6674,
+                "Pulses": 6807,
+                "Rice": 6583,
+                "Soybean": 6573,
+                "Sugarcane": 6706,
+                "Wheat": 6758
+              }
+            },
+            "validation": {
+              "raw_rows": 13462,
+              "exact_duplicates_removed": 0,
+              "invalid_targets_removed": 0,
+              "usable_rows": 13462,
+              "years": [
+                2021,
+                2022
+              ],
+              "crop_counts": {
+                "Barley": 1184,
+                "Cotton": 1197,
+                "Groundnut": 1213,
+                "Maize": 1282,
+                "Millets": 1225,
+                "Mustard": 1192,
+                "Pulses": 1264,
+                "Rice": 1222,
+                "Soybean": 1233,
+                "Sugarcane": 1228,
+                "Wheat": 1222
+              }
+            },
+            "test": {
+              "raw_rows": 13137,
+              "exact_duplicates_removed": 0,
+              "invalid_targets_removed": 0,
+              "usable_rows": 13137,
+              "years": [
+                2023,
+                2024
+              ],
+              "crop_counts": {
+                "Barley": 1143,
+                "Cotton": 1190,
+                "Groundnut": 1192,
+                "Maize": 1216,
+                "Millets": 1211,
+                "Mustard": 1206,
+                "Pulses": 1171,
+                "Rice": 1211,
+                "Soybean": 1190,
+                "Sugarcane": 1180,
+                "Wheat": 1227
+              }
+            }
+          },
+          "reload_predictions_match": true,
+          "feature_importance": {
+            "crop_Barley": 0.00021838626056630006,
+            "crop_Cotton": 1.9353747757477348e-07,
+            "crop_Groundnut": 1.858272672450178e-05,
+            "crop_Maize": 0.0002454601062270831,
+            "crop_Millets": 3.654197799518504e-05,
+            "crop_Mustard": 2.0801230532073897e-07,
+            "crop_Pulses": 0.00018136041840777968,
+            "crop_Rice": 0.00038137006364608657,
+            "crop_Soybean": 1.1027941305970303e-05,
+            "crop_Sugarcane": 0.5492239922803915,
+            "crop_Wheat": 0.0002785733810829353,
+            "season_annual": 0.4493655658611186,
+            "season_kharif": 3.93850989446054e-07,
+            "season_rabi": 2.926617485453545e-07,
+            "year": 3.805092001323424e-05
+          },
+          "test_error_reduction_vs_baseline_percent": {
+            "MAE": -0.011304481668064878,
+            "RMSE": -0.003489920364212636
+          }
+        },
+        "xgboost": {
+          "candidate_id": "xgb_depth5",
+          "selected": false,
+          "cv_MAE": 0.8538666322672335,
+          "validation_metrics": {
+            "MAE": 0.8513603759690391,
+            "RMSE": 2.4729106986699327,
+            "R2": 0.9841758874502949,
+            "WAPE_percent": 10.074723383892842
+          },
+          "test_metrics": {
+            "MAE": 0.8430616940400858,
+            "RMSE": 2.468471026027907,
+            "R2": 0.9841403224509507,
+            "WAPE_percent": 10.041233189986754
+          },
+          "test_by_crop": {
+            "Barley": {
+              "rows": 1143,
+              "MAE": 0.28866516698168126,
+              "RMSE": 0.32914552242388223,
+              "R2": -0.0019958158257225023,
+              "WAPE_percent": 10.299976145599501
+            },
+            "Cotton": {
+              "rows": 1190,
+              "MAE": 0.17691601158590878,
+              "RMSE": 0.20611810778880688,
+              "R2": -0.005293867221548343,
+              "WAPE_percent": 9.794373286216862
+            },
+            "Groundnut": {
+              "rows": 1192,
+              "MAE": 0.20323620793003366,
+              "RMSE": 0.2340471969098416,
+              "R2": -0.0019426850396877526,
+              "WAPE_percent": 10.161171061074182
+            },
+            "Maize": {
+              "rows": 1216,
+              "MAE": 0.30388353460713435,
+              "RMSE": 0.3511394655268135,
+              "R2": -7.618320805091727e-06,
+              "WAPE_percent": 10.091662745374375
+            },
+            "Millets": {
+              "rows": 1211,
+              "MAE": 0.2185379876232069,
+              "RMSE": 0.25326233473340964,
+              "R2": -0.000800099374932417,
+              "WAPE_percent": 9.949229436530208
+            },
+            "Mustard": {
+              "rows": 1206,
+              "MAE": 0.16703427006356159,
+              "RMSE": 0.19463095404169165,
+              "R2": -0.0015027365997957176,
+              "WAPE_percent": 9.805744409233878
+            },
+            "Pulses": {
+              "rows": 1171,
+              "MAE": 0.10738662125614337,
+              "RMSE": 0.12502566862824557,
+              "R2": -0.012262442342615643,
+              "WAPE_percent": 9.777221435364762
+            },
+            "Rice": {
+              "rows": 1211,
+              "MAE": 0.35038004102636033,
+              "RMSE": 0.40480142256893065,
+              "R2": -0.0003050699919342481,
+              "WAPE_percent": 9.962345207786603
+            },
+            "Soybean": {
+              "rows": 1190,
+              "MAE": 0.1475095798187897,
+              "RMSE": 0.1718967341356894,
+              "R2": -0.000978240974234268,
+              "WAPE_percent": 9.802012485026957
+            },
+            "Sugarcane": {
+              "rows": 1180,
+              "MAE": 7.073642710540255,
+              "RMSE": 8.188486893938972,
+              "R2": -9.38144145370412e-05,
+              "WAPE_percent": 10.069142688301413
+            },
+            "Wheat": {
+              "rows": 1227,
+              "MAE": 0.3133330095504102,
+              "RMSE": 0.36435960935673006,
+              "R2": -0.004691042737966056,
+              "WAPE_percent": 9.725054390605125
+            }
+          },
+          "test_by_year": {
+            "2023": {
+              "rows": 6514,
+              "MAE": 0.8412324767541695,
+              "RMSE": 2.4589666791011546,
+              "R2": 0.9839402063161229,
+              "WAPE_percent": 10.097567559715527
+            },
+            "2024": {
+              "rows": 6623,
+              "MAE": 0.84486080643635,
+              "RMSE": 2.4777833906238964,
+              "R2": 0.9843291393347231,
+              "WAPE_percent": 9.98666981444514
+            }
+          },
+          "training_seconds": 1.1252269000106025,
+          "inference": {
+            "single_row_median_ms": 4.103299987036735,
+            "single_row_repeats": 30,
+            "batch_median_seconds": 0.06146440000156872,
+            "batch_rows": 13137,
+            "batch_repeats": 5,
+            "scope": "Warm in-process complete pipeline prediction, not HTTP or database latency"
+          },
+          "artifact_bytes": 73338,
+          "hyperparameters": {
+            "objective": "reg:squarederror",
+            "base_score": null,
+            "booster": null,
+            "callbacks": null,
+            "colsample_bylevel": null,
+            "colsample_bynode": null,
+            "colsample_bytree": null,
+            "device": null,
+            "early_stopping_rounds": null,
+            "enable_categorical": false,
+            "eval_metric": null,
+            "feature_types": null,
+            "feature_weights": null,
+            "gamma": null,
+            "grow_policy": null,
+            "importance_type": null,
+            "interaction_constraints": null,
+            "learning_rate": 0.05,
+            "max_bin": null,
+            "max_cat_threshold": null,
+            "max_cat_to_onehot": null,
+            "max_delta_step": null,
+            "max_depth": 5,
+            "max_leaves": null,
+            "min_child_weight": null,
+            "missing": "NaN",
+            "monotone_constraints": null,
+            "multi_strategy": null,
+            "n_estimators": 200,
+            "n_jobs": 1,
+            "num_parallel_tree": null,
+            "random_state": 42,
+            "reg_alpha": null,
+            "reg_lambda": null,
+            "sampling_method": null,
+            "scale_pos_weight": null,
+            "subsample": null,
+            "tree_method": "hist",
+            "validate_parameters": null,
+            "verbosity": null
+          },
+          "partitions": {
+            "train": {
+              "raw_rows": 73401,
+              "exact_duplicates_removed": 0,
+              "invalid_targets_removed": 0,
+              "usable_rows": 73401,
+              "years": [
+                2010,
+                2011,
+                2012,
+                2013,
+                2014,
+                2015,
+                2016,
+                2017,
+                2018,
+                2019,
+                2020
+              ],
+              "crop_counts": {
+                "Barley": 6633,
+                "Cotton": 6615,
+                "Groundnut": 6710,
+                "Maize": 6673,
+                "Millets": 6669,
+                "Mustard": 6674,
+                "Pulses": 6807,
+                "Rice": 6583,
+                "Soybean": 6573,
+                "Sugarcane": 6706,
+                "Wheat": 6758
+              }
+            },
+            "validation": {
+              "raw_rows": 13462,
+              "exact_duplicates_removed": 0,
+              "invalid_targets_removed": 0,
+              "usable_rows": 13462,
+              "years": [
+                2021,
+                2022
+              ],
+              "crop_counts": {
+                "Barley": 1184,
+                "Cotton": 1197,
+                "Groundnut": 1213,
+                "Maize": 1282,
+                "Millets": 1225,
+                "Mustard": 1192,
+                "Pulses": 1264,
+                "Rice": 1222,
+                "Soybean": 1233,
+                "Sugarcane": 1228,
+                "Wheat": 1222
+              }
+            },
+            "test": {
+              "raw_rows": 13137,
+              "exact_duplicates_removed": 0,
+              "invalid_targets_removed": 0,
+              "usable_rows": 13137,
+              "years": [
+                2023,
+                2024
+              ],
+              "crop_counts": {
+                "Barley": 1143,
+                "Cotton": 1190,
+                "Groundnut": 1192,
+                "Maize": 1216,
+                "Millets": 1211,
+                "Mustard": 1206,
+                "Pulses": 1171,
+                "Rice": 1211,
+                "Soybean": 1190,
+                "Sugarcane": 1180,
+                "Wheat": 1227
+              }
+            }
+          },
+          "reload_predictions_match": true,
+          "feature_importance": {
+            "crop_Barley": 0.0003915213164873421,
+            "crop_Cotton": 0.00013709660561289638,
+            "crop_Groundnut": 2.0926630895701237e-05,
+            "crop_Maize": 0.00034181177034042776,
+            "crop_Millets": 3.3993057968473295e-06,
+            "crop_Mustard": 0.00014932116027921438,
+            "crop_Pulses": 0.0005507544847205281,
+            "crop_Rice": 0.0006448342464864254,
+            "crop_Soybean": 0.00021196709712967277,
+            "crop_Sugarcane": 0.9969528317451477,
+            "crop_Wheat": 0.00043678408837877214,
+            "season_annual": 0.0,
+            "season_kharif": 0.0001579113450134173,
+            "season_rabi": 0.0,
+            "year": 8.022553288355994e-07
+          },
+          "test_error_reduction_vs_baseline_percent": {
+            "MAE": 0.005133008922926809,
+            "RMSE": 0.006989654364614405
+          }
+        }
+      },
+      "data_sha256": "fa1f544c144d6b3b64c9f954854e2678da1e0f074cf53b75157431ffcf1445f1"
+    }
+  },
+  "environment": {
+    "python": "3.11.9",
+    "os": "Windows-10-10.0.26300-SP0",
+    "processor": "AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD",
+    "threads_per_estimator": 1,
+    "packages": {
+      "scikit-learn": "1.9.1",
+      "xgboost": "3.2.0",
+      "numpy": "2.4.6",
+      "pandas": "3.1.2",
+      "joblib": "1.6.0",
+      "matplotlib": "3.11.2"
+    }
+  },
+  "limitations": [
+    "Unverified requirement target and dataset provenance",
+    "Not an HTTP performance benchmark",
+    "Test scores do not change the frozen model selection",
+    "No comparison against legacy random-split scores"
+  ]
+}

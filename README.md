@@ -125,29 +125,37 @@ production registration service. See [the audit](docs/PROJECT_AUDIT.md) and
 
 ```powershell
 pip install -r requirements-dev.txt -c constraints-models.txt
-python -m pytest -q --junitxml=reports/phase2_tests.xml
+python -m pytest -q --junitxml=reports/phase3_tests.xml
 ```
 
 Tests use isolated SQLite databases, mocked API predictions, and small explicitly synthetic pipeline fixtures. They never load the repository artifacts or connect to the remote database. The concurrency test uses a temporary SQLite file. An opt-in real-artifact check is available with `python scripts/smoke_pipelines.py` after local training.
 
 ## Machine learning methodology
 
-Training fits complete scikit-learn pipelines on data through 2020, evaluates 2021-2022,
-and reserves 2023-2024 for Phase 3. The saved models are not refitted on validation/test data.
-Versioned artifacts include feature contracts, data checksums, partition counts, metrics and
-library versions. Load only trusted artifacts; a checksum is not a security signature.
-Legacy artifacts require `python train_models.py --force`; no legacy pickle is loaded for migration.
+Complete fitted pipelines use only inference-available inputs. Phase 3 compared historical crop
+medians, Random Forest and XGBoost using two forward-validation folds, then froze selection before
+evaluating 2023-2024. **Historical crop medians were selected for both tasks.** Tree models remain
+implemented and reproducibly benchmarked; the evidence did not justify their extra complexity.
+All compared/serving models train through 2020 only, with no final-test fitting or tuning.
 
-| Validation task | MAE | RMSE | R? |
+| Selected model task | Test MAE | Test RMSE | Test R? |
 |---|---:|---:|---:|
-| Unverified requirement (million tonnes) | 2.633616 | 6.588136 | 0.700042 |
-| Yield (tonnes/hectare) | 0.851190 | 2.472500 | 0.984181 |
+| Unverified requirement (million tonnes) | 2.619498 | 6.587069 | 0.677819 |
+| Yield (tonnes/hectare) | 0.843105 | 2.468644 | 0.984138 |
 
-These are chronological **validation** results, not final test or verified market accuracy.
-Requirement WAPE is 50.64%; yield's pooled R? does not establish within-crop accuracy.
-Baselines and algorithm comparison are Phase 3 work. See [ML methodology](docs/ML_PIPELINE.md),
-[training evidence](reports/phase2_training.json), and [Phase 2 report](docs/PHASE_2_REPORT.md).
-The three-field yield model cannot personalize predictions using soil/weather observations.
+Requirement test WAPE is 51.51%. High pooled yield R? does not establish individual-farm accuracy:
+within-crop R? is negative for the selected models. Predictions are historical crop-level constants;
+year still scopes stored supply but does not change the selected model's prediction. No verified market
+accuracy or improvement over legacy random-split scores is claimed.
+
+Run the full comparison with `python scripts/benchmark_models.py`. Run ordinary selected-model
+retraining with `python train_models.py --force`; it follows the frozen selection recipe and does not
+re-evaluate the test. Model metadata includes source hashes, features, versions and evaluation evidence.
+Load only trusted artifacts; checksums are not security signatures.
+
+See [model comparison and figures](docs/MODEL_COMPARISON.md), [full metrics](reports/model_metrics.json),
+[comparison CSV](reports/model_comparison.csv), and [Phase 3 report](docs/PHASE_3_REPORT.md).
+The [Phase 2 methodology](docs/ML_PIPELINE.md) remains available as a historical record.
 
 ## Deployment
 

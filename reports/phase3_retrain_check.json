@@ -1,0 +1,12 @@
+{
+  "demand": {
+    "algorithm": "CropMedianRegressor",
+    "prediction_matches_selected_artifact": true,
+    "test_re_evaluated": false
+  },
+  "yield": {
+    "algorithm": "CropMedianRegressor",
+    "prediction_matches_selected_artifact": true,
+    "test_re_evaluated": false
+  }
+}

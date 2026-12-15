@@ -1,7 +1,7 @@
 """Shared chronological training and versioned fitted-pipeline persistence.
 
 Only source records from <=2020 fit either preprocessing or the regressor.
-2021-2022 is validation; 2023-2024 stays untouched for Phase 3 model selection.
+2021-2022 is validation; the separate benchmark evaluates 2023-2024 after selection.
 """
 from datetime import datetime, timezone
 import hashlib
@@ -90,15 +90,30 @@ def chronological_partitions(frame, task):
     return partitions, summaries
 
 
-def build_pipeline(task):
+def build_pipeline(task, algorithm="random_forest", parameters=None, crop_count=None):
     spec = SPECS[task]
     # All retained inputs are required; missing predictors are rejected, not invented.
     transform = ColumnTransformer([
         ("categories", OneHotEncoder(handle_unknown="error", sparse_output=False), spec["categorical"]),
         ("year", "passthrough", ["year"]),
     ], remainder="drop", verbose_feature_names_out=False)
-    return Pipeline([("preprocess", transform), ("regressor", RandomForestRegressor(
-        n_estimators=spec["trees"], max_depth=10, min_samples_split=5, random_state=42, n_jobs=1))])
+    parameters = parameters or {}
+    if algorithm == "random_forest":
+        config = dict(n_estimators=spec["trees"], max_depth=10, min_samples_split=5, random_state=42, n_jobs=1)
+        config.update(parameters)
+        regressor = RandomForestRegressor(**config)
+    elif algorithm == "xgboost":
+        from xgboost import XGBRegressor
+        config = dict(n_estimators=150, max_depth=3, learning_rate=.05, objective="reg:squarederror",
+                      tree_method="hist", random_state=42, n_jobs=1)
+        config.update(parameters)
+        regressor = XGBRegressor(**config)
+    elif algorithm == "crop_median":
+        from app.models.baseline import CropMedianRegressor
+        regressor = CropMedianRegressor(crop_count)
+    else:
+        raise ValueError(f"Unknown algorithm: {algorithm}")
+    return Pipeline([("preprocess", transform), ("regressor", regressor)])
 
 
 def regression_metrics(actual, predicted):
@@ -108,11 +123,11 @@ def regression_metrics(actual, predicted):
             "WAPE_percent": float(100*np.abs(np.asarray(actual)-predicted).sum()/np.abs(actual).sum()) if np.abs(actual).sum() else None}
 
 
-def train_pipeline(frame, task, source_path=None):
+def train_pipeline(frame, task, source_path=None, algorithm="random_forest", parameters=None):
     spec = SPECS[task]
     partitions, summaries = chronological_partitions(frame, task)
     train, validation = partitions["train"], partitions["validation"]
-    pipeline = build_pipeline(task)
+    pipeline = build_pipeline(task, algorithm, parameters, crop_count=train.crop.nunique())
     started = perf_counter()
     pipeline.fit(train[spec["features"]], train[spec["target"]])
     training_seconds = perf_counter()-started
@@ -127,13 +142,14 @@ def train_pipeline(frame, task, source_path=None):
     if not np.isfinite(predicted).all() or (predicted < 0).any():
         raise ValueError("Model returned invalid validation predictions")
     metadata = {
-        "format_version": FORMAT_VERSION, "task": task, "algorithm": "RandomForestRegressor",
+        "format_version": FORMAT_VERSION, "task": task, "algorithm": type(pipeline.named_steps["regressor"]).__name__,
         "target": spec["target"], "target_units": spec["units"], "input_features": spec["features"],
         "categorical_features": spec["categorical"], "categories": categories,
         "transformed_features": pipeline.named_steps["preprocess"].get_feature_names_out().tolist(),
-        "hyperparameters": pipeline.named_steps["regressor"].get_params(),
+        "hyperparameters": {key: ("NaN" if isinstance(value, float) and math.isnan(value) else value)
+                            for key, value in pipeline.named_steps["regressor"].get_params().items()},
         "trained_at_utc": datetime.now(timezone.utc).isoformat(), "python_version": platform.python_version(),
-        "library_versions": {library: version(library) for library in LIBRARIES},
+        "library_versions": {library: version(library) for library in (*LIBRARIES, *(["xgboost"] if algorithm == "xgboost" else []))},
         "data": {"file": Path(source_path).name if source_path else None,
                  "sha256": sha256(source_path) if source_path else None,
                  "input_frame_sha256": hashlib.sha256(frame.to_csv(index=False).encode()).hexdigest()},
@@ -141,9 +157,9 @@ def train_pipeline(frame, task, source_path=None):
         "validation_prediction_seconds": prediction_seconds,
         "validation_metrics": regression_metrics(validation[spec["target"]], predicted),
         "test_metrics": None, "test_status": "Reserved for Phase 3; not used for fitting, tuning, or prediction",
-        "selection": "Fixed legacy Random Forest tree count/depth/split; no hyperparameter search or test-set selection",
+        "selection": "Fixed supplied configuration; this training call does not tune or use final test records",
         "limitations": ["Dataset provenance unverified", "Coarse crop/year estimates, not personalized agronomic forecasts",
-                        "No economic, geographic or market-scope evidence", "Trees cannot extrapolate a year trend beyond training years"],
+                        "No economic, geographic or market-scope evidence", ("Historical crop median ignores year and season after grouping by crop" if algorithm == "crop_median" else "Trees cannot extrapolate a year trend beyond training years")],
     }
     return pipeline, metadata
 
@@ -181,7 +197,7 @@ def load_pipeline(path, task):
         raise ValueError("Incompatible model format/task; retrain")
     if metadata.get("input_features") != SPECS[task]["features"]:
         raise ValueError("Incompatible model feature contract; retrain")
-    for library in LIBRARIES:
+    for library in dict.fromkeys((*LIBRARIES, *metadata.get("library_versions", {}))):
         if metadata.get("library_versions", {}).get(library) != version(library):
             raise ValueError(f"Model {library} version differs; use the recorded environment or retrain")
     if metadata.get("artifact_sha256") != sha256(path):
@@ -205,8 +221,8 @@ class FittedCropModel:
         self.metadata = None
         self.feature_cols = None
 
-    def train_and_persist(self, df_prepared, persist=True, source_path=None, model_path=None):
-        pipeline, metadata = train_pipeline(df_prepared, self.task, source_path)
+    def train_and_persist(self, df_prepared, persist=True, source_path=None, model_path=None, algorithm="random_forest", parameters=None):
+        pipeline, metadata = train_pipeline(df_prepared, self.task, source_path, algorithm, parameters)
         if persist:
             metadata = save_pipeline(pipeline, metadata, model_path or self.default_path)
         self.pipeline, self.metadata = pipeline, metadata

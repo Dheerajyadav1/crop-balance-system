@@ -1,0 +1,979 @@
+{
+  "frozen_before_test": true,
+  "policy": {
+    "metric": "row-weighted forward-validation MAE",
+    "relative_tie_tolerance": 0.01,
+    "simplicity_order": [
+      "crop_median",
+      "random_forest",
+      "xgboost"
+    ],
+    "folds": [
+      {
+        "train_end": 2018,
+        "validation_years": [
+          2019,
+          2020
+        ]
+      },
+      {
+        "train_end": 2020,
+        "validation_years": [
+          2021,
+          2022
+        ]
+      }
+    ],
+    "test_years": [
+      2023,
+      2024
+    ],
+    "refit": "All compared and serving models train through 2020 only"
+  },
+  "tasks": {
+    "demand": {
+      "data_sha256": "204e1ca2c9ec7a3dab20a5f09c3817db650d2b511cc653fcf35255d749f321e6",
+      "candidates": [
+        {
+          "id": "crop_median",
+          "algorithm": "crop_median",
+          "parameters": {},
+          "cv_MAE": 2.6919202513795217,
+          "folds": [
+            {
+              "train_end": 2018,
+              "validation_years": [
+                2019,
+                2020
+              ],
+              "train_rows": 37894,
+              "validation_rows": 3998,
+              "fit_seconds": 0.12937239999882877,
+              "metrics": {
+                "MAE": 2.756859254627314,
+                "RMSE": 6.915961584223916,
+                "R2": 0.6823543968979529,
+                "WAPE_percent": 52.15782720053119
+              }
+            },
+            {
+              "train_end": 2020,
+              "validation_years": [
+                2021,
+                2022
+              ],
+              "train_rows": 41892,
+              "validation_rows": 4157,
+              "fit_seconds": 0.02741400001104921,
+              "metrics": {
+                "MAE": 2.629465082992543,
+                "RMSE": 6.591083188689878,
+                "R2": 0.6997738070930439,
+                "WAPE_percent": 50.56002559166513
+              }
+            }
+          ]
+        },
+        {
+          "id": "rf_depth10",
+          "algorithm": "random_forest",
+          "parameters": {
+            "max_depth": 10
+          },
+          "cv_MAE": 2.704746528775513,
+          "folds": [
+            {
+              "train_end": 2018,
+              "validation_years": [
+                2019,
+                2020
+              ],
+              "train_rows": 37894,
+              "validation_rows": 3998,
+              "fit_seconds": 2.5571796000003815,
+              "metrics": {
+                "MAE": 2.7787062035459718,
+                "RMSE": 6.997005303282495,
+                "R2": 0.6748662075498395,
+                "WAPE_percent": 52.57115602195927
+              }
+            },
+            {
+              "train_end": 2020,
+              "validation_years": [
+                2021,
+                2022
+              ],
+              "train_rows": 41892,
+              "validation_rows": 4157,
+              "fit_seconds": 2.6769921999948565,
+              "metrics": {
+                "MAE": 2.6336157181591324,
+                "RMSE": 6.588136326263155,
+                "R2": 0.7000422083504594,
+                "WAPE_percent": 50.63983506379002
+              }
+            }
+          ]
+        },
+        {
+          "id": "rf_depth4",
+          "algorithm": "random_forest",
+          "parameters": {
+            "max_depth": 4
+          },
+          "cv_MAE": 2.8203527962176267,
+          "folds": [
+            {
+              "train_end": 2018,
+              "validation_years": [
+                2019,
+                2020
+              ],
+              "train_rows": 37894,
+              "validation_rows": 3998,
+              "fit_seconds": 1.5193182000075467,
+              "metrics": {
+                "MAE": 2.8925891061415734,
+                "RMSE": 7.011718981796825,
+                "R2": 0.6734973522111857,
+                "WAPE_percent": 54.72573999091103
+              }
+            },
+            {
+              "train_end": 2020,
+              "validation_years": [
+                2021,
+                2022
+              ],
+              "train_rows": 41892,
+              "validation_rows": 4157,
+              "fit_seconds": 1.6880142999871168,
+              "metrics": {
+                "MAE": 2.750879433918868,
+                "RMSE": 6.609679832159162,
+                "R2": 0.6980772495571061,
+                "WAPE_percent": 52.89461171328195
+              }
+            }
+          ]
+        },
+        {
+          "id": "xgb_depth3",
+          "algorithm": "xgboost",
+          "parameters": {
+            "max_depth": 3,
+            "n_estimators": 150,
+            "learning_rate": 0.05
+          },
+          "cv_MAE": 2.7107103283545753,
+          "folds": [
+            {
+              "train_end": 2018,
+              "validation_years": [
+                2019,
+                2020
+              ],
+              "train_rows": 37894,
+              "validation_rows": 3998,
+              "fit_seconds": 0.5071772999945097,
+              "metrics": {
+                "MAE": 2.783256591588679,
+                "RMSE": 6.974077228476074,
+                "R2": 0.6769935399362645,
+                "WAPE_percent": 52.65724614528657
+              }
+            },
+            {
+              "train_end": 2020,
+              "validation_years": [
+                2021,
+                2022
+              ],
+              "train_rows": 41892,
+              "validation_rows": 4157,
+              "fit_seconds": 0.34169699999620207,
+              "metrics": {
+                "MAE": 2.6409388680683237,
+                "RMSE": 6.588336623134598,
+                "R2": 0.70002396904345,
+                "WAPE_percent": 50.78064645893467
+              }
+            }
+          ]
+        },
+        {
+          "id": "xgb_depth5",
+          "algorithm": "xgboost",
+          "parameters": {
+            "max_depth": 5,
+            "n_estimators": 200,
+            "learning_rate": 0.05
+          },
+          "cv_MAE": 2.7043381425145183,
+          "folds": [
+            {
+              "train_end": 2018,
+              "validation_years": [
+                2019,
+                2020
+              ],
+              "train_rows": 37894,
+              "validation_rows": 3998,
+              "fit_seconds": 0.5197272000077646,
+              "metrics": {
+                "MAE": 2.777594311428571,
+                "RMSE": 6.991509371667486,
+                "R2": 0.6753767720639663,
+                "WAPE_percent": 52.55011980952742
+              }
+            },
+            {
+              "train_end": 2020,
+              "validation_years": [
+                2021,
+                2022
+              ],
+              "train_rows": 41892,
+              "validation_rows": 4157,
+              "fit_seconds": 0.5743501000106335,
+              "metrics": {
+                "MAE": 2.6338839295440146,
+                "RMSE": 6.588229655873411,
+                "R2": 0.7000337096975191,
+                "WAPE_percent": 50.64499230073959
+              }
+            }
+          ]
+        }
+      ],
+      "family_choices": {
+        "crop_median": {
+          "id": "crop_median",
+          "algorithm": "crop_median",
+          "parameters": {},
+          "cv_MAE": 2.6919202513795217,
+          "folds": [
+            {
+              "train_end": 2018,
+              "validation_years": [
+                2019,
+                2020
+              ],
+              "train_rows": 37894,
+              "validation_rows": 3998,
+              "fit_seconds": 0.12937239999882877,
+              "metrics": {
+                "MAE": 2.756859254627314,
+                "RMSE": 6.915961584223916,
+                "R2": 0.6823543968979529,
+                "WAPE_percent": 52.15782720053119
+              }
+            },
+            {
+              "train_end": 2020,
+              "validation_years": [
+                2021,
+                2022
+              ],
+              "train_rows": 41892,
+              "validation_rows": 4157,
+              "fit_seconds": 0.02741400001104921,
+              "metrics": {
+                "MAE": 2.629465082992543,
+                "RMSE": 6.591083188689878,
+                "R2": 0.6997738070930439,
+                "WAPE_percent": 50.56002559166513
+              }
+            }
+          ]
+        },
+        "random_forest": {
+          "id": "rf_depth10",
+          "algorithm": "random_forest",
+          "parameters": {
+            "max_depth": 10
+          },
+          "cv_MAE": 2.704746528775513,
+          "folds": [
+            {
+              "train_end": 2018,
+              "validation_years": [
+                2019,
+                2020
+              ],
+              "train_rows": 37894,
+              "validation_rows": 3998,
+              "fit_seconds": 2.5571796000003815,
+              "metrics": {
+                "MAE": 2.7787062035459718,
+                "RMSE": 6.997005303282495,
+                "R2": 0.6748662075498395,
+                "WAPE_percent": 52.57115602195927
+              }
+            },
+            {
+              "train_end": 2020,
+              "validation_years": [
+                2021,
+                2022
+              ],
+              "train_rows": 41892,
+              "validation_rows": 4157,
+              "fit_seconds": 2.6769921999948565,
+              "metrics": {
+                "MAE": 2.6336157181591324,
+                "RMSE": 6.588136326263155,
+                "R2": 0.7000422083504594,
+                "WAPE_percent": 50.63983506379002
+              }
+            }
+          ]
+        },
+        "xgboost": {
+          "id": "xgb_depth5",
+          "algorithm": "xgboost",
+          "parameters": {
+            "max_depth": 5,
+            "n_estimators": 200,
+            "learning_rate": 0.05
+          },
+          "cv_MAE": 2.7043381425145183,
+          "folds": [
+            {
+              "train_end": 2018,
+              "validation_years": [
+                2019,
+                2020
+              ],
+              "train_rows": 37894,
+              "validation_rows": 3998,
+              "fit_seconds": 0.5197272000077646,
+              "metrics": {
+                "MAE": 2.777594311428571,
+                "RMSE": 6.991509371667486,
+                "R2": 0.6753767720639663,
+                "WAPE_percent": 52.55011980952742
+              }
+            },
+            {
+              "train_end": 2020,
+              "validation_years": [
+                2021,
+                2022
+              ],
+              "train_rows": 41892,
+              "validation_rows": 4157,
+              "fit_seconds": 0.5743501000106335,
+              "metrics": {
+                "MAE": 2.6338839295440146,
+                "RMSE": 6.588229655873411,
+                "R2": 0.7000337096975191,
+                "WAPE_percent": 50.64499230073959
+              }
+            }
+          ]
+        }
+      },
+      "selected": {
+        "id": "crop_median",
+        "algorithm": "crop_median",
+        "parameters": {},
+        "cv_MAE": 2.6919202513795217,
+        "folds": [
+          {
+            "train_end": 2018,
+            "validation_years": [
+              2019,
+              2020
+            ],
+            "train_rows": 37894,
+            "validation_rows": 3998,
+            "fit_seconds": 0.12937239999882877,
+            "metrics": {
+              "MAE": 2.756859254627314,
+              "RMSE": 6.915961584223916,
+              "R2": 0.6823543968979529,
+              "WAPE_percent": 52.15782720053119
+            }
+          },
+          {
+            "train_end": 2020,
+            "validation_years": [
+              2021,
+              2022
+            ],
+            "train_rows": 41892,
+            "validation_rows": 4157,
+            "fit_seconds": 0.02741400001104921,
+            "metrics": {
+              "MAE": 2.629465082992543,
+              "RMSE": 6.591083188689878,
+              "R2": 0.6997738070930439,
+              "WAPE_percent": 50.56002559166513
+            }
+          }
+        ]
+      },
+      "partitions": {
+        "train": {
+          "raw_rows": 41892,
+          "exact_duplicates_removed": 0,
+          "invalid_targets_removed": 0,
+          "usable_rows": 41892,
+          "years": [
+            2000,
+            2001,
+            2002,
+            2003,
+            2004,
+            2005,
+            2006,
+            2007,
+            2008,
+            2009,
+            2010,
+            2011,
+            2012,
+            2013,
+            2014,
+            2015,
+            2016,
+            2017,
+            2018,
+            2019,
+            2020
+          ],
+          "crop_counts": {
+            "Bajra": 3282,
+            "Barley": 3291,
+            "Cotton": 3290,
+            "Groundnut": 3295,
+            "Maize": 3927,
+            "Mustard": 3341,
+            "Potato": 3125,
+            "Pulses": 3353,
+            "Rice": 3943,
+            "Soybean": 3309,
+            "Sugarcane": 3838,
+            "Wheat": 3898
+          }
+        },
+        "validation": {
+          "raw_rows": 4157,
+          "exact_duplicates_removed": 0,
+          "invalid_targets_removed": 0,
+          "usable_rows": 4157,
+          "years": [
+            2021,
+            2022
+          ],
+          "crop_counts": {
+            "Bajra": 313,
+            "Barley": 305,
+            "Cotton": 310,
+            "Groundnut": 339,
+            "Maize": 394,
+            "Mustard": 355,
+            "Potato": 329,
+            "Pulses": 305,
+            "Rice": 389,
+            "Soybean": 354,
+            "Sugarcane": 374,
+            "Wheat": 390
+          }
+        },
+        "test": {
+          "raw_rows": 3951,
+          "exact_duplicates_removed": 0,
+          "invalid_targets_removed": 0,
+          "usable_rows": 3951,
+          "years": [
+            2023,
+            2024
+          ],
+          "crop_counts": {
+            "Bajra": 301,
+            "Barley": 317,
+            "Cotton": 318,
+            "Groundnut": 313,
+            "Maize": 358,
+            "Mustard": 298,
+            "Potato": 323,
+            "Pulses": 332,
+            "Rice": 362,
+            "Soybean": 296,
+            "Sugarcane": 372,
+            "Wheat": 361
+          }
+        }
+      }
+    },
+    "yield": {
+      "data_sha256": "fa1f544c144d6b3b64c9f954854e2678da1e0f074cf53b75157431ffcf1445f1",
+      "candidates": [
+        {
+          "id": "crop_median",
+          "algorithm": "crop_median",
+          "parameters": {},
+          "cv_MAE": 0.8537851652861728,
+          "folds": [
+            {
+              "train_end": 2018,
+              "validation_years": [
+                2019,
+                2020
+              ],
+              "train_rows": 60061,
+              "validation_rows": 13340,
+              "fit_seconds": 0.05981669999891892,
+              "metrics": {
+                "MAE": 0.8565764617691154,
+                "RMSE": 2.4783080197847753,
+                "R2": 0.9843988693522322,
+                "WAPE_percent": 9.997935093695125
+              }
+            },
+            {
+              "train_end": 2020,
+              "validation_years": [
+                2021,
+                2022
+              ],
+              "train_rows": 73401,
+              "validation_rows": 13462,
+              "fit_seconds": 0.05907930000103079,
+              "metrics": {
+                "MAE": 0.851019165057198,
+                "RMSE": 2.472577269247484,
+                "R2": 0.9841801543807643,
+                "WAPE_percent": 10.070685604299856
+              }
+            }
+          ]
+        },
+        {
+          "id": "rf_depth10",
+          "algorithm": "random_forest",
+          "parameters": {
+            "max_depth": 10
+          },
+          "cv_MAE": 0.8537944095477759,
+          "folds": [
+            {
+              "train_end": 2018,
+              "validation_years": [
+                2019,
+                2020
+              ],
+              "train_rows": 60061,
+              "validation_rows": 13340,
+              "fit_seconds": 3.494075700000394,
+              "metrics": {
+                "MAE": 0.8564229525575877,
+                "RMSE": 2.4792521487972623,
+                "R2": 0.9843869803653875,
+                "WAPE_percent": 9.99614333872445
+              }
+            },
+            {
+              "train_end": 2020,
+              "validation_years": [
+                2021,
+                2022
+              ],
+              "train_rows": 73401,
+              "validation_rows": 13462,
+              "fit_seconds": 4.635770099994261,
+              "metrics": {
+                "MAE": 0.8511896878310257,
+                "RMSE": 2.4724996104902957,
+                "R2": 0.984181148105225,
+                "WAPE_percent": 10.0727035156632
+              }
+            }
+          ]
+        },
+        {
+          "id": "rf_depth4",
+          "algorithm": "random_forest",
+          "parameters": {
+            "max_depth": 4
+          },
+          "cv_MAE": 0.9935414095834433,
+          "folds": [
+            {
+              "train_end": 2018,
+              "validation_years": [
+                2019,
+                2020
+              ],
+              "train_rows": 60061,
+              "validation_rows": 13340,
+              "fit_seconds": 2.190661900007399,
+              "metrics": {
+                "MAE": 0.9948014926283021,
+                "RMSE": 2.504210660559715,
+                "R2": 0.9840710470563352,
+                "WAPE_percent": 11.611293560258558
+              }
+            },
+            {
+              "train_end": 2020,
+              "validation_years": [
+                2021,
+                2022
+              ],
+              "train_rows": 73401,
+              "validation_rows": 13462,
+              "fit_seconds": 2.8404050999961328,
+              "metrics": {
+                "MAE": 0.9922927460996804,
+                "RMSE": 2.4979735147114104,
+                "R2": 0.9838535089950392,
+                "WAPE_percent": 11.742471478566031
+              }
+            }
+          ]
+        },
+        {
+          "id": "xgb_depth3",
+          "algorithm": "xgboost",
+          "parameters": {
+            "max_depth": 3,
+            "n_estimators": 150,
+            "learning_rate": 0.05
+          },
+          "cv_MAE": 0.8574304794171045,
+          "folds": [
+            {
+              "train_end": 2018,
+              "validation_years": [
+                2019,
+                2020
+              ],
+              "train_rows": 60061,
+              "validation_rows": 13340,
+              "fit_seconds": 0.48927499999990687,
+              "metrics": {
+                "MAE": 0.8599520994773333,
+                "RMSE": 2.479931218419561,
+                "R2": 0.9843784263509479,
+                "WAPE_percent": 10.037335437053716
+              }
+            },
+            {
+              "train_end": 2020,
+              "validation_years": [
+                2021,
+                2022
+              ],
+              "train_rows": 73401,
+              "validation_rows": 13462,
+              "fit_seconds": 0.6533357999869622,
+              "metrics": {
+                "MAE": 0.8549317116557427,
+                "RMSE": 2.4730326365636652,
+                "R2": 0.9841743268548975,
+                "WAPE_percent": 10.116985415542612
+              }
+            }
+          ]
+        },
+        {
+          "id": "xgb_depth5",
+          "algorithm": "xgboost",
+          "parameters": {
+            "max_depth": 5,
+            "n_estimators": 200,
+            "learning_rate": 0.05
+          },
+          "cv_MAE": 0.8538666322672335,
+          "folds": [
+            {
+              "train_end": 2018,
+              "validation_years": [
+                2019,
+                2020
+              ],
+              "train_rows": 60061,
+              "validation_rows": 13340,
+              "fit_seconds": 0.8022544000123162,
+              "metrics": {
+                "MAE": 0.8563958093501639,
+                "RMSE": 2.4792925630655205,
+                "R2": 0.9843864713458375,
+                "WAPE_percent": 9.995826524011262
+              }
+            },
+            {
+              "train_end": 2020,
+              "validation_years": [
+                2021,
+                2022
+              ],
+              "train_rows": 73401,
+              "validation_rows": 13462,
+              "fit_seconds": 1.0818061000027228,
+              "metrics": {
+                "MAE": 0.8513603759690391,
+                "RMSE": 2.4729106986699327,
+                "R2": 0.9841758874502949,
+                "WAPE_percent": 10.074723383892842
+              }
+            }
+          ]
+        }
+      ],
+      "family_choices": {
+        "crop_median": {
+          "id": "crop_median",
+          "algorithm": "crop_median",
+          "parameters": {},
+          "cv_MAE": 0.8537851652861728,
+          "folds": [
+            {
+              "train_end": 2018,
+              "validation_years": [
+                2019,
+                2020
+              ],
+              "train_rows": 60061,
+              "validation_rows": 13340,
+              "fit_seconds": 0.05981669999891892,
+              "metrics": {
+                "MAE": 0.8565764617691154,
+                "RMSE": 2.4783080197847753,
+                "R2": 0.9843988693522322,
+                "WAPE_percent": 9.997935093695125
+              }
+            },
+            {
+              "train_end": 2020,
+              "validation_years": [
+                2021,
+                2022
+              ],
+              "train_rows": 73401,
+              "validation_rows": 13462,
+              "fit_seconds": 0.05907930000103079,
+              "metrics": {
+                "MAE": 0.851019165057198,
+                "RMSE": 2.472577269247484,
+                "R2": 0.9841801543807643,
+                "WAPE_percent": 10.070685604299856
+              }
+            }
+          ]
+        },
+        "random_forest": {
+          "id": "rf_depth10",
+          "algorithm": "random_forest",
+          "parameters": {
+            "max_depth": 10
+          },
+          "cv_MAE": 0.8537944095477759,
+          "folds": [
+            {
+              "train_end": 2018,
+              "validation_years": [
+                2019,
+                2020
+              ],
+              "train_rows": 60061,
+              "validation_rows": 13340,
+              "fit_seconds": 3.494075700000394,
+              "metrics": {
+                "MAE": 0.8564229525575877,
+                "RMSE": 2.4792521487972623,
+                "R2": 0.9843869803653875,
+                "WAPE_percent": 9.99614333872445
+              }
+            },
+            {
+              "train_end": 2020,
+              "validation_years": [
+                2021,
+                2022
+              ],
+              "train_rows": 73401,
+              "validation_rows": 13462,
+              "fit_seconds": 4.635770099994261,
+              "metrics": {
+                "MAE": 0.8511896878310257,
+                "RMSE": 2.4724996104902957,
+                "R2": 0.984181148105225,
+                "WAPE_percent": 10.0727035156632
+              }
+            }
+          ]
+        },
+        "xgboost": {
+          "id": "xgb_depth5",
+          "algorithm": "xgboost",
+          "parameters": {
+            "max_depth": 5,
+            "n_estimators": 200,
+            "learning_rate": 0.05
+          },
+          "cv_MAE": 0.8538666322672335,
+          "folds": [
+            {
+              "train_end": 2018,
+              "validation_years": [
+                2019,
+                2020
+              ],
+              "train_rows": 60061,
+              "validation_rows": 13340,
+              "fit_seconds": 0.8022544000123162,
+              "metrics": {
+                "MAE": 0.8563958093501639,
+                "RMSE": 2.4792925630655205,
+                "R2": 0.9843864713458375,
+                "WAPE_percent": 9.995826524011262
+              }
+            },
+            {
+              "train_end": 2020,
+              "validation_years": [
+                2021,
+                2022
+              ],
+              "train_rows": 73401,
+              "validation_rows": 13462,
+              "fit_seconds": 1.0818061000027228,
+              "metrics": {
+                "MAE": 0.8513603759690391,
+                "RMSE": 2.4729106986699327,
+                "R2": 0.9841758874502949,
+                "WAPE_percent": 10.074723383892842
+              }
+            }
+          ]
+        }
+      },
+      "selected": {
+        "id": "crop_median",
+        "algorithm": "crop_median",
+        "parameters": {},
+        "cv_MAE": 0.8537851652861728,
+        "folds": [
+          {
+            "train_end": 2018,
+            "validation_years": [
+              2019,
+              2020
+            ],
+            "train_rows": 60061,
+            "validation_rows": 13340,
+            "fit_seconds": 0.05981669999891892,
+            "metrics": {
+              "MAE": 0.8565764617691154,
+              "RMSE": 2.4783080197847753,
+              "R2": 0.9843988693522322,
+              "WAPE_percent": 9.997935093695125
+            }
+          },
+          {
+            "train_end": 2020,
+            "validation_years": [
+              2021,
+              2022
+            ],
+            "train_rows": 73401,
+            "validation_rows": 13462,
+            "fit_seconds": 0.05907930000103079,
+            "metrics": {
+              "MAE": 0.851019165057198,
+              "RMSE": 2.472577269247484,
+              "R2": 0.9841801543807643,
+              "WAPE_percent": 10.070685604299856
+            }
+          }
+        ]
+      },
+      "partitions": {
+        "train": {
+          "raw_rows": 73401,
+          "exact_duplicates_removed": 0,
+          "invalid_targets_removed": 0,
+          "usable_rows": 73401,
+          "years": [
+            2010,
+            2011,
+            2012,
+            2013,
+            2014,
+            2015,
+            2016,
+            2017,
+            2018,
+            2019,
+            2020
+          ],
+          "crop_counts": {
+            "Barley": 6633,
+            "Cotton": 6615,
+            "Groundnut": 6710,
+            "Maize": 6673,
+            "Millets": 6669,
+            "Mustard": 6674,
+            "Pulses": 6807,
+            "Rice": 6583,
+            "Soybean": 6573,
+            "Sugarcane": 6706,
+            "Wheat": 6758
+          }
+        },
+        "validation": {
+          "raw_rows": 13462,
+          "exact_duplicates_removed": 0,
+          "invalid_targets_removed": 0,
+          "usable_rows": 13462,
+          "years": [
+            2021,
+            2022
+          ],
+          "crop_counts": {
+            "Barley": 1184,
+            "Cotton": 1197,
+            "Groundnut": 1213,
+            "Maize": 1282,
+            "Millets": 1225,
+            "Mustard": 1192,
+            "Pulses": 1264,
+            "Rice": 1222,
+            "Soybean": 1233,
+            "Sugarcane": 1228,
+            "Wheat": 1222
+          }
+        },
+        "test": {
+          "raw_rows": 13137,
+          "exact_duplicates_removed": 0,
+          "invalid_targets_removed": 0,
+          "usable_rows": 13137,
+          "years": [
+            2023,
+            2024
+          ],
+          "crop_counts": {
+            "Barley": 1143,
+            "Cotton": 1190,
+            "Groundnut": 1192,
+            "Maize": 1216,
+            "Millets": 1211,
+            "Mustard": 1206,
+            "Pulses": 1171,
+            "Rice": 1211,
+            "Soybean": 1190,
+            "Sugarcane": 1180,
+            "Wheat": 1227
+          }
+        }
+      }
+    }
+  },
+  "frozen_at_utc": "2026-12-15T15:30:09.475837+00:00"
+}

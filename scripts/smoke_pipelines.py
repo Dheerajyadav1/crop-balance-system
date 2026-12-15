@@ -1,4 +1,4 @@
-﻿"""Opt-in smoke check of trusted versioned artifacts against an isolated SQLite API."""
+"""Opt-in smoke check of trusted versioned artifacts against an isolated SQLite API."""
 import json
 import os
 from pathlib import Path
@@ -17,7 +17,7 @@ from app.routers import balance
 from app.utils.schema import SUPPORTED_SEASONS
 
 
-def main():
+def main(report_path=None):
     balance.engine = create_engine("sqlite://", connect_args={"check_same_thread":False}, poolclass=StaticPool)
     balance.SessionLocal = sessionmaker(bind=balance.engine)
     report = {"database":"isolated in-memory SQLite", "remote_database_accessed":False,
@@ -47,10 +47,13 @@ def main():
             assert db.query(balance.Farmer).count()==1
         report["read_only_previews_verified"]=True
         report["confirmation_retry_verified"]=True
-    destination=ROOT/"reports/phase2_api_smoke.json"
+    destination=Path(report_path) if report_path else ROOT/"reports/api_smoke.json"
     destination.write_text(json.dumps(report,indent=2)+"\n",encoding="utf-8")
     print(f"Verified readiness, {len(report['scenarios'])} crop scenarios, and confirmation retry on isolated SQLite.")
 
 
 if __name__ == "__main__":
-    main()
+    import argparse
+    parser=argparse.ArgumentParser()
+    parser.add_argument("--report",type=Path)
+    main(parser.parse_args().report)

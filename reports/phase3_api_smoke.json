@@ -1,0 +1,129 @@
+{
+  "database": "isolated in-memory SQLite",
+  "remote_database_accessed": false,
+  "models": "Locally generated version-2 pipelines; hashes and versions verified by loader",
+  "prediction_year": 2026,
+  "scenarios": [
+    {
+      "input": {
+        "crop": "Barley",
+        "season": "rabi",
+        "year": 2026,
+        "area": 2
+      },
+      "production_tonnes": 5.6,
+      "requirement_MT": 0.589,
+      "status": 200
+    },
+    {
+      "input": {
+        "crop": "Cotton",
+        "season": "kharif",
+        "year": 2026,
+        "area": 2
+      },
+      "production_tonnes": 3.6,
+      "requirement_MT": 0.515,
+      "status": 200
+    },
+    {
+      "input": {
+        "crop": "Groundnut",
+        "season": "kharif",
+        "year": 2026,
+        "area": 2
+      },
+      "production_tonnes": 4.0,
+      "requirement_MT": 0.555,
+      "status": 200
+    },
+    {
+      "input": {
+        "crop": "Maize",
+        "season": "kharif",
+        "year": 2026,
+        "area": 2
+      },
+      "production_tonnes": 6.0,
+      "requirement_MT": 2.806,
+      "status": 200
+    },
+    {
+      "input": {
+        "crop": "Mustard",
+        "season": "rabi",
+        "year": 2026,
+        "area": 2
+      },
+      "production_tonnes": 3.42,
+      "requirement_MT": 0.347,
+      "status": 200
+    },
+    {
+      "input": {
+        "crop": "Pulses",
+        "season": "rabi",
+        "year": 2026,
+        "area": 2
+      },
+      "production_tonnes": 2.2,
+      "requirement_MT": 0.319,
+      "status": 200
+    },
+    {
+      "input": {
+        "crop": "Rice",
+        "season": "kharif",
+        "year": 2026,
+        "area": 2
+      },
+      "production_tonnes": 6.98,
+      "requirement_MT": 4.81,
+      "status": 200
+    },
+    {
+      "input": {
+        "crop": "Soybean",
+        "season": "kharif",
+        "year": 2026,
+        "area": 2
+      },
+      "production_tonnes": 3.0,
+      "requirement_MT": 0.924,
+      "status": 200
+    },
+    {
+      "input": {
+        "crop": "Sugarcane",
+        "season": "annual",
+        "year": 2026,
+        "area": 2
+      },
+      "production_tonnes": 140.25,
+      "requirement_MT": 35.861,
+      "status": 200
+    },
+    {
+      "input": {
+        "crop": "Wheat",
+        "season": "rabi",
+        "year": 2026,
+        "area": 2
+      },
+      "production_tonnes": 6.4,
+      "requirement_MT": 2.267,
+      "status": 200
+    }
+  ],
+  "performance_benchmark": false,
+  "readiness": {
+    "status": "ready",
+    "checks": {
+      "database": true,
+      "demand_model": true,
+      "supply_model": true
+    }
+  },
+  "read_only_previews_verified": true,
+  "confirmation_retry_verified": true
+}

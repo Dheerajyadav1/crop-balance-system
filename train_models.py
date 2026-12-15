@@ -1,4 +1,4 @@
-﻿"""Explicit training CLI; never imported by the web application."""
+"""Explicit training CLI; never imported by the web application."""
 import argparse
 import json
 from pathlib import Path
@@ -8,16 +8,18 @@ import pandas as pd
 
 from app.models.demand_model import DemandPredictionModel
 from app.models.supply_model import CropYieldPredictionModel
-from app.models.pipeline import SPECS, sha256
+from app.models.pipeline import SPECS, sha256, save_pipeline
 
 ROOT = Path(__file__).resolve().parent
 
 
 def train_models_if_needed(force=False, output_dir=None, report_path=None):
     output_dir = Path(output_dir) if output_dir else ROOT / "app/persisted_models"
-    report_path = Path(report_path) if report_path else ROOT / "reports/phase2_training.json"
-    report = {"phase": 2, "evaluation": "Chronological validation only; final test remains reserved",
+    report_path = Path(report_path) if report_path else ROOT / "reports/training_run.json"
+    report = {"evaluation": "Retraining/reuse only; this command does not re-evaluate the final test",
               "tasks": {}, "original_data_unchanged": True}
+    selection_path = ROOT / "reports/model_selection.json"
+    selection = json.loads(selection_path.read_text(encoding="utf-8")) if selection_path.exists() else None
     for name, filename, model_type in (("demand", "final_data.csv", DemandPredictionModel),
                                       ("yield", "production_data.csv", CropYieldPredictionModel)):
         source = ROOT / "app/data" / filename
@@ -26,7 +28,17 @@ def train_models_if_needed(force=False, output_dir=None, report_path=None):
         model = model_type()
         if force or not model_path.exists():
             frame = pd.read_csv(source)
-            model.train_and_persist(frame, source_path=source, model_path=model_path)
+            recipe = selection["tasks"][name] if selection else None
+            if recipe and recipe["data_sha256"] != before:
+                raise ValueError("Data changed since selection; rerun scripts/benchmark_models.py before retraining")
+            chosen = recipe["selected"] if recipe else {"algorithm":"random_forest", "parameters":{}}
+            model.train_and_persist(frame, persist=False, source_path=source,
+                                    algorithm=chosen["algorithm"], parameters=chosen["parameters"])
+            if recipe:
+                model.metadata["selection"] = {"selection_file_sha256":sha256(selection_path),
+                    "candidate_id":chosen["id"], "cv_MAE":chosen["cv_MAE"], "policy":selection["policy"]}
+                model.metadata["test_status"] = "Not re-evaluated by retraining; see reports/model_metrics.json for frozen benchmark"
+            model.metadata = save_pipeline(model.pipeline, model.metadata, model_path)
             operation = "trained"
         else:
             model.load(model_path)
@@ -55,7 +67,7 @@ def train_models_if_needed(force=False, output_dir=None, report_path=None):
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Train complete pipelines on data through 2020, validate 2021-2022, reserve 2023-2024.")
+    parser = argparse.ArgumentParser(description="Train/reuse selected pipelines through 2020; benchmark selection lives in reports/model_selection.json.")
     parser.add_argument("--force", action="store_true", help="Replace artifacts from source data without loading legacy pickle files")
     parser.add_argument("--output-dir", type=Path, help="Artifact directory (defaults to app/persisted_models)")
     parser.add_argument("--report", type=Path, help="JSON execution report path")
