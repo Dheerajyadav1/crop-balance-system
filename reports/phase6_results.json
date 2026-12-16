@@ -4,14 +4,11 @@
   "documentation_files_checked": [
     "README.md",
     "docs/ARCHITECTURE.md",
-    "docs/RESUME_METRICS.md",
-    "docs/INTERVIEW_GUIDE.md",
+    "docs/PROJECT_METRICS.md",
     "docs/PHASE_6_REPORT.md"
   ],
-  "local_links_resolved": 61,
+  "local_links_resolved": 56,
   "json_examples_parsed": 2,
-  "interview_questions": 25,
-  "resume_bullets": 3,
   "dataset_hashes_match_profile": true,
   "raw_and_usable_rows": 150000,
   "application_paths": 7,

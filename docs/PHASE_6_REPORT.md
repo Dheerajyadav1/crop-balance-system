@@ -1,13 +1,12 @@
-# Phase 6: Documentation and resume readiness
+# Phase 6: Project documentation
 
-Completed 16 December 2026. Scope: final project documentation, reproducible metrics and interview preparation.
+Completed 16 December 2026. Scope: final project documentation and reproducible technical metrics.
 
 ## Delivered
 
 - Reworked [README](../README.md): overview, problem, implemented features, actual Mermaid architecture, stack/tree, provenance and preprocessing, model selection, balance rules, API examples, setup/training/tests, measured performance, limitations and proposed improvements.
 - Added [ARCHITECTURE.md](ARCHITECTURE.md): offline/serving boundaries, read-only scenarios and transactional persistence.
-- Added [RESUME_METRICS.md](RESUME_METRICS.md): dataset, model, backend and software metrics with source reports and methods, complete local benchmark table and three ATS-friendly resume bullets.
-- Added [INTERVIEW_GUIDE.md](INTERVIEW_GUIDE.md): 25 project-specific questions and answers.
+- Added [PROJECT_METRICS.md](PROJECT_METRICS.md): dataset, model, backend and software measurements with source reports, methods and a complete local benchmark table.
 - Fixed `requirements.txt`: separated the accidentally concatenated `pydanticxgboost` entry into `pydantic` and `xgboost`. Fresh installation instructions previously referenced an invalid package name.
 
 ## Decisions and verification

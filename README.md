@@ -36,7 +36,7 @@ app/
   persisted_models/    Selected artifacts and metadata
 scripts/               Profiling, comparisons, smoke and HTTP benchmarks
 tests/                 Isolated application tests
-docs/                  Design, phase reports and interview preparation
+docs/                  Architecture, technical guides and phase reports
 reports/               Machine-readable evidence and figures
 train_models.py        Explicit training/reuse command
 ```
@@ -263,7 +263,7 @@ The [Phase 2 methodology](docs/ML_PIPELINE.md) remains available as a historical
 
 ## Evidence and next steps
 
-[Verified metrics and three resume bullets](docs/RESUME_METRICS.md) trace claims to saved reports and code. [Interview guide](docs/INTERVIEW_GUIDE.md) covers design decisions and limitations. [Phase 6 report](docs/PHASE_6_REPORT.md) records final documentation checks.
+[Project metrics](docs/PROJECT_METRICS.md) documents dataset, model and API measurements with supporting reports. [Phase 6 report](docs/PHASE_6_REPORT.md) records final documentation checks.
 
 Future work: establish licensed, traceable datasets and comparable demand/supply populations; collect region and farm-level predictors; validate future years and within-crop accuracy; add authentication and user-scoped retry keys; introduce migrations, deployment monitoring and PostgreSQL integration/load tests. These are proposed improvements, not implemented capabilities.
 

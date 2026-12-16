@@ -1,4 +1,4 @@
-# Verified resume metrics
+# Project metrics
 
 Evidence snapshot: 16 December 2026. These are repository dataset, held-out model and local software measurements, not agricultural impact or production capacity claims. Historical phase reports retain their original experiments; the sources below identify the final selected-model and Phase 5 results.
 
@@ -76,11 +76,3 @@ Source: [phase5_results.json](../reports/phase5_results.json), [test_results.jso
 - Statement coverage: 548/573 = 95.64%; branch coverage: 130/148 = 87.84%; combined: 678/721 = 94.04%. Configured minimum is 80% combined.
 - Coverage excludes scripts, tests and third-party internals; no application omissions. It does not measure model accuracy.
 - A hardcoded database credential was removed from maintained source and environment configuration is used; see [audit](PROJECT_AUDIT.md) and [Phase 1 report](PHASE_1_REPORT.md). Rotation/revocation and Git-history cleanup are unverified. **No count of fully resolved critical security incidents is claimed.** Parameterized queries and validation are controls, not evidence of a completed security audit.
-
-## Three ATS-friendly resume bullets
-
-- Processed 150,000 agricultural records with pandas and scikit-learn, implementing chronological partitions and persisted preprocessing pipelines for requirement and yield estimation across 10 shared API crops.
-- Benchmarked crop-median, Random Forest and XGBoost models using two forward-validation folds; selected reproducible baselines with held-out MAE of 2.6195 million tonnes for requirements and 0.8431 tonnes/hectare for yield.
-- Built a FastAPI and SQLAlchemy crop-planning backend with seven API paths, idempotent confirmations and read-only comparisons of up to 10 alternatives; verified 128 tests plus 5 subtests and 94.04% combined application coverage.
-
-Use these as engineering contributions. Do not substitute claims of improved farmer income, validated market demand, production-scale throughput or percentage forecasting gains.

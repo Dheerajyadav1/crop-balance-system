@@ -10,3 +10,6 @@ __pycache__/
 .coverage
 .coverage.*
 htmlcov/
+
+# Local personal notes
+.private-notes/

@@ -111,4 +111,4 @@ All required Phase 5 evidence is saved, including test JSON, coverage XML and AP
 
 ## Next phase
 
-Phase 6 should consolidate final architecture/setup documentation, source-backed resume metrics, three truthful resume bullets and the interview guide. It must distinguish implemented features from future work and preserve model/performance limitations. **Phase 6 has not started and requires approval under the supplied plan.**
+Phase 6 documentation is recorded in [PHASE_6_REPORT.md](PHASE_6_REPORT.md).
