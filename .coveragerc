@@ -1,0 +1,8 @@
+[run]
+source = app
+branch = True
+
+[report]
+include_namespace_packages = True
+show_missing = True
+fail_under = 80

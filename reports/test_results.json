@@ -1,0 +1,50 @@
+{
+  "phase": 5,
+  "date": "2026-12-16",
+  "test_command": ".\\.venv\\Scripts\\python.exe -m pytest --cov=app --cov-branch --cov-report=term-missing --cov-report=xml:reports/coverage.xml --cov-report=json:reports/coverage.json --junitxml=reports/phase5_tests.xml -q",
+  "pytest_summary": {
+    "passed": 128,
+    "subtests_passed": 5,
+    "failed": 0,
+    "warnings": 1,
+    "seconds": 21.03
+  },
+  "junit_suites": [
+    {
+      "name": "pytest",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "tests": "133",
+      "time": "21.034",
+      "timestamp": "2026-12-15T21:37:49.343395+05:30",
+      "hostname": "Dheeraj-Yadav"
+    }
+  ],
+  "coverage": {
+    "covered_lines": 548,
+    "num_statements": 573,
+    "percent_covered": 94.03606102635229,
+    "percent_covered_display": "94",
+    "missing_lines": 25,
+    "excluded_lines": 0,
+    "percent_statements_covered": 95.63699825479931,
+    "percent_statements_covered_display": "96",
+    "num_branches": 148,
+    "num_partial_branches": 18,
+    "covered_branches": 130,
+    "missing_branches": 18,
+    "percent_branches_covered": 87.83783783783784,
+    "percent_branches_covered_display": "88"
+  },
+  "statement_coverage_percent": 95.6369982547993,
+  "branch_coverage_percent": 87.83783783783784,
+  "coverage_scope": "All app/**/*.py, including unimported namespace modules; no application omissions. Scripts, tests, training CLI, dependencies and serialized estimator internals excluded.",
+  "packages": {
+    "pytest": "9.2.0",
+    "pytest-cov": "7.1.0",
+    "coverage": "7.18.0"
+  },
+  "warning": "Existing upstream Starlette/httpx TestClient deprecation",
+  "remote_database_accessed": false
+}

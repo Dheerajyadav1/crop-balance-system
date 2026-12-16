@@ -1,0 +1,644 @@
+{
+  "started_at_utc": "2026-12-16T06:10:59.764536+00:00",
+  "finished_at_utc": "2026-12-16T06:12:12.853684+00:00",
+  "hardware": {
+    "os": "Windows-10-10.0.26300-SP0",
+    "python": "3.11.9",
+    "processor": "AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD",
+    "logical_cpus": 16,
+    "memory_bytes": 16421949440,
+    "cpu_model": "AMD Ryzen 9 8945H w/ Radeon 780M Graphics"
+  },
+  "versions": {
+    "fastapi": "0.168.1",
+    "uvicorn": "0.57.0",
+    "httpx": "0.29.0",
+    "sqlalchemy": "2.1.10",
+    "numpy": "2.4.6",
+    "pandas": "3.1.2",
+    "scikit-learn": "1.9.1"
+  },
+  "server": {
+    "host": "127.0.0.1",
+    "workers": 1,
+    "access_logging": false,
+    "coverage_instrumentation": false,
+    "client_and_server_same_machine": true,
+    "startup_readiness_probes_excluded": 3
+  },
+  "database": {
+    "type": "temporary file-backed SQLite",
+    "seed_rows": 1000,
+    "seed_is_synthetic": true,
+    "years": [
+      2024,
+      2025,
+      2026
+    ],
+    "crop_count": 10,
+    "records_unchanged": true,
+    "remote_access": false
+  },
+  "models": {
+    "demand": {
+      "algorithm": "CropMedianRegressor",
+      "sha256": "30995f6bc5e369a5bbf83744e96c8029e42d190af50054030199ffa27d422506",
+      "training_years": [
+        2000,
+        2001,
+        2002,
+        2003,
+        2004,
+        2005,
+        2006,
+        2007,
+        2008,
+        2009,
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020
+      ],
+      "hyperparameters": {
+        "crop_count": 12
+      }
+    },
+    "yield": {
+      "algorithm": "CropMedianRegressor",
+      "sha256": "d6c54ea099551ff8d4ae122cac832f10bef0b76232bec2a9748fe722bf997e79",
+      "training_years": [
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020
+      ],
+      "hyperparameters": {
+        "crop_count": 11
+      }
+    }
+  },
+  "method": {
+    "workload": "fixed request count, closed loop, no think time or retries",
+    "concurrency_levels": [
+      1,
+      4,
+      8
+    ],
+    "requests_per_case": 100,
+    "warmup_per_case": 5,
+    "latency_scope": "Client dispatch to full response and shape validation, including serialization/network/server queueing; excludes waiting for a worker",
+    "percentiles": "NumPy linear interpolation, all attempted requests including failures",
+    "ordering": "predict then simulate_1/3/10; concurrency ascending, one run per case",
+    "limit": "Local small-sample diagnostic, not production scalability; client shares CPU with server"
+  },
+  "totals": {
+    "measured_requests": 1200,
+    "successful": 1200,
+    "failed": 0,
+    "warmup_requests_excluded": 60
+  },
+  "results": [
+    {
+      "name": "predict",
+      "endpoint": "/predict",
+      "payload": {
+        "crop": "Rice",
+        "season": "kharif",
+        "year": 2026,
+        "area": 10
+      },
+      "concurrency": 1,
+      "warmup_requests_excluded": 5,
+      "requests": 100,
+      "successful": 100,
+      "failed": 0,
+      "error_rate_percent": 0.0,
+      "duration_seconds": 2.0918382999952883,
+      "requests_per_second": 47.80484227687448,
+      "successful_requests_per_second": 47.80484227687448,
+      "latency_ms": {
+        "mean": 20.915830003796145,
+        "p50": 19.517050008289516,
+        "p95": 25.62822503969073,
+        "p99": 29.343406037078605,
+        "max": 100.43589997803792
+      },
+      "status_counts": {
+        "200": 100
+      },
+      "error_counts": {}
+    },
+    {
+      "name": "predict",
+      "endpoint": "/predict",
+      "payload": {
+        "crop": "Rice",
+        "season": "kharif",
+        "year": 2026,
+        "area": 10
+      },
+      "concurrency": 4,
+      "warmup_requests_excluded": 5,
+      "requests": 100,
+      "successful": 100,
+      "failed": 0,
+      "error_rate_percent": 0.0,
+      "duration_seconds": 1.3548880000016652,
+      "requests_per_second": 73.80683864635091,
+      "successful_requests_per_second": 73.80683864635091,
+      "latency_ms": {
+        "mean": 53.58988599968143,
+        "p50": 52.60095000267029,
+        "p95": 68.92914002237376,
+        "p99": 78.50933294685093,
+        "max": 82.4428999912925
+      },
+      "status_counts": {
+        "200": 100
+      },
+      "error_counts": {}
+    },
+    {
+      "name": "predict",
+      "endpoint": "/predict",
+      "payload": {
+        "crop": "Rice",
+        "season": "kharif",
+        "year": 2026,
+        "area": 10
+      },
+      "concurrency": 8,
+      "warmup_requests_excluded": 5,
+      "requests": 100,
+      "successful": 100,
+      "failed": 0,
+      "error_rate_percent": 0.0,
+      "duration_seconds": 1.4724304999690503,
+      "requests_per_second": 67.91492026421753,
+      "successful_requests_per_second": 67.91492026421753,
+      "latency_ms": {
+        "mean": 114.96645300358068,
+        "p50": 110.1319000008516,
+        "p95": 171.40708998776972,
+        "p99": 186.54631000536048,
+        "max": 223.74159999890253
+      },
+      "status_counts": {
+        "200": 100
+      },
+      "error_counts": {}
+    },
+    {
+      "name": "simulate_1",
+      "endpoint": "/simulate",
+      "payload": {
+        "area": 10,
+        "year": 2026,
+        "scenarios": [
+          {
+            "crop": "Rice",
+            "season": "kharif"
+          }
+        ]
+      },
+      "concurrency": 1,
+      "warmup_requests_excluded": 5,
+      "requests": 100,
+      "successful": 100,
+      "failed": 0,
+      "error_rate_percent": 0.0,
+      "duration_seconds": 2.1635361000080593,
+      "requests_per_second": 46.220629274282736,
+      "successful_requests_per_second": 46.220629274282736,
+      "latency_ms": {
+        "mean": 21.632676004082896,
+        "p50": 21.296749968314543,
+        "p95": 26.882470000418834,
+        "p99": 29.396656019380316,
+        "max": 29.560599999967963
+      },
+      "status_counts": {
+        "200": 100
+      },
+      "error_counts": {}
+    },
+    {
+      "name": "simulate_1",
+      "endpoint": "/simulate",
+      "payload": {
+        "area": 10,
+        "year": 2026,
+        "scenarios": [
+          {
+            "crop": "Rice",
+            "season": "kharif"
+          }
+        ]
+      },
+      "concurrency": 4,
+      "warmup_requests_excluded": 5,
+      "requests": 100,
+      "successful": 100,
+      "failed": 0,
+      "error_rate_percent": 0.0,
+      "duration_seconds": 1.7748783999704756,
+      "requests_per_second": 56.34188798605215,
+      "successful_requests_per_second": 56.34188798605215,
+      "latency_ms": {
+        "mean": 70.37997499923222,
+        "p50": 68.47265001852065,
+        "p95": 100.94866999424994,
+        "p99": 169.8665060184431,
+        "max": 178.14350000116974
+      },
+      "status_counts": {
+        "200": 100
+      },
+      "error_counts": {}
+    },
+    {
+      "name": "simulate_1",
+      "endpoint": "/simulate",
+      "payload": {
+        "area": 10,
+        "year": 2026,
+        "scenarios": [
+          {
+            "crop": "Rice",
+            "season": "kharif"
+          }
+        ]
+      },
+      "concurrency": 8,
+      "warmup_requests_excluded": 5,
+      "requests": 100,
+      "successful": 100,
+      "failed": 0,
+      "error_rate_percent": 0.0,
+      "duration_seconds": 1.6927546000224538,
+      "requests_per_second": 59.075308375279874,
+      "successful_requests_per_second": 59.075308375279874,
+      "latency_ms": {
+        "mean": 132.77940100000706,
+        "p50": 137.7455000183545,
+        "p95": 193.4710850153351,
+        "p99": 205.41271498950667,
+        "max": 209.5425000297837
+      },
+      "status_counts": {
+        "200": 100
+      },
+      "error_counts": {}
+    },
+    {
+      "name": "simulate_3",
+      "endpoint": "/simulate",
+      "payload": {
+        "area": 10,
+        "year": 2026,
+        "scenarios": [
+          {
+            "crop": "Wheat",
+            "season": "rabi"
+          },
+          {
+            "crop": "Maize",
+            "season": "kharif"
+          },
+          {
+            "crop": "Rice",
+            "season": "kharif"
+          }
+        ]
+      },
+      "concurrency": 1,
+      "warmup_requests_excluded": 5,
+      "requests": 100,
+      "successful": 100,
+      "failed": 0,
+      "error_rate_percent": 0.0,
+      "duration_seconds": 4.68311129999347,
+      "requests_per_second": 21.353325512494106,
+      "successful_requests_per_second": 21.353325512494106,
+      "latency_ms": {
+        "mean": 46.82865099865012,
+        "p50": 45.91070002061315,
+        "p95": 59.97293003019877,
+        "p99": 64.68423500657084,
+        "max": 68.93479998689145
+      },
+      "status_counts": {
+        "200": 100
+      },
+      "error_counts": {}
+    },
+    {
+      "name": "simulate_3",
+      "endpoint": "/simulate",
+      "payload": {
+        "area": 10,
+        "year": 2026,
+        "scenarios": [
+          {
+            "crop": "Wheat",
+            "season": "rabi"
+          },
+          {
+            "crop": "Maize",
+            "season": "kharif"
+          },
+          {
+            "crop": "Rice",
+            "season": "kharif"
+          }
+        ]
+      },
+      "concurrency": 4,
+      "warmup_requests_excluded": 5,
+      "requests": 100,
+      "successful": 100,
+      "failed": 0,
+      "error_rate_percent": 0.0,
+      "duration_seconds": 4.066522899956908,
+      "requests_per_second": 24.591033288183297,
+      "successful_requests_per_second": 24.591033288183297,
+      "latency_ms": {
+        "mean": 160.93227499863133,
+        "p50": 170.85844997200184,
+        "p95": 234.2592050030362,
+        "p99": 246.09022800403184,
+        "max": 254.01299999793991
+      },
+      "status_counts": {
+        "200": 100
+      },
+      "error_counts": {}
+    },
+    {
+      "name": "simulate_3",
+      "endpoint": "/simulate",
+      "payload": {
+        "area": 10,
+        "year": 2026,
+        "scenarios": [
+          {
+            "crop": "Wheat",
+            "season": "rabi"
+          },
+          {
+            "crop": "Maize",
+            "season": "kharif"
+          },
+          {
+            "crop": "Rice",
+            "season": "kharif"
+          }
+        ]
+      },
+      "concurrency": 8,
+      "warmup_requests_excluded": 5,
+      "requests": 100,
+      "successful": 100,
+      "failed": 0,
+      "error_rate_percent": 0.0,
+      "duration_seconds": 3.7157970999833196,
+      "requests_per_second": 26.912126068575947,
+      "successful_requests_per_second": 26.912126068575947,
+      "latency_ms": {
+        "mean": 293.0139030038845,
+        "p50": 313.41830000746995,
+        "p95": 422.360280007706,
+        "p99": 440.22545801242836,
+        "max": 486.6325000184588
+      },
+      "status_counts": {
+        "200": 100
+      },
+      "error_counts": {}
+    },
+    {
+      "name": "simulate_10",
+      "endpoint": "/simulate",
+      "payload": {
+        "area": 10,
+        "year": 2026,
+        "scenarios": [
+          {
+            "crop": "Barley",
+            "season": "rabi"
+          },
+          {
+            "crop": "Cotton",
+            "season": "kharif"
+          },
+          {
+            "crop": "Groundnut",
+            "season": "kharif"
+          },
+          {
+            "crop": "Maize",
+            "season": "kharif"
+          },
+          {
+            "crop": "Mustard",
+            "season": "rabi"
+          },
+          {
+            "crop": "Pulses",
+            "season": "rabi"
+          },
+          {
+            "crop": "Rice",
+            "season": "kharif"
+          },
+          {
+            "crop": "Soybean",
+            "season": "kharif"
+          },
+          {
+            "crop": "Sugarcane",
+            "season": "annual"
+          },
+          {
+            "crop": "Wheat",
+            "season": "rabi"
+          }
+        ]
+      },
+      "concurrency": 1,
+      "warmup_requests_excluded": 5,
+      "requests": 100,
+      "successful": 100,
+      "failed": 0,
+      "error_rate_percent": 0.0,
+      "duration_seconds": 12.165249499958009,
+      "requests_per_second": 8.220135559105891,
+      "successful_requests_per_second": 8.220135559105891,
+      "latency_ms": {
+        "mean": 121.64942700066604,
+        "p50": 119.16045000543818,
+        "p95": 154.71474997757468,
+        "p99": 164.46063400304413,
+        "max": 172.05730004934594
+      },
+      "status_counts": {
+        "200": 100
+      },
+      "error_counts": {}
+    },
+    {
+      "name": "simulate_10",
+      "endpoint": "/simulate",
+      "payload": {
+        "area": 10,
+        "year": 2026,
+        "scenarios": [
+          {
+            "crop": "Barley",
+            "season": "rabi"
+          },
+          {
+            "crop": "Cotton",
+            "season": "kharif"
+          },
+          {
+            "crop": "Groundnut",
+            "season": "kharif"
+          },
+          {
+            "crop": "Maize",
+            "season": "kharif"
+          },
+          {
+            "crop": "Mustard",
+            "season": "rabi"
+          },
+          {
+            "crop": "Pulses",
+            "season": "rabi"
+          },
+          {
+            "crop": "Rice",
+            "season": "kharif"
+          },
+          {
+            "crop": "Soybean",
+            "season": "kharif"
+          },
+          {
+            "crop": "Sugarcane",
+            "season": "annual"
+          },
+          {
+            "crop": "Wheat",
+            "season": "rabi"
+          }
+        ]
+      },
+      "concurrency": 4,
+      "warmup_requests_excluded": 5,
+      "requests": 100,
+      "successful": 100,
+      "failed": 0,
+      "error_rate_percent": 0.0,
+      "duration_seconds": 11.736896099988371,
+      "requests_per_second": 8.520140175740252,
+      "successful_requests_per_second": 8.520140175740252,
+      "latency_ms": {
+        "mean": 464.4617429981008,
+        "p50": 461.0145000042394,
+        "p95": 650.547564966837,
+        "p99": 785.8605139842259,
+        "max": 837.6290000160225
+      },
+      "status_counts": {
+        "200": 100
+      },
+      "error_counts": {}
+    },
+    {
+      "name": "simulate_10",
+      "endpoint": "/simulate",
+      "payload": {
+        "area": 10,
+        "year": 2026,
+        "scenarios": [
+          {
+            "crop": "Barley",
+            "season": "rabi"
+          },
+          {
+            "crop": "Cotton",
+            "season": "kharif"
+          },
+          {
+            "crop": "Groundnut",
+            "season": "kharif"
+          },
+          {
+            "crop": "Maize",
+            "season": "kharif"
+          },
+          {
+            "crop": "Mustard",
+            "season": "rabi"
+          },
+          {
+            "crop": "Pulses",
+            "season": "rabi"
+          },
+          {
+            "crop": "Rice",
+            "season": "kharif"
+          },
+          {
+            "crop": "Soybean",
+            "season": "kharif"
+          },
+          {
+            "crop": "Sugarcane",
+            "season": "annual"
+          },
+          {
+            "crop": "Wheat",
+            "season": "rabi"
+          }
+        ]
+      },
+      "concurrency": 8,
+      "warmup_requests_excluded": 5,
+      "requests": 100,
+      "successful": 100,
+      "failed": 0,
+      "error_rate_percent": 0.0,
+      "duration_seconds": 12.442492000001948,
+      "requests_per_second": 8.036975229719605,
+      "successful_requests_per_second": 8.036975229719605,
+      "latency_ms": {
+        "mean": 970.6811739999102,
+        "p50": 973.8303999765776,
+        "p95": 1389.316294985474,
+        "p99": 1538.2974309928254,
+        "max": 1623.8464000052772
+      },
+      "status_counts": {
+        "200": 100
+      },
+      "error_counts": {}
+    }
+  ]
+}

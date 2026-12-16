@@ -153,10 +153,33 @@ production registration service. See [the audit](docs/PROJECT_AUDIT.md) and
 
 ```powershell
 pip install -r requirements-dev.txt -c constraints-models.txt
-python -m pytest -q --junitxml=reports/phase4_tests.xml
+python -m pytest --cov=app --cov-branch --cov-report=xml:reports/coverage.xml --cov-report=json:reports/coverage.json --junitxml=reports/phase5_tests.xml -q
 ```
 
 Tests use isolated SQLite databases, mocked API predictions, and small explicitly synthetic pipeline fixtures. They never load the repository artifacts or connect to the remote database. The concurrency test uses a temporary SQLite file. An opt-in real-artifact check, including simulation, is available with `python scripts/smoke_pipelines.py --report reports/phase4_api_smoke.json` after local training.
+
+## Measured software quality and API performance
+
+The Phase 5 suite passes **128 tests plus 5 subtests**. Application statement coverage is **95.64%**,
+branch coverage **87.84%**, and combined coverage **94.04%**. The unused preprocessing helper is included;
+there are no application omissions. An 80% combined threshold is configured. Coverage does not measure
+model accuracy or include third-party estimator internals.
+
+Run the isolated local HTTP benchmark:
+
+```powershell
+python scripts/benchmark_api.py --requests 100 --concurrency 1 4 8 --warmup 5
+```
+
+It starts its own loopback server with temporary SQLite storage and selected model artifacts, then
+stops the owned server and removes temporary data. It never uses the configured remote database.
+On Windows, the process must be allowed to stop its own server process tree. Workloads compare
+single-crop prediction with 1/3/10-crop simulation; reports include errors, throughput, mean/P50/P95/P99
+latency, hardware and payloads. These are local diagnostics, not production capacity claims.
+
+See [testing and benchmark methods](docs/TESTING_AND_BENCHMARKING.md),
+[Phase 5 results](docs/PHASE_5_REPORT.md), [coverage evidence](reports/coverage.xml),
+and [executed API benchmark](reports/api_benchmark.json).
 
 ## Machine learning methodology
 
