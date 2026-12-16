@@ -1,0 +1,32 @@
+{
+  "phase": 6,
+  "completed_date": "2026-12-16",
+  "documentation_files_checked": [
+    "README.md",
+    "docs/ARCHITECTURE.md",
+    "docs/RESUME_METRICS.md",
+    "docs/INTERVIEW_GUIDE.md",
+    "docs/PHASE_6_REPORT.md"
+  ],
+  "local_links_resolved": 61,
+  "json_examples_parsed": 2,
+  "interview_questions": 25,
+  "resume_bullets": 3,
+  "dataset_hashes_match_profile": true,
+  "raw_and_usable_rows": 150000,
+  "application_paths": 7,
+  "method_path_operations": 9,
+  "benchmark_measured_requests": 1200,
+  "benchmark_failures": 0,
+  "selected_models": "crop_median for both tasks",
+  "dependency_dry_run_exit_code": 0,
+  "dependency_check_scope": "Offline resolution against installed environment; not a fresh installation",
+  "application_code_changed": false,
+  "phase5_tests_rerun": false,
+  "evidence": [
+    "reports/dataset_profile.json",
+    "reports/model_metrics.json",
+    "reports/api_benchmark.json",
+    "reports/phase5_results.json"
+  ]
+}

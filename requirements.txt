@@ -8,4 +8,5 @@ imbalanced-learn
 python-multipart
 sqlalchemy
 psycopg2-binary
-pydanticxgboost
+pydantic
+xgboost
